@@ -1,0 +1,1135 @@
+{
+  "classroom": "world-models-robotics",
+  "engine": "kokoro",
+  "model": "hexgrad/Kokoro-82M",
+  "package_version": "0.9.4",
+  "voice": "am_michael",
+  "speed": 0.9,
+  "lang_code": "a",
+  "sample_rate": 24000,
+  "bitrate": "64k",
+  "actions": [
+    {
+      "id": "action_yic-coTC",
+      "text": "Good morning, everyone, and welcome to World Models for Robot Learning. Over the next twenty sessions we are going to treat this field not as a list of papers but as one continuous argument, with each new method relaxing one specific assumption of the model-based loop. Before we touch a single algorithm, though, we need a working definition that survives the entire course.",
+      "output_filename": "world-models-robotics/action_yic-coTC.mp3",
+      "character_count": 375,
+      "duration_seconds": 29.544,
+      "bytes": 236588,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_R9OqnP6H",
+      "text": "So let us start with the question on the slide. What is a world model, and why does a robot need one? I want to gloss the term once, properly, and then we will use it as shorthand for the rest of the session.",
+      "output_filename": "world-models-robotics/action_R9OqnP6H.mp3",
+      "character_count": 208,
+      "duration_seconds": 16.128,
+      "bytes": 129260,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_WI3MPuEs",
+      "text": "Here is the working definition. A world model is a learned model of environment dynamics. Concretely, a learned predictor of how the world evolves, and crucially it is usually action-conditioned, meaning it takes the action as an input and predicts the consequence. Its job is to let the agent evaluate counterfactual futures before it acts. Counterfactual, meaning: what would have happened had I chosen a different action.",
+      "output_filename": "world-models-robotics/action_WI3MPuEs.mp3",
+      "character_count": 424,
+      "duration_seconds": 34.896,
+      "bytes": 279404,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ytajMcvW",
+      "text": "That single capability shows up in three functional roles. First, planning, in the model predictive control sense, where you roll out candidate action sequences through the model and pick the best one. Second, imagination-based policy learning, where the actor is trained largely inside the model rather than on the real system. Third, the world model as a data engine, generating experience for policy training or for offline evaluation. Note that these three roles are often conflated in the literature, and separating them is half the battle.",
+      "output_filename": "world-models-robotics/action_ytajMcvW.mp3",
+      "character_count": 545,
+      "duration_seconds": 43.704,
+      "bytes": 349868,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_u9Mgrzvd",
+      "text": "Running through all of it are four distinctions that we will test repeatedly across the course. Model-based versus model-free. Latent versus pixel or video dynamics, and you will hear the same idea called latent imagination in one community and representation-space planning in another. Planning versus imagination-trained actors. And task-specific versus generalist foundation models. Every quiz in this course is essentially asking you which of these axes a given method is moving along.",
+      "output_filename": "world-models-robotics/action_u9Mgrzvd.mp3",
+      "character_count": 489,
+      "duration_seconds": 41.736,
+      "bytes": 334124,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_bE0HwV_z",
+      "text": "Which brings us to the robotics motivation. On a real arm, interaction is expensive in wall-clock hours and genuinely unsafe, because every exploratory rollout risks the hardware and the people near it. A world model converts compute into experience. That trade, cheap computation in place of expensive physical interaction, is the entire economic argument for this field.",
+      "output_filename": "world-models-robotics/action_bE0HwV_z.mp3",
+      "character_count": 372,
+      "duration_seconds": 31.536,
+      "bytes": 252524,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_qTsD-ldL",
+      "text": "Finally, the roadmap. We will cover three eras. The roots from 1991 to 2017, where Dyna and PILCO gave us the loop we still run. The latent imagination era from 2018 to 2022, which gave us World Models, the recurrent state space model, and the Dreamer line. And the foundation-scale era from 2023 to 2026. Seven technical streams, fifty-three milestones, and one unifying question: which assumption is this method relaxing?",
+      "output_filename": "world-models-robotics/action_qTsD-ldL.mp3",
+      "character_count": 423,
+      "duration_seconds": 42.12,
+      "bytes": 337196,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ZspxifEv",
+      "text": "That is the shape of the whole course. Let us move on and look at the syllabus map itself, so you can see exactly where each of those fifty-three milestones sits.",
+      "output_filename": "world-models-robotics/action_ZspxifEv.mp3",
+      "character_count": 162,
+      "duration_seconds": 12.456,
+      "bytes": 99884,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_yMQxIZwX",
+      "text": "So here it is — the syllabus map. I want you to read this as a genuine map, not as a reading list. Every paper we touch for the rest of the course gets exactly two coordinates on this chart: which era it belongs to chronologically, and which technical stream it belongs to conceptually. If you can place a paper on both axes, you understand it.",
+      "output_filename": "world-models-robotics/action_yMQxIZwX.mp3",
+      "character_count": 344,
+      "duration_seconds": 27.6,
+      "bytes": 221036,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_TixnvV41",
+      "text": "The headline numbers: three eras, seven streams, fifty-three milestones. Three eras is the chronological axis — an early era from 1991 to 2017, a consolidation era from 2018 to 2022, and what we are living through now, 2023 to 2026. Seven streams is the conceptual axis. Fifty-three milestones is simply how many entries survived our inclusion filter.",
+      "output_filename": "world-models-robotics/action_TixnvV41.mp3",
+      "character_count": 351,
+      "duration_seconds": 35.52,
+      "bytes": 284396,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_7flXDK2e",
+      "text": "Rows are eras, columns are streams. Read the columns left to right: model-based reinforcement learning with learned dynamics; latent imagination and the recurrent state-space model; visual foresight and action-conditioned video; structured, three-dimensional, and physics-informed models; foundation-scale generalist world models; real-robot policy coupling; and finally surveys and benchmarks, which is the column that tells you what the field thought it was doing at any given moment. Notice that the cells fill in unevenly — some streams go quiet for years and then explode. That unevenness is the actual story.",
+      "output_filename": "world-models-robotics/action_7flXDK2e.mp3",
+      "character_count": 614,
+      "duration_seconds": 52.248,
+      "bytes": 418220,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_XrLinqiD",
+      "text": "One named landmark per era, so you always have a handle. Dyna, 1991, opens era one — the loop we still run. PlaNet and Dreamer, 2018 and 2019, define era two — planning and imagination inside a learned latent state. And Cosmos alongside Genie Envisioner, 2025, mark the current era — world models trained at foundation scale on internet video.",
+      "output_filename": "world-models-robotics/action_XrLinqiD.mp3",
+      "character_count": 343,
+      "duration_seconds": 33.816,
+      "bytes": 270764,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_nbA7FPXL",
+      "text": "The source gives us four narrative tours, and I will use them as lecture threads. One: imagination-based control. Two: visual foresight, which becomes robotic video models. Three: foundation-scale world models. Four: closing the loop back onto policies. Those four threads will interleave across the twenty pages ahead, so do not expect them in strict sequence.",
+      "output_filename": "world-models-robotics/action_nbA7FPXL.mp3",
+      "character_count": 361,
+      "duration_seconds": 31.08,
+      "bytes": 248876,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_4ZNyefD8",
+      "text": "Two cautions before we start. First, streams run in parallel, not one after another — PETS and World Models both appeared in 2018 and are answering completely different questions, one about uncertainty in short rollouts, one about learning an entire policy inside a dream. Contemporaneous does not mean competing. Second, the influence tier drawn on the timeline is a citation-based proxy. It measures how much a paper was read, not whether it was right. We will meet influential papers with flawed assumptions, and quiet papers whose assumptions turned out to be the ones that survived. Now let us step into era one.",
+      "output_filename": "world-models-robotics/action_4ZNyefD8.mp3",
+      "character_count": 617,
+      "duration_seconds": 52.176,
+      "bytes": 417644,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_wNY1JfXs",
+      "text": "Now we step into era one, and the first milestone is Dyna — published by Richard Sutton at GTE Laboratories in July 1991. The subtitle on this page is deliberate: the loop we still run. Everything we meet later in this course, from Dreamer to MuZero to the video-prediction planners, is a variation on the diagram sitting in front of you right now.",
+      "output_filename": "world-models-robotics/action_wNY1JfXs.mp3",
+      "character_count": 348,
+      "duration_seconds": 29.064,
+      "bytes": 232748,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_NCUMTt98",
+      "text": "Start on the left with real experience. The agent acts in the environment, and it observes a transition — the immediate reward and the next state. That is one environment step, and it is the expensive commodity in this whole story.",
+      "output_filename": "world-models-robotics/action_NCUMTt98.mp3",
+      "character_count": 231,
+      "duration_seconds": 18.432,
+      "bytes": 147692,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_3-5k1-X3",
+      "text": "Those same real transitions also train a learned model. Let me gloss that once, because we will use it as shorthand for the rest of the session: a world model is a learned model of environment dynamics — something that takes a state and an action and predicts the resulting next state and reward. So a single interaction does double duty here: it improves behaviour, and it improves the predictor.",
+      "output_filename": "world-models-robotics/action_3-5k1-X3.mp3",
+      "character_count": 397,
+      "duration_seconds": 31.2,
+      "bytes": 249836,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_sFLQ1TxM",
+      "text": "Now the model can be queried. Sample states and actions, ask the model what would happen, and you get imagined transitions — synthetic experience at zero environment cost. You can mint a hundred of them for the price of one real step. This is the first appearance in the course of imagination as a computational resource rather than a metaphor.",
+      "output_filename": "world-models-robotics/action_sFLQ1TxM.mp3",
+      "character_count": 344,
+      "duration_seconds": 28.824,
+      "bytes": 230828,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ZH3k4f4l",
+      "text": "And here is the conceptual heart of Dyna, the part most people skim past. The update applied to those imagined transitions is the very same update rule used on real ones — the same value backup, or the same policy backup. Planning is not a separate algorithm bolted onto the side of learning; it is the reuse of the learning rule on model-generated experience. That one sentence is why this architecture is still the template three decades later.",
+      "output_filename": "world-models-robotics/action_ZH3k4f4l.mp3",
+      "character_count": 446,
+      "duration_seconds": 36.216,
+      "bytes": 289964,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_EiaWBlXF",
+      "text": "So when we reach Dreamer in era two, you should recognise it on sight: take this exact loop, replace the tabular backup with an actor-critic, replace the table-based model with a neural latent model, and you have what the Dreamer line calls latent imagination — and what the planning community would call representation-space planning. Same loop, same three-way integration of learning, planning, and reacting. But keep the last line of the slide in view, and read it carefully. If the model is wrong, every imagined transition injects that error into the update. An additive one-step bias can accumulate with the horizon. A biased local model can grow much faster than linearly when it is rolled out. A hundred imagined steps do not multiply error by exactly one hundred; the growth depends on the error dynamics, and there is no universal hundredfold law. What is universal is the risk: the update trusts states the real robot may never have visited. Hold onto that distinction. It is the central risk the rest of this course keeps circling back to.",
+      "output_filename": "world-models-robotics/action_EiaWBlXF.mp3",
+      "character_count": 1051,
+      "duration_seconds": 83.016,
+      "bytes": 664364,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_kJERpxF0",
+      "text": "That accumulation of model error along an imagined rollout is not a footnote — it is the exact problem the next milestone attacks. So let us look at how the field answered it, twenty years after Dyna, without pretending the growth rate is a fixed factor of one hundred.",
+      "output_filename": "world-models-robotics/action_kJERpxF0.mp3",
+      "character_count": 269,
+      "duration_seconds": 21.192,
+      "bytes": 169772,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_2vEy_ngG",
+      "text": "This is PILCO, from the University of Cambridge in 2011, by Marc Deisenroth and Carl Rasmussen. The paper’s title is PILCO: A Model-Based and Data-Efficient Approach to Policy Search. Probabilistic dynamics means the model returns a distribution over next states, not one next state. Data-efficient means the demonstration this timeline records: highly data-efficient control on real systems, a cart-pole and a unicycle. The timeline does not state a trial count or an interaction time, so we will not invent one.",
+      "output_filename": "world-models-robotics/action_2vEy_ngG.mp3",
+      "character_count": 513,
+      "duration_seconds": 44.16,
+      "bytes": 353516,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_NF5j7iei",
+      "text": "The architecture is two pieces. First, a Gaussian process model — a nonparametric Bayesian regressor — learns the dynamics from the data collected so far, and it returns a mean and a variance for every predicted transition. Second, policy search: instead of value iteration or tabular backups, we directly optimize the parameters of a parametric policy to minimize expected long-horizon cost. And here is the crucial move — the expectation is taken over the model's predictive distribution, not over the mean prediction alone. You marginalize the model uncertainty, which means you cannot optimize against a fiction the model happens to believe.",
+      "output_filename": "world-models-robotics/action_NF5j7iei.mp3",
+      "character_count": 645,
+      "duration_seconds": 53.064,
+      "bytes": 424748,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_P-OWrZ6P",
+      "text": "Notice what that buys you. If the policy wanders into a region of state space the Gaussian process has never seen, the predictive variance blows up, the expected cost blows up with it, and the optimizer is pushed back toward regions it can actually trust. Uncertainty becomes a built-in penalty on model exploitation — the model cannot lie to you cheaply, because its own error bars are part of the objective.",
+      "output_filename": "world-models-robotics/action_P-OWrZ6P.mp3",
+      "character_count": 409,
+      "duration_seconds": 32.664,
+      "bytes": 261548,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_C4-f_tqF",
+      "text": "Put this side by side with Dyna, which we just covered, and the contrast is sharp. Dyna's model was deterministic and tabular; planning meant one-step or n-step backups over a finite state table. PILCO has no table at all. The state is continuous, the model is probabilistic, and planning is not a backup — it is a long-horizon rollout of the policy through the Gaussian process, propagating distributions forward through a nonlinear function. Analytic moment matching does that propagation, which is why the whole thing was tractable in 2011.",
+      "output_filename": "world-models-robotics/action_C4-f_tqF.mp3",
+      "character_count": 543,
+      "duration_seconds": 44.712,
+      "bytes": 357932,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_LN1wdD3x",
+      "text": "So the gains over Dyna are exactly where you would expect: no tabular backups, genuine continuous control, and long-horizon reasoning about consequences rather than a myopic one-step lookahead. The sample-complexity claim to keep is the one the timeline actually makes: highly data-efficient control on a real cart-pole and a real unicycle. We will not attach a trial count the source does not give.",
+      "output_filename": "world-models-robotics/action_LN1wdD3x.mp3",
+      "character_count": 399,
+      "duration_seconds": 32.136,
+      "bytes": 257324,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_Nc2sMA8s",
+      "text": "But the limits are equally sharp, and they are what the rest of this course is reacting to. Gaussian processes scale cubically in the number of data points and poorly in state dimension — a cart-pole is fine, a dexterous hand is hopeless. And a Gaussian process over raw pixels was simply not on the table; image observations were out of reach, which is precisely what the next era, from states to pixels, sets out to fix.",
+      "output_filename": "world-models-robotics/action_Nc2sMA8s.mp3",
+      "character_count": 422,
+      "duration_seconds": 32.688,
+      "bytes": 261740,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_gWOu4UCg",
+      "text": "What survives all of that is the principle, and I want it stated plainly because you will meet it again and again: uncertainty-awareness is the antidote to model exploitation. Every method we will look at in the parallel branch — the PETS probabilistic ensembles, the short-rollout discipline of MBPO, the planning-horizon penalties in TD-MPC — is a different engineering answer to the question PILCO asked first in continuous control. Carry that question forward, because the pixel-based methods are about to make it much harder to answer.",
+      "output_filename": "world-models-robotics/action_gWOu4UCg.mp3",
+      "character_count": 540,
+      "duration_seconds": 43.536,
+      "bytes": 348524,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_OLjc20Sk",
+      "text": "We just spent the last segment on PILCO, where the model was a Gaussian process over a low-dimensional state vector you could measure directly. This page is where that comfortable setup breaks in two places at once. The title says it plainly: from states to pixels.",
+      "output_filename": "world-models-robotics/action_OLjc20Sk.mp3",
+      "character_count": 265,
+      "duration_seconds": 22.008,
+      "bytes": 176300,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_Of5kuwzv",
+      "text": "Two transitions happen here, and they are usually taught separately, which is a mistake. First, the Gaussian process is replaced by a neural network, so the dynamics model becomes deep and differentiable but no longer comes with calibrated uncertainty. Second, the state observation is replaced by raw images, so control has to happen either directly in pixel space or in a latent space that we learn. Keep those two transitions in mind as the two halves of the page.",
+      "output_filename": "world-models-robotics/action_Of5kuwzv.mp3",
+      "character_count": 467,
+      "duration_seconds": 36.384,
+      "bytes": 291308,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_SkvQWVHQ",
+      "text": "Left card, Berkeley, August 2017: neural dynamics plus model-predictive control. The recipe is simple to state. Collect trajectories on the real system, fit a deep network to predict the next state from the current state and the action, and then at test time run model-predictive control — MPC, meaning you optimize an action sequence against the learned model, execute only the first action, and re-plan from the new measurement.",
+      "output_filename": "world-models-robotics/action_SkvQWVHQ.mp3",
+      "character_count": 430,
+      "duration_seconds": 34.416,
+      "bytes": 275564,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_xoRJ3tV5",
+      "text": "Now notice the third bullet, the one that is easy to skip. After training on the model, they fine-tune model-free on the real system. Why? Because the learned model is biased wherever the data is thin, and the planner will happily exploit that bias. Re-planning helps — every new measurement partially absorbs the model error, so the closed loop is more forgiving than open-loop rollout. But it does not fully fix it, and that residual is exactly what the fine-tuning stage is there to repair. This is the question PILCO answered with probabilistic dynamics, now answered with feedback plus data.",
+      "output_filename": "world-models-robotics/action_xoRJ3tV5.mp3",
+      "character_count": 596,
+      "duration_seconds": 48.816,
+      "bytes": 390764,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_vST_v5_z",
+      "text": "Right card, Freiburg, June 2015: Embed to Control. Same year window, entirely different answer to the same problem. Instead of predicting in the observation space, they infer a compact latent state from the image and do the dynamics there.",
+      "output_filename": "world-models-robotics/action_vST_v5_z.mp3",
+      "character_count": 239,
+      "duration_seconds": 20.736,
+      "bytes": 166124,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_fnrgN1Y5",
+      "text": "The key design choice is local linearity. The latent dynamics are constrained to be locally linear, which means you can plan with the tools you already trust from linear control — quadratic cost, closed-form or iterative solutions — rather than doing nonlinear optimization against a black box. So: latent state inferred from raw images, locally linear dynamics in that latent space, planning and control done there.",
+      "output_filename": "world-models-robotics/action_fnrgN1Y5.mp3",
+      "character_count": 416,
+      "duration_seconds": 33.672,
+      "bytes": 269612,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_Sr6AWLTU",
+      "text": "And this bottom note is the conceptual distinction I want you to carry into Era Two. Dynamics in observation space: you predict pixels. That is high-dimensional, hugely redundant, and every pixel costs you accuracy you will never fully get back — but the prediction is directly checkable against what the camera sees. Dynamics in a learned latent space: cheap to roll out and easy to plan in, but the latent is a representation you chose, so model error and representation error get tangled together and are much harder to separate. Neither is free. Hold onto that trade-off, because every method from this point forward in the course is picking a side of it.",
+      "output_filename": "world-models-robotics/action_Sr6AWLTU.mp3",
+      "character_count": 659,
+      "duration_seconds": 53.04,
+      "bytes": 424556,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_vPjVZxKj",
+      "text": "We just spent the last page on the trade-off between state abstraction and model fidelity. Keep that in your pocket, because the next line of work picks a side in a way that is almost aggressively literal. Era one d — Visual Foresight. The idea is simple to state and hard to do: predict the next camera image, conditioned on the action you are about to take, and then plan by imagining which of those predicted futures looks best.",
+      "output_filename": "world-models-robotics/action_vPjVZxKj.mp3",
+      "character_count": 431,
+      "duration_seconds": 33.432,
+      "bytes": 267692,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_Sk55L7iE",
+      "text": "May 2016, Finn, Goodfellow and Levine. The setup is a robot arm and a camera. The model is a convolutional video predictor, and I will gloss that once: a learned model of environment dynamics whose state is literally the image. But note the conditioning. It takes the current frame plus a proposed sequence of motor commands and outputs the frames that would follow. The training data is self-supervised robot interaction — you run the arm, you record what happened. No labels, no reward, no dynamics parameters. Pixels in, pixels out.",
+      "output_filename": "world-models-robotics/action_Sk55L7iE.mp3",
+      "character_count": 535,
+      "duration_seconds": 47.232,
+      "bytes": 378092,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_kMz0VBns",
+      "text": "October 2016, later the ICRA 2017 version. Now they close the loop. The video model becomes the model inside model predictive control — MPC, the scheme where you optimize a short action sequence against a model, execute only the first step, then re-plan. So the robot looks at the camera, imagines the outcome of several candidate action sequences, and scores each one by how close the predicted final image is to a goal image. The objective lives in pixel space. That single design choice is what makes this the opposite corner from where we are heading next.",
+      "output_filename": "world-models-robotics/action_kMz0VBns.mp3",
+      "character_count": 560,
+      "duration_seconds": 49.344,
+      "bytes": 394988,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_umQNYgtW",
+      "text": "2018, Ebert and colleagues scale it. Multi-object scenes, raw-pixel manipulation end to end, several objects interacting with each other, and the framing shifts. Vision-based control is now described as model-based deep reinforcement learning: the video predictor is the model, and planning against it plays the role of policy improvement. This is the version that starts to look like a general recipe rather than a single demo.",
+      "output_filename": "world-models-robotics/action_umQNYgtW.mp3",
+      "character_count": 428,
+      "duration_seconds": 35.52,
+      "bytes": 284396,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_RJxETzLV",
+      "text": "Here is the positioning, and I want it stated precisely, because the contrast will do real work for the rest of the course. Visual Foresight is planning-based, not actor-based. It operates in pixel space, not in a latent state. And it is task-specific — the model is fit to the scene and the goal at hand. Dreamer, when we get there, sits in the exact opposite corner: latent, actor-based, one model reused across many tasks. Neither corner is strictly better. They are different bets about where the difficulty lives.",
+      "output_filename": "world-models-robotics/action_RJxETzLV.mp3",
+      "character_count": 518,
+      "duration_seconds": 42.552,
+      "bytes": 340652,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_uGQChqQs",
+      "text": "And now the failure modes, which you should read as the research agenda for eras two and three. Long-horizon predictions go blurry, because the model hedges under genuine uncertainty. Photometric error is not task-relevant: two images can differ enormously in pixels while being equivalent for the task, so a pixel loss punishes the harmless case and tolerates the fatal one. And errors compound — every re-planning step feeds a slightly wrong image back into the model. Blur, misaligned objective, drift. Almost every method in era two is an answer to one of those three.",
+      "output_filename": "world-models-robotics/action_uGQChqQs.mp3",
+      "character_count": 572,
+      "duration_seconds": 47.016,
+      "bytes": 376364,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ck5OLNmI",
+      "text": "Alright — before we push into era two, let's find out how much of the classical era actually stuck. Three questions, all conceptual: the distinctions, not the dates.",
+      "output_filename": "world-models-robotics/action_ck5OLNmI.mp3",
+      "character_count": 165,
+      "duration_seconds": 13.224,
+      "bytes": 106028,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_PlvDnpxm",
+      "text": "Work through them on your own and commit to an answer on each one — I'd rather see you reason to a wrong conclusion than recite a right one. Once you submit, we'll go through it together and take apart anything that tripped you up.",
+      "output_filename": "world-models-robotics/action_PlvDnpxm.mp3",
+      "character_count": 231,
+      "duration_seconds": 17.088,
+      "bytes": 136940,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_N_v2okIt",
+      "text": "Alright — quiz one is behind us. We now cross the line into the second era, and this is the page where the modern vocabulary of the field actually gets minted. Era two, part A: World Models, 2018. If you have heard 'world model' used as shorthand for an entire research program, this is the paper that made that shorthand stick.",
+      "output_filename": "world-models-robotics/action_N_v2okIt.mp3",
+      "character_count": 328,
+      "duration_seconds": 28.032,
+      "bytes": 224492,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ww5DHD2V",
+      "text": "The subtitle is the entire thesis in one line — learning entirely inside a dreamworld model, that is, a learned model of environment dynamics. The authors are David Ha and Jürgen Schmidhuber, at Google Brain and IDSIA, in March of 2018. The NeurIPS version went out under a different title: Recurrent World Models Facilitate Policy Evolution. Gloss the term once and then we use it as shorthand for the rest of the course: a world model is a learned model of environment dynamics. Here it is a learned model that you can roll forward in imagination.",
+      "output_filename": "world-models-robotics/action_ww5DHD2V.mp3",
+      "character_count": 549,
+      "duration_seconds": 46.464,
+      "bytes": 371948,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_8hFG_QNO",
+      "text": "The decomposition is three pieces, and it is worth memorizing because it survives, nearly unchanged, into most later latent world models. First, V — the Vision model. It is a variational autoencoder, a VAE: a probabilistic encoder into a compact latent space plus a decoder back to pixels. What the agent sees from then on is not the image, it is z, the latent code.",
+      "output_filename": "world-models-robotics/action_8hFG_QNO.mp3",
+      "character_count": 366,
+      "duration_seconds": 33.24,
+      "bytes": 266156,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_1dLT9pTn",
+      "text": "Second, M — the Memory model. It is an MDN-RNN, a mixture-density recurrent network: a recurrent net whose output is a mixture of Gaussians rather than one point, so it can express multi-modal next-state distributions. This is the latent dynamics model. Give it the current latent and the action, and it tells you which latents are plausible next, plus a reward and a done prediction in the original setup.",
+      "output_filename": "world-models-robotics/action_1dLT9pTn.mp3",
+      "character_count": 406,
+      "duration_seconds": 33.624,
+      "bytes": 269228,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_vwZPIYCf",
+      "text": "Third, C — the Controller. Deliberately tiny: a small near-linear policy, evolved rather than trained by backpropagation, using the covariance matrix adaptation evolution strategy. That choice is not an accident of available compute. There is a reason the beast pulling the cart is small.",
+      "output_filename": "world-models-robotics/action_vwZPIYCf.mp3",
+      "character_count": 288,
+      "duration_seconds": 24.96,
+      "bytes": 199916,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_QCjdBeXu",
+      "text": "And here is the design choice that made this the canonical imagination-trained actor: the policy is optimized inside the model's own hallucinated rollouts — inside the dream — not in the real environment. You collect a modest amount of real data, fit V and M, then evolve C against rewards computed from imagined latent trajectories. The real environment is only ever used to fit the model. Control happens entirely in the model.",
+      "output_filename": "world-models-robotics/action_QCjdBeXu.mp3",
+      "character_count": 429,
+      "duration_seconds": 36.36,
+      "bytes": 291116,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_fn48J3fW",
+      "text": "So why keep the controller tiny? Because of the compression argument. A low-dimensional latent plus a small, low-parameter controller is far cheaper to search than a policy over raw pixels. Evolution strategies degrade badly as parameter count grows, so shrinking the state and shrinking the policy push the optimization into a regime where a few thousand rollouts actually accomplish something. The representation does the heavy lifting so the optimizer does not have to.",
+      "output_filename": "world-models-robotics/action_fn48J3fW.mp3",
+      "character_count": 472,
+      "duration_seconds": 38.88,
+      "bytes": 311276,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_NdPVcvtA",
+      "text": "What crystallizes here, conceptually, is the distinction between latent dynamics and pixel dynamics. The state on which prediction and control operate is not the image — it is z and the recurrent hidden state. Everything downstream in this course, from PlaNet to Dreamer, inherits that commitment. And notice the competing labels, because this concept has two homes: 'latent imagination' and 'representation-space planning' name roughly the same move from different communities.",
+      "output_filename": "world-models-robotics/action_NdPVcvtA.mp3",
+      "character_count": 478,
+      "duration_seconds": 37.728,
+      "bytes": 302060,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_PWT3Yrdl",
+      "text": "Two caveats before we leave this page. First, the model is environment-specific: you fit a world model per game, per task, and there is no generalization story here at all. Second, the dream drifts — imagined latent dynamics diverge from reality as the rollout lengthens, and dream quality is not the same thing as control usefulness. A model can look visually poor and still be a fine substrate for a controller, or the reverse. Hold on to that distinction, because it is precisely where PlaNet and the recurrent state space model pick up on the next page.",
+      "output_filename": "world-models-robotics/action_PWT3Yrdl.mp3",
+      "character_count": 557,
+      "duration_seconds": 44.784,
+      "bytes": 358508,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_va4MIYtb",
+      "text": "So here is where that distinction pays off. PlaNet, and the architecture underneath it — the recurrent state space model — is the cleanest example in the whole course of a world model that plans and never learns an actor.",
+      "output_filename": "world-models-robotics/action_va4MIYtb.mp3",
+      "character_count": 221,
+      "duration_seconds": 17.04,
+      "bytes": 136556,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ThSEc1_C",
+      "text": "Quick gloss again, because it matters for everything that follows: a world model — a learned model of environment dynamics. Here it is learned directly from pixels, and the state it predicts in is not the image, it is a compact latent.",
+      "output_filename": "world-models-robotics/action_ThSEc1_C.mp3",
+      "character_count": 235,
+      "duration_seconds": 18.624,
+      "bytes": 149228,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_cHWKFbV1",
+      "text": "The RSSM has two paths, and this is the part people skim past. The first is deterministic: a recurrent hidden state that carries memory forward in time, integrating the action you took into everything you have seen so far. It is a summary of history, not a belief about the present.",
+      "output_filename": "world-models-robotics/action_cHWKFbV1.mp3",
+      "character_count": 282,
+      "duration_seconds": 23.64,
+      "bytes": 189356,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_GZ7ayDVq",
+      "text": "The second path is stochastic: a latent variable sampled at each step, which is where uncertainty lives. The deterministic path cannot represent ambiguity — it is a single point — so the stochastic path does that job. Hafner's ablation is blunt about it: remove either one and performance degrades. Memory without uncertainty, or uncertainty without memory, both fail.",
+      "output_filename": "world-models-robotics/action_GZ7ayDVq.mp3",
+      "character_count": 368,
+      "duration_seconds": 30.96,
+      "bytes": 247916,
+      "skipped_existing": false
+    },
+    {
+      "id": "action__A78Rn0D",
+      "text": "PlaNet — Hafner and colleagues, Google Brain, late 2018, published at ICML 2019 — learns those latent dynamics from pixels, plus a reward model on top of the same latent. That is the whole model. There is no policy network in the loss.",
+      "output_filename": "world-models-robotics/action__A78Rn0D.mp3",
+      "character_count": 235,
+      "duration_seconds": 22.344,
+      "bytes": 178988,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ThF2TU5o",
+      "text": "Which brings us to the objective. Planning happens by rolling imagined trajectories forward in that latent space and scoring candidate action sequences. You will see this called latent imagination, and you will also see it called representation-space planning — same object, two communities, and I will use both. The point is that the search happens in the model, at every step, online.",
+      "output_filename": "world-models-robotics/action_ThF2TU5o.mp3",
+      "character_count": 386,
+      "duration_seconds": 31.224,
+      "bytes": 250028,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_svnXshlo",
+      "text": "And the result that made people pay attention: on visual control suites, PlaNet matches some model-free methods while consuming far fewer environment steps. Fewer real interactions, more thinking — exactly what a world model is for.",
+      "output_filename": "world-models-robotics/action_svnXshlo.mp3",
+      "character_count": 232,
+      "duration_seconds": 18.888,
+      "bytes": 151340,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_a4h63ZVO",
+      "text": "One architectural note to carry forward. The RSSM you just saw is not a one-paper artifact. That same recurrent state space model becomes the dynamics core of the entire Dreamer family — same anatomy, different thing plugged on top. That is the pivot on the next page.",
+      "output_filename": "world-models-robotics/action_a4h63ZVO.mp3",
+      "character_count": 268,
+      "duration_seconds": 23.952,
+      "bytes": 191852,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_2tqXdmZK",
+      "text": "The recurrent state-space model we just assembled was the anatomy. On this page we plug a behavior-learning head onto that anatomy — and that is the Dreamer family. One model lineage, three generations, and a genuinely clean design lesson at every step.",
+      "output_filename": "world-models-robotics/action_2tqXdmZK.mp3",
+      "character_count": 253,
+      "duration_seconds": 21.216,
+      "bytes": 169964,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_3WRteHFO",
+      "text": "Dreamer, December 2019, published at ICLR 2020. The move that makes it a pivot point: instead of running model-predictive control against the model at test time, you train the actor and the critic on imagined rollouts inside the latent space. That is latent imagination — and in the planning literature the very same operation is often labeled representation-space planning. Two names, one object: you search, but you search during training, and you distill the search into weights.",
+      "output_filename": "world-models-robotics/action_3WRteHFO.mp3",
+      "character_count": 482,
+      "duration_seconds": 39.288,
+      "bytes": 314540,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_LD4YNCFB",
+      "text": "The mechanism is analytic value gradients. Because the learned dynamics are differentiable, you can backpropagate a value estimate all the way into the action sequence, rather than sampling action candidates and scoring them. The per-step planner is replaced by a learned policy. At deployment you get a fast reactive controller that never solves an optimization problem — the model has been amortized into the policy. That is the first design lesson: use the model at training time, and pay for it once.",
+      "output_filename": "world-models-robotics/action_LD4YNCFB.mp3",
+      "character_count": 504,
+      "duration_seconds": 40.152,
+      "bytes": 321452,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_MsYMuJ-q",
+      "text": "DreamerV2, October 2020, ICLR 2021. The question it asks is narrow and empirical: does the latent state really want to be a continuous Gaussian? Answer — no. V2 switches to categorical latents, a bank of discrete variables, plus a technique called KL balancing, which splits the KL divergence term so that the prior and the posterior are each pulled toward the other at different rates instead of one collapsing onto the other.",
+      "output_filename": "world-models-robotics/action_MsYMuJ-q.mp3",
+      "character_count": 427,
+      "duration_seconds": 38.064,
+      "bytes": 304748,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ARcWWK0a",
+      "text": "The payoff: mastering Atari directly from pixels, matching strong model-free agents that had far more environment interaction. Note what actually improved — the representation and the training loss, not a cleverer planner. Design lesson two: at this scale, the latent representation and the objective matter more than the sophistication of the search.",
+      "output_filename": "world-models-robotics/action_ARcWWK0a.mp3",
+      "character_count": 351,
+      "duration_seconds": 28.56,
+      "bytes": 228716,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_aoFd26mv",
+      "text": "DreamerV3, January 2023, and eventually the Nature 2025 paper titled Mastering diverse control tasks through world models. The ambition shifts from beating a benchmark to something more interesting: a single configuration that runs everywhere.",
+      "output_filename": "world-models-robotics/action_aoFd26mv.mp3",
+      "character_count": 243,
+      "duration_seconds": 21.888,
+      "bytes": 175340,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_efM1qlbY",
+      "text": "Three ingredients carry that claim. A symmetric logarithmic transform — symlog — to compress rewards and observations spanning many orders of magnitude into something a neural network can regress. Twohot return prediction: instead of predicting a scalar return, predict a distribution over a small set of bins, which handles heavy tails gracefully. And robustness normalization — scale-invariant, adaptive normalization layers so that the same hyperparameters survive very different signal magnitudes. The result: one configuration across Atari, visual continuous control, three-dimensional domains, and Minecraft diamonds obtained from scratch, meaning with no human demonstration data. Design lesson three: most of the brittleness people blamed on the world model was really brittleness in the loss functions.",
+      "output_filename": "world-models-robotics/action_efM1qlbY.mp3",
+      "character_count": 811,
+      "duration_seconds": 66.84,
+      "bytes": 534956,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_DXnIiCim",
+      "text": "Now the conceptual distinction this whole page is really about — planning versus imagination. PlaNet from the previous page planned. Dreamer imagines and then acts. Both consume exactly the same model.",
+      "output_filename": "world-models-robotics/action_DXnIiCim.mp3",
+      "character_count": 201,
+      "duration_seconds": 18.36,
+      "bytes": 147116,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_5hnqfOqd",
+      "text": "The difference is only where the search happens. Test time: you re-plan every step, you stay correctable, and you pay compute per control tick. Training time: you search once in the imagination loop, compress the result into a policy, and pay nothing at deployment. This is the trade the entire model-based literature keeps making, and it should tell you why later methods like MuZero and TD-MPC sit at various points in between.",
+      "output_filename": "world-models-robotics/action_5hnqfOqd.mp3",
+      "character_count": 429,
+      "duration_seconds": 34.56,
+      "bytes": 276716,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_2crlaZ1_",
+      "text": "A counterpoint worth naming now, because it becomes a whole stream later. IRIS, September 2022, swaps out the recurrent state-space model for a transformer over discrete tokens — dynamics as sequence modeling rather than as a hidden state that is rewritten each step. Tokens versus RSSM is a live architectural argument. And the trajectory from there is visible: DINO-WM and V-JEPA 2 push prediction out of pixels entirely and into the feature space of pretrained encoders. Hold that thought — it reappears in Era 3c.",
+      "output_filename": "world-models-robotics/action_2crlaZ1_.mp3",
+      "character_count": 517,
+      "duration_seconds": 45.072,
+      "bytes": 360812,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_hTwoHJ_c",
+      "text": "So: Dreamer replaced per-step planning with an imagination-trained actor; V2 fixed the latent; V3 fixed the loss functions and earned generality. Every one of those is the same model, differently tamed. Next page we look at the parallel branch that refused to amortize — PETS, MBPO, MuZero, TD-MPC — and ask why short rollouts and uncertainty estimates were the hill they chose to defend.",
+      "output_filename": "world-models-robotics/action_hTwoHJ_c.mp3",
+      "character_count": 388,
+      "duration_seconds": 34.32,
+      "bytes": 274796,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_r7sT2CX6",
+      "text": "Picking up exactly where we left off: Dreamer is one answer to model error — build a latent model, learn a policy inside it, never let the policy touch the real gradient. But it is not the only answer, and outside the imagination lineage it is not even the dominant one. This page lines up four competing answers, all aimed at the same failure mode: what do you do when your model is wrong? Note the framing of the title — none of these four fix model error by making the model perfect. Each makes a different structural choice about where to spend its error budget.",
+      "output_filename": "world-models-robotics/action_r7sT2CX6.mp3",
+      "character_count": 566,
+      "duration_seconds": 45.048,
+      "bytes": 360620,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_7Nnk3lZX",
+      "text": "Quick reset on vocabulary, because this is precisely where the field gets sloppy. A world model is a learned model of environment dynamics — a predictor that says, given the current state and an action, what comes next. That definition says nothing about pixels, nothing about decoders, and nothing about dreaming. So when a paper calls itself model-based, the interesting question is always the same: what did they choose to model, and what did they deliberately refuse to model?",
+      "output_filename": "world-models-robotics/action_7Nnk3lZX.mp3",
+      "character_count": 480,
+      "duration_seconds": 37.944,
+      "bytes": 303788,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_d6AfBT_P",
+      "text": "The table is the whole page, so read it down rather than across. Four columns: what the state space is, how uncertainty is represented, how long the rollout runs, and whether there is any test-time planning at all. Watch how those columns move together — they are not independent design choices. Push one and the other three bend, and that coupling is the actual content of this branch.",
+      "output_filename": "world-models-robotics/action_d6AfBT_P.mp3",
+      "character_count": 386,
+      "duration_seconds": 30.552,
+      "bytes": 244652,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_K0z4cJrq",
+      "text": "Start with PETS — probabilistic ensembles with trajectory sampling, May 2018, NeurIPS the same year. The lineage matters more than the acronym: it inherits PILCO's uncertainty-awareness, the Gaussian-process posterior we derived a few pages back, and swaps the Gaussian process for a neural ensemble. You propagate a distribution through the rollout instead of a point estimate, so the planner can distinguish between I know this and I am guessing here.",
+      "output_filename": "world-models-robotics/action_K0z4cJrq.mp3",
+      "character_count": 453,
+      "duration_seconds": 35.904,
+      "bytes": 287468,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_LQRdCdiB",
+      "text": "MBPO, June 2019, is the paper titled when to trust your model, and its answer is deliberately boring: do not fix the model, shorten the rollout. Branch model rollouts of a few steps off real states pulled from the replay buffer, and compounding error never gets the runway it needs to accumulate. Horizon control, not model quality, is the lever — and that is a genuinely different bet from PETS.",
+      "output_filename": "world-models-robotics/action_LQRdCdiB.mp3",
+      "character_count": 396,
+      "duration_seconds": 32.544,
+      "bytes": 260588,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_vtj9x4FL",
+      "text": "MuZero, November 2019 and Nature the following year, is the most philosophically aggressive of the four. Its model is a latent model trained only to be value-equivalent, policy-equivalent, and reward-equivalent. It never tries to reconstruct the observation. Write that claim down, because it is the one that generalizes: a useful model need not be a faithful simulator.",
+      "output_filename": "world-models-robotics/action_vtj9x4FL.mp3",
+      "character_count": 370,
+      "duration_seconds": 30.816,
+      "bytes": 246764,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_LhYosBcO",
+      "text": "And TD-MPC in 2022, then TD-MPC2 in 2023, closes the arc — an implicit, decoder-free latent model, value and policy learned by temporal-difference backup, and planning at test time with model-predictive control. No reconstruction loss anywhere in the objective. If you want one continuous-control baseline that has survived contact with real hardware, this is it, and it is our bridge into the robot lectures later in the course.",
+      "output_filename": "world-models-robotics/action_LhYosBcO.mp3",
+      "character_count": 429,
+      "duration_seconds": 38.784,
+      "bytes": 310508,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_LyXmr97Q",
+      "text": "Which brings us to the takeaway. Horizon control and implicit models bound the damage of model error without ever making the model accurate, and that reframing is the point of this page. Dreamer's answer — imagination plus an amortized policy — is a fifth option sitting in the same design space. It is the option this course spends the most time on, but it is a choice, not a definition of the field. Keep that distinction, because in the lab exercise you will be asked to pick a horizon and defend it.",
+      "output_filename": "world-models-robotics/action_LyXmr97Q.mp3",
+      "character_count": 503,
+      "duration_seconds": 40.368,
+      "bytes": 323180,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_1hkU65Ll",
+      "text": "Before the break I asked you to pick an imagination horizon and defend it. This is where you defend it. On this page you can set the horizon, the magnitude of the model error, and the size of the ensemble, and then watch what the controller actually does with that dream.",
+      "output_filename": "world-models-robotics/action_1hkU65Ll.mp3",
+      "character_count": 271,
+      "duration_seconds": 21.984,
+      "bytes": 176108,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_vMpkJdLj",
+      "text": "Notice there are two controllers, not one. On the planning side, the controller re-plans from the true state at every step, so it keeps test-time access to the model. On the actor side, the policy is distilled from imagined rollouts and then deployed with no model access at all. Same dream, very different place for the error to live.",
+      "output_filename": "world-models-robotics/action_vMpkJdLj.mp3",
+      "character_count": 335,
+      "duration_seconds": 27.264,
+      "bytes": 218348,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_IjcLl1tC",
+      "text": "Here the model is faithful, and the horizon is long. Longer horizons strictly help: the planner sees the whole manoeuvre coming and commits to it. Watch the position and velocity readouts settle rather than oscillate. With a perfect model, more imagination is just more information, which is the case everyone quietly assumes in the papers.",
+      "output_filename": "world-models-robotics/action_IjcLl1tC.mp3",
+      "character_count": 340,
+      "duration_seconds": 27.408,
+      "bytes": 219500,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_JJ0ll_4W",
+      "text": "Now keep the long horizon and add bias from a single model. The plan does not become visibly confused; it becomes confidently wrong. The imagined error accumulates along the rollout, so the tail of the horizon is fiction the planner still trusts. That is the compounding-error tradeoff in one picture.",
+      "output_filename": "world-models-robotics/action_JJ0ll_4W.mp3",
+      "character_count": 301,
+      "duration_seconds": 25.272,
+      "bytes": 202412,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_gr2RQLEB",
+      "text": "Averaging eight members with the same underlying bias is the PETS lesson. The epistemic scatter shrinks, so the ensemble stops being overconfident, but the systematic offset survives because every member shares it. Uncertainty reduction is not bias removal, and no amount of ensembling fixes an error the whole ensemble agrees on.",
+      "output_filename": "world-models-robotics/action_gr2RQLEB.mp3",
+      "character_count": 330,
+      "duration_seconds": 27.648,
+      "bytes": 221420,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_Ff4kMJnT",
+      "text": "Now switch to the actor. There is no test-time model to re-plan with, so whatever error the dream carried has been baked into the weights. Reduce the horizon and the compounding shrinks, but the policy also never learns the full manoeuvre, so you trade confident nonsense for myopia. Notice, finally, that the failure here is task-relevant error, not visual realism: a dream can look convincing and still be wrong in the one coordinate that matters. Try the short-horizon preset and the ensemble preset yourself, and ask what would falsify your horizon choice on real hardware.",
+      "output_filename": "world-models-robotics/action_Ff4kMJnT.mp3",
+      "character_count": 577,
+      "duration_seconds": 46.752,
+      "bytes": 374252,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_TSYF14CX",
+      "text": "Right — that lab was the rehearsal; this is the check. Four questions, and they're asking you to reason forward from a constraint to an architecture, not to name papers. Take each one on your own, commit to an answer even where you're unsure, and hold your reasoning — I'll go through the results with you as soon as you submit.",
+      "output_filename": "world-models-robotics/action_TSYF14CX.mp3",
+      "character_count": 328,
+      "duration_seconds": 24.576,
+      "bytes": 196844,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_PwQYG52z",
+      "text": "Before we debrief those quiz answers, let's keep the thread going and push the same argument one step further. Everything we have discussed in Era 2 so far — World Models, PlaNet, Dreamer, and the parallel branch of PETS, MBPO and MuZero — was demonstrated in simulation. So the obvious question is whether any of it survives contact with an actual physical machine.",
+      "output_filename": "world-models-robotics/action_PwQYG52z.mp3",
+      "character_count": 366,
+      "duration_seconds": 31.08,
+      "bytes": 248876,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_chjAfvqG",
+      "text": "This is Era two-D, the point where imagination moves onto real hardware. Two papers anchor this moment, and both matter less for their headline numbers than for what they establish is possible. We already learned dynamics in the previous segments; now we ask whether a learned model can drive a robot that is standing in a room.",
+      "output_filename": "world-models-robotics/action_chjAfvqG.mp3",
+      "character_count": 328,
+      "duration_seconds": 25.608,
+      "bytes": 205100,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_VwOJ5y3m",
+      "text": "The first is Dexterous Dynamics, from Nagabandi, Konolige, Levine and Kumar, a Google and Berkeley collaboration published at CoRL in 2019. What they did was take a learned deep dynamics model — a neural network trained to predict the next state of the system — pair it with online planning, and then run that loop on a physical five-fingered robot hand. That is the claim worth remembering: learned models support contact-rich control, not just the tidy, well-behaved dynamics of a simulated cart-pole. Contact is exactly where models are hardest to fit and where errors compound fastest. For a contact-rich medical manipulation task — a peg-in-hole on a surgical instrument, or a retraction against soft tissue — the same distinction is the one that matters: a photorealistic predicted image does not tell you whether the predicted contact is the contact the tissue felt. Nagabandi, Konolige, Levine, and Kumar’s claim is that a learned dynamics model plus online planning can support that contact-rich regime on a physical hand, not that video realism is a substitute for it.",
+      "output_filename": "world-models-robotics/action_VwOJ5y3m.mp3",
+      "character_count": 1078,
+      "duration_seconds": 86.184,
+      "bytes": 689708,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_BEcgnc4d",
+      "text": "The second is DayDreamer, from Wu, Escontrela, Hafner, Abbeel and Goldberg at Berkeley, CoRL 2022. This is Dreamer itself — the recurrent latent state space model plus imagined rollouts — running on real robots with no simulator anywhere in the loop. They learned quadruped walking from scratch in roughly an hour of real-world interaction, and the same recipe handled pick-and-place and visual navigation. An hour is the number to hold onto, because it is the difference between a demo and something a lab can actually iterate on.",
+      "output_filename": "world-models-robotics/action_BEcgnc4d.mp3",
+      "character_count": 531,
+      "duration_seconds": 43.704,
+      "bytes": 349868,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_myt1HaCV",
+      "text": "So why did it work? Three things, and only the first one is algorithmic. One, the sample efficiency of latent imagination: you extract more gradient signal per real interaction because you keep training inside the learned model rather than on the robot. Two, reward specification — somebody had to write down a reward that was actually learnable from the real sensors. Three, reset infrastructure: the unglamorous machinery that returns the robot to a sensible starting distribution thousands of times. This is an engineering result as much as an algorithmic one, and it is worth being honest about that.",
+      "output_filename": "world-models-robotics/action_myt1HaCV.mp3",
+      "character_count": 604,
+      "duration_seconds": 49.56,
+      "bytes": 396716,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_GfCICuJd",
+      "text": "That reframes the sim-to-real question completely. In the classical pipeline you train inside a simulator and then fight the reality gap. Here the world model is trained on the real robot, so there is no gap to cross — the failure modes instead become model quality and safety. Which brings us to the tension this era hands forward to everything that follows: online learning on hardware demands safe exploration, and safe exploration is precisely the thing the model is supposed to provide. The model has to be good before you can safely gather the data that makes it good.",
+      "output_filename": "world-models-robotics/action_GfCICuJd.mp3",
+      "character_count": 574,
+      "duration_seconds": 45.336,
+      "bytes": 362924,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_PmD68M24",
+      "text": "That closes the loop on imagination on real hardware. Now we step into the third era, and specifically its first sub-stream: scaling visual foresight. The previous era asked whether a learned model could be trained inside a dream for one task. This era asks a bigger question — can we train a predictor general enough to be a simulator, and then fold that foresight back into a policy? From January 2023 to December 2024, one conceptual shift, with the neighbouring navigation and imitation results named alongside the table.",
+      "output_filename": "world-models-robotics/action_PmD68M24.mp3",
+      "character_count": 525,
+      "duration_seconds": 45.024,
+      "bytes": 360428,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_9v6j00WV",
+      "text": "The opening move is UniPi, January 2023, later at NeurIPS. The idea is almost embarrassingly direct: treat text-guided video generation as a universal policy interface. You condition a video model on the instruction and the current frame, you sample the intended future, and then you extract actions from that generated video. Prediction stops being a side module and becomes the policy's own interface. One caveat worth naming now — what makes it work is not the pretty pixels, it is whether the sampled future is achievable by the body doing the acting.",
+      "output_filename": "world-models-robotics/action_9v6j00WV.mp3",
+      "character_count": 555,
+      "duration_seconds": 46.488,
+      "bytes": 372140,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_FkhkKXVM",
+      "text": "Follow the table down. October 2023 brings UniSim, from Google DeepMind and MIT, later at ICLR — an interactive real-world simulator learned from broad video and action data. That is the pivot point: the predictor is no longer task-specific, it is a generalist simulator you can query with actions. Then the tree branches on two axes. Compositionality and fidelity. RoboDreamer in April 2024 recombines objects and actions instead of generating a monolith. iVideoGPT in May 2024 scales autoregressive video transformers. IRASim in June 2024 goes after fine-grained manipulation, where the prediction has to be faithful to the commanded action, not merely plausible. Three neighbouring results sit just off this table and belong on the same map. Pathdreamer, posted in May 2021 and published at ICCV 2021, imagines future RGB, depth, and semantic views at unvisited indoor viewpoints and plans with those imagined observations. Video Language Planning, published at ICLR 2024, composes video generation with language for long-horizon embodied tasks. Dream to Manipulate, posted in December 2024 and published at ICLR 2025, uses compositional world models so imagined rollouts can improve imitation. They are the navigation, language-planning, and imitation cousins of the same visual-foresight line. None of them is a license to treat a plausible video as an action-faithful model.",
+      "output_filename": "world-models-robotics/action_FkhkKXVM.mp3",
+      "character_count": 1380,
+      "duration_seconds": 129.768,
+      "bytes": 1038380,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_3sUSBoVh",
+      "text": "And notice the last entry — Video Prediction Policy, December 2024. This is the end of the arc. The predictive visual representation is folded directly into a generalist policy. Foresight becomes an internal representation rather than a separate module you bolt on and call at test time. So the pipeline we started this era with, generate then decode, collapses into a single network that predicts and acts in the same latent space.",
+      "output_filename": "world-models-robotics/action_3sUSBoVh.mp3",
+      "character_count": 432,
+      "duration_seconds": 37.584,
+      "bytes": 300908,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_hrvjpz6k",
+      "text": "Which brings us to the axis on this panel — before and after. Before, the research question was: can the model predict the future? That question is now answered; the answer is yes, convincingly, on video. After, the question is sharper and less forgiving: is the prediction faithful to the commanded action, and is it useful downstream? A beautiful rollout that ignores the action you conditioned on is a movie, not a world model.",
+      "output_filename": "world-models-robotics/action_hrvjpz6k.mp3",
+      "character_count": 430,
+      "duration_seconds": 34.968,
+      "bytes": 279980,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_jJFykgFv",
+      "text": "So hold onto that pair of criteria for the next page, because they are exactly what breaks when we push visual foresight to foundation scale. Faithfulness to the action, and usefulness in the closed loop. Everything in era 3b is an attempt to satisfy both at once, and every evaluation you meet from here on should be read against those two words.",
+      "output_filename": "world-models-robotics/action_jJFykgFv.mp3",
+      "character_count": 347,
+      "duration_seconds": 27.912,
+      "bytes": 223532,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_q5LxQyvH",
+      "text": "So we arrive at era 3b — foundation-scale generalist world models. And notice what changed: on the previous page we were still asking whether a video model could plan for one task in one domain. Here the question becomes whether a single large model, trained on internet-scale video, can serve as a reusable simulator across many embodiments. A world model, once more — a learned model of environment dynamics, something you can roll forward and query for counterfactuals.",
+      "output_filename": "world-models-robotics/action_q5LxQyvH.mp3",
+      "character_count": 472,
+      "duration_seconds": 39.264,
+      "bytes": 314348,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_R8PVWJ1a",
+      "text": "The first clean instance is GAIA-1 from Wayve, September 2023. It is a large generative driving world model conditioned on images, text, and action simultaneously. That triple conditioning is the whole point: you can prompt it with a text description of what should happen, feed it the current camera frame, and steer with a driving action, and it produces branching plausible futures. This is what foundation scale buys in an embodied domain — not a better single-step predictor, but an interface: sample many futures from one model and choose among them.",
+      "output_filename": "world-models-robotics/action_R8PVWJ1a.mp3",
+      "character_count": 556,
+      "duration_seconds": 44.64,
+      "bytes": 357356,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ERtRvyIX",
+      "text": "Genie from Google DeepMind, February 2024, published at ICML, pushes on a different axis — and this is the one I want you to sit with, because it is conceptually the sharpest move of the era. Genie learns latent actions from unlabeled video. There are no action labels anywhere in training. The model infers a latent action from the way unlabeled frames change — the timeline does not require us to call that code discrete — and that inferred action space is then promptable: you can play the generated environment. A generalist model trained with zero action supervision, yet controllable. That is a genuinely new claim, not a scaling claim.",
+      "output_filename": "world-models-robotics/action_ERtRvyIX.mp3",
+      "character_count": 642,
+      "duration_seconds": 53.76,
+      "bytes": 430316,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_o5PiGdFF",
+      "text": "Then Cosmos, NVIDIA, January 2025, with Cosmos-Predict 2.5 following in October of that same year. Cosmos is best read as a deliberate infrastructure play: world foundation models released openly as shared substrate for synthetic data generation, simulation, and policy evaluation. Alongside it sits the stream of unified latent-action work — Unified World Models in April 2025 doing joint video-action diffusion, Genie Envisioner in August 2025 as a manipulation platform with an explicit action decoder, Motus in December 2025 as a unified latent-action world model, and GigaWorld-0 in November 2025 positioned frankly as a data engine rather than a planner. The direction of travel is clear: the latent action space of Genie and the action-conditioned generation of GAIA-1 are being fused into one model that both understands and is steered.",
+      "output_filename": "world-models-robotics/action_o5PiGdFF.mp3",
+      "character_count": 844,
+      "duration_seconds": 73.608,
+      "bytes": 589100,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_QcZf9u0r",
+      "text": "Now, the slide heading on the right says reading the claims, and that is the analytical heart of this page. When you read a 2025 world-model paper, you must separate what is being claimed as science from what is being claimed as infrastructure, because these two claims have completely different falsification conditions. Three sub-claims to keep apart.",
+      "output_filename": "world-models-robotics/action_QcZf9u0r.mp3",
+      "character_count": 353,
+      "duration_seconds": 26.928,
+      "bytes": 215660,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_d0g0nSbL",
+      "text": "First, what scale buys. It buys breadth — coverage of scenes, objects, and dynamics regimes no task-specific simulator could ever enumerate — and it buys controllability, in the sense that conditioning interfaces now let you specify a desired outcome rather than only sample from a distribution. Those two are real, measurable wins, and the demo videos are not lying about them.",
+      "output_filename": "world-models-robotics/action_d0g0nSbL.mp3",
+      "character_count": 378,
+      "duration_seconds": 31.512,
+      "bytes": 252332,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_Q4Pv3-9-",
+      "text": "Second, the scientific claim: faithful dynamics. And here the evidence is not in yet. Generating a video that looks physically right is not the same as a model whose dynamics you can trust over a rollout long enough to plan in, and the two are routinely conflated in the introduction sections. Faithful dynamics — unproven at this scale, and I would say unproven in any way that would satisfy an evaluation scientist.",
+      "output_filename": "world-models-robotics/action_Q4Pv3-9-.mp3",
+      "character_count": 417,
+      "duration_seconds": 33.072,
+      "bytes": 264812,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_rCRDbAl4",
+      "text": "Third, the infrastructure claim: a shared simulator plus data engine. This one is independently valuable even if the science claim fails. If Cosmos or GigaWorld-0 gives a lab a cheap, diverse, partially controllable source of training data and a common harness for policy evaluation, that is worth building regardless of whether the internal representation is physically faithful. So end the page here: era 3b is a real turn, and it is a turn toward generality and infrastructure, with action-faithfulness and closed-loop usefulness still very much open questions. Hold on to that pair of words for the next two pages — generality bought, faithfulness unproven — because era 3c and era 3d are precisely the attempts to pay the second bill.",
+      "output_filename": "world-models-robotics/action_rCRDbAl4.mp3",
+      "character_count": 739,
+      "duration_seconds": 60.984,
+      "bytes": 488108,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_gb3wFhsX",
+      "text": "So era 3b bought us generality and left faithfulness unproven. This page is the first of two attempts to pay that bill. And the way to read it is not as a list of four papers, but as a table of choices about what the state of the world actually is. Look at the comparison here — pixels and video on one side, then latent feature vectors, then three-D occupancy or four-D scene representations, then particle graphs, then symbolic predicates. For each row, ask a single question: what does the model predict, and what does that prediction buy you that a decoded image does not?",
+      "output_filename": "world-models-robotics/action_gb3wFhsX.mp3",
+      "character_count": 576,
+      "duration_seconds": 46.224,
+      "bytes": 370028,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_EvxLGTqi",
+      "text": "Start with the physics-structured column. RoboCraft, from May 2022, represents an elasto-plastic object not as an image but as a cloud of particles wired together by a graph neural network, and learns the dynamics directly over that particle graph. The point is that you get material behaviour — squashing, dough, cloth — out of the representation itself. Then TesserAct, April 2025, pushes toward four-D embodied world models: it predicts a temporally consistent three-D scene over time, so the geometry stays coherent as the horizon rolls forward instead of drifting like a stack of generated frames.",
+      "output_filename": "world-models-robotics/action_EvxLGTqi.mp3",
+      "character_count": 602,
+      "duration_seconds": 50.304,
+      "bytes": 402668,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_pgzN9n6G",
+      "text": "The geometric column makes the same trade more aggressively. OccWorld, November 2023, later published at ECCV 2024, does not generate future video at all — it predicts future three-D occupancy. That is a much coarser output than a photorealistic frame, and that is the entire argument: occupancy is what a planner needs, it is directly consumable by a collision check, and it does not waste capacity hallucinating texture on a wall.",
+      "output_filename": "world-models-robotics/action_pgzN9n6G.mp3",
+      "character_count": 432,
+      "duration_seconds": 37.344,
+      "bytes": 298988,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_NBpfQdbf",
+      "text": "And then the abstract end of the table. VisualPredicator, October 2024, ICLR 2025, learns neuro-symbolic predicates — small, discrete, verifiable relations over objects — deliberately trading pixel fidelity for planning-relevant abstraction. The claim there is that if your downstream consumer is a symbolic planner, then a predicate that says one block is on top of another is worth more than a thousand well-rendered frames, because it plugs straight into search.",
+      "output_filename": "world-models-robotics/action_NBpfQdbf.mp3",
+      "character_count": 465,
+      "duration_seconds": 39.744,
+      "bytes": 318188,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_jOLsSwuR",
+      "text": "Now the sharpest version of this critique, and the one that gives the page its title. The JEPA argument, joint-embedding predictive architecture, says that predicting in representation space — predicting missing embeddings rather than pixels — is the right objective. I-JEPA, January 2023, showed it on images. DINO-WM, November 2024, plans directly on frozen pretrained features and gets zero-shot transfer, because it never had to relearn a decoder. V-JEPA 2, June 2025, scales the same idea to video for understanding, prediction, and robot planning. The LeCun-style claim underneath all of it is blunt: pixel reconstruction is the wrong objective, because most of a pixel's entropy is detail that no controller ever needs.",
+      "output_filename": "world-models-robotics/action_jOLsSwuR.mp3",
+      "character_count": 726,
+      "duration_seconds": 63.816,
+      "bytes": 510764,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_O3B00VeF",
+      "text": "So notice what unifies the page despite four different outputs. Every one of these methods is answering the same question: which features of the world are worth predicting? Pixels, latent embeddings, occupancy, particles, predicates — that is one axis, and it is the axis era 3b never touched. Hold on to that table, because the next page asks the question it invites but does not answer: once you have picked a representation, how do you actually evaluate it — fidelity, or closed-loop usefulness?",
+      "output_filename": "world-models-robotics/action_O3B00VeF.mp3",
+      "character_count": 498,
+      "duration_seconds": 39.288,
+      "bytes": 314540,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_pGaLZ8b4",
+      "text": "Let's pick up exactly where we stopped. We settled the representation question on the previous page, and it handed us back a harder one: how do you evaluate a world model — a learned model of environment dynamics? This page attacks it in two halves. First, we sort the recent literature by how tightly the model is coupled to the policy. Then we ask what a benchmark actually has to measure for any of it to count as progress.",
+      "output_filename": "world-models-robotics/action_pGaLZ8b4.mp3",
+      "character_count": 426,
+      "duration_seconds": 33.696,
+      "bytes": 269804,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_X8A_U2sR",
+      "text": "Here is the organizing axis: a coupling spectrum, running from loose to tight. Loose means the model is a separate object that the policy merely queries. Tight means the model has been folded into the policy's own parameters, so there is no separate object left to query. There are four rungs, and every paper I am about to name sits on one of them.",
+      "output_filename": "world-models-robotics/action_X8A_U2sR.mp3",
+      "character_count": 349,
+      "duration_seconds": 28.248,
+      "bytes": 226220,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_5s0uNdds",
+      "text": "Rung one, the loosest: the separate planner. The model is trained on its own objective, the policy never sees it, and at test time you plan through the model and execute. This is exactly the architecture of Era 1 — Dyna's learned dynamics queried by a planner, PILCO's probabilistic model used for policy improvement. It is the baseline coupling, and everything else on this page is a response to its inefficiency.",
+      "output_filename": "world-models-robotics/action_5s0uNdds.mp3",
+      "character_count": 414,
+      "duration_seconds": 34.368,
+      "bytes": 275180,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_eeQVWvmo",
+      "text": "Rung two: the model as a data engine. You stop planning through the model at test time and instead use it to manufacture training data. DreamGen, from May 2025 at CoRL, generates neural trajectories that improve generalization of a downstream policy. GigaWorld-0, in November 2025, pushes the same idea to synthetic-experience scale. The model and the policy now touch — but only through the dataset, never through the loss.",
+      "output_filename": "world-models-robotics/action_eeQVWvmo.mp3",
+      "character_count": 424,
+      "duration_seconds": 38.112,
+      "bytes": 305132,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_bbVkItAx",
+      "text": "Rung three: the model as an auxiliary training objective inside the policy. Now the coupling is in the loss. FLARE, posted in May 2025 and published at CoRL 2025, trains visual-motor policies with an implicit world-modeling objective, so foresight is folded into the policy rather than decoded as pixels. DiWA, published at CoRL 2025, adapts a diffusion policy using a world model trained on play data, so much of the fine-tuning happens in imagination. WMPO, posted in November 2025 and published at ICLR 2026, uses a world model to optimize vision-language-action policies. Do not collapse those three into one deployment story. An amortized actor can leave the model behind at test time. FLARE’s objective stays inside the policy. WMPO’s optimizer still uses the model while it improves the VLA. Whether the model is queried online is a separate design choice from whether it was in the training loop.",
+      "output_filename": "world-models-robotics/action_bbVkItAx.mp3",
+      "character_count": 904,
+      "duration_seconds": 84.312,
+      "bytes": 674732,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_hy4abcWl",
+      "text": "Rung four, the tightest: into the weights. Cosmos Policy, January 2026, takes a video world model — a backbone trained to predict future frames — and fine-tunes it directly for visuomotor control and planning. There is no separate model any more. Prediction and control share one set of parameters, and the distinction we have been drawing for seventeen pages quietly dissolves.",
+      "output_filename": "world-models-robotics/action_hy4abcWl.mp3",
+      "character_count": 378,
+      "duration_seconds": 32.184,
+      "bytes": 257708,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_k4mAuQv9",
+      "text": "Which brings us to evaluation in the closed loop, and the tools this timeline actually records. EWMBench scores embodied world models on scene, motion, and semantic quality, which is a video-quality benchmark and not a control result. World-in-World, posted in October 2025 and published at ICLR 2026, asks the decisive question: are the predicted futures useful for embodied decisions in a closed loop, or only visually plausible? Two surveys bracket that question. The 2024 survey Understanding World or Predicting Future?, from Tsinghua and later published in ACM Computing Surveys, organizes the literature around understanding the present and predicting the future, and it includes a robotics section. The 2026 survey World Model for Robot Learning, from Nanyang Technological University and collaborators, posted on 30 April 2026 and published in the International Journal of Robotics Research on 28 September 2026, is policy-centric: how predictive models are coupled to policies, how they serve as learned simulators, and how robotic video world models scale toward controllable, structured, and foundation-scale formulations. For a modular or medical robot, the closed-loop metric has to be task success under the real contact and kinematic constraints — pose error, force, or a clinical checkpoint — not Fréchet Video Distance.",
+      "output_filename": "world-models-robotics/action_k4mAuQv9.mp3",
+      "character_count": 1337,
+      "duration_seconds": 110.736,
+      "bytes": 886124,
+      "skipped_existing": false
+    },
+    {
+      "id": "action__1LNKz_L",
+      "text": "And here is the sentence I want you to carry out of this page. Plausible is not action-faithful, and action-faithful is not control-useful. A photorealistic dream can be produced by a model that ignores the action you conditioned on, and a model that respects the action perfectly can still be useless to a controller that needs the right detail at the right moment. Video metrics are not proxies for any of that. Keep that three-way distinction in hand — Quiz 3 is built on it.",
+      "output_filename": "world-models-robotics/action__1LNKz_L.mp3",
+      "character_count": 478,
+      "duration_seconds": 37.704,
+      "bytes": 301868,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_71u8wgRM",
+      "text": "As I said a moment ago, Quiz 3 is built on exactly that three-way distinction — what the model is, what it actually predicts, and whether it earns its keep in the closed loop. Four questions, mixed formats, including one written answer where I want a criterion stated precisely enough that it could fail.",
+      "output_filename": "world-models-robotics/action_71u8wgRM.mp3",
+      "character_count": 304,
+      "duration_seconds": 23.592,
+      "bytes": 188972,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_gANgDRCg",
+      "text": "Work through them on your own — no need to hedge toward what you think I want to hear, and no conferring with each other. Commit to a position on each one. Once you submit, I'll come back and we'll take apart the ones that bit, question by question.",
+      "output_filename": "world-models-robotics/action_gANgDRCg.mp3",
+      "character_count": 249,
+      "duration_seconds": 18.6,
+      "bytes": 149036,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_oXv8QAyf",
+      "text": "Good. The quiz is closed, but the argument is not. This final segment is the capstone seminar: Design and Defend a World-Model plus Robot-Policy Pipeline. Here you stop reading about other people's design decisions and make your own, under constraints you cannot wriggle out of. The driving goal is a research proposal for one real manipulation or locomotion task — an operational task spec with a compute and data ledger, a committed choice of world-model representation and architecture, an explicit coupling from that model to the policy with named mechanisms for controlling model error, and a closed-loop evaluation plan that accounts for sim-to-real transfer and compute honestly. Then you hand that proposal to another team, who will play a hostile reviewer panel, and you deliver the defended version: a one-paragraph abstract backed by numbers you can trace back to every earlier decision you made. Four milestones. First, anchor the task and the budget — pick something concrete, a deformable object, a legged robot on unknown terrain, long-horizon mobile manipulation, and state the robot, the sensors, and the data budget. Second, commit to a representation and architecture — latent, pixel or video, 3D, symbolic — and justify it against the compute and data you actually have, and say what the choice costs and discards. Third, couple the model to the policy — test-time planning, imagination-trained actor, implicit foresight objective, or data engine — and predict its dominant failure mode before your reviewers find it. Fourth, evaluate, red-team, and defend: baselines, an ablation of the world model itself, a sim-to-real protocol, and a metric that separates video quality from control usefulness. Two habits I want you to carry in from everything we just covered. Gloss your terms once — world model, a learned model of environment dynamics — and then keep them precise. And never report a prediction metric and call it a control result. Open the project workspace now and start with milestone one: write your task spec and your ledger. A proposal that cannot state its budget cannot state its claim.",
+      "output_filename": "world-models-robotics/action_oXv8QAyf.mp3",
+      "character_count": 2122,
+      "duration_seconds": 168.936,
+      "bytes": 1351724,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_FlXN_qog",
+      "text": "One last thing before you go. The three eras we walked through — Dyna's loop, the probabilistic dynamics of PILCO, the latent imagination of Dreamer, the parallel branch of PETS and MBPO and MuZero and TD-MPC, and the foundation-scale world models of the last era — are not a progression toward one correct architecture. They are a set of trade-offs that keep reappearing because the constraints keep reappearing. Every time you choose a representation, you discard something. Every time you extend the imagination horizon, you borrow against compounding error. Every time you claim generalization, someone has to ask what would falsify it on hardware and what that would cost in wall-clock hours. That is the whole job, and it is the job you are about to do in this capstone. Be specific, be traceable, and be the reviewer you would fear. Good luck — I will be circulating through the workspace while you start on milestone one.",
+      "output_filename": "world-models-robotics/action_FlXN_qog.mp3",
+      "character_count": 929,
+      "duration_seconds": 75.624,
+      "bytes": 605228,
+      "skipped_existing": false
+    }
+  ],
+  "failures": [],
+  "elapsed_seconds": 1542.5,
+  "clip_count": 124,
+  "failed_count": 0,
+  "total_duration_seconds": 4871.688,
+  "total_bytes": 39002768
+}

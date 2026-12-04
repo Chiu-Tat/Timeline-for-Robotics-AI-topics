@@ -1,0 +1,1180 @@
+{
+  "classroom": "design-control-codesign",
+  "engine": "kokoro",
+  "model": "hexgrad/Kokoro-82M",
+  "package_version": "0.9.4",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "lang_code": "a",
+  "sample_rate": 24000,
+  "bitrate": "64k",
+  "actions": [
+    {
+      "id": "action_lIVeIXNA",
+      "text": "Welcome to this course on the co-design of robot bodies and brains. Over the next sessions we will trace a thirty-year arc, from the evolved virtual creatures of 1994 to the unified generative models appearing in 2026, and our organizing question is the one on this slide: what does it actually mean to optimize a morphology and a controller together, rather than one against the other?",
+      "output_filename": "design-control-codesign/action_lIVeIXNA.mp3",
+      "character_count": 386,
+      "duration_seconds": 27.648,
+      "bytes": 221420,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_CUcBHoYL",
+      "text": "Here is the working definition we will carry through the whole course. Co-design treats the body and the controller as coupled decision variables in a single optimization problem: the design variables describing topology, geometry, and material properties, together with the parameters of a control policy, are all optimized jointly against a shared task objective. The classical alternative treats the plant as a fixed constraint — you build the robot, then you tune the controller. That asymmetry is precisely what we are going to dismantle.",
+      "output_filename": "design-control-codesign/action_CUcBHoYL.mp3",
+      "character_count": 543,
+      "duration_seconds": 38.4,
+      "bytes": 307436,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_9HyH1jgP",
+      "text": "This comparison makes the distinction concrete. In the sequential regime, the morphology is frozen early — call it theta fixed — and all remaining effort goes into tuning the policy. It is tractable, and it is how most of robotics has historically been done. In the co-design regime, theta and the policy are optimized in the same loop, which means a change to the body can invalidate a policy that was previously optimal, and a change to the policy can make a previously mediocre body attractive. The search space is a product space, and that has consequences for credit assignment that we will return to repeatedly.",
+      "output_filename": "design-control-codesign/action_9HyH1jgP.mp3",
+      "character_count": 617,
+      "duration_seconds": 43.464,
+      "bytes": 347948,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_xc1Bfj-h",
+      "text": "Why does that coupling actually pay off? Two directions of dependence, and they are not symmetric. First, the set of achievable policies is bounded by the morphology: a controller cannot make a leg that has no range of motion produce a stride. Second, the best morphology depends on the policy class you are willing to search over. A body that is excellent for a hand-tuned gait generator may be poor for a learned policy with different inductive biases. Joint optimization is the only formulation that can exploit both directions at once — and it is also the only one that can be misled by them.",
+      "output_filename": "design-control-codesign/action_xc1Bfj-h.mp3",
+      "character_count": 596,
+      "duration_seconds": 42.696,
+      "bytes": 341804,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_6UXHN1s2",
+      "text": "To keep our vocabulary precise, we distinguish four regimes. Control-only optimization fixes the body and searches over policies. Body-only optimization fixes the policy class and searches over morphologies — often reported in the literature as a design study without a learned controller. Alternating optimization updates one while holding the other, which is essentially block coordinate descent and inherits its failure modes, including cycling between design and policy. True joint optimization updates both in a common objective, ideally through a shared gradient or a shared evolutionary population. When we read a paper this term, the first question I want you to ask is which of these four regimes it actually occupies.",
+      "output_filename": "design-control-codesign/action_6UXHN1s2.mp3",
+      "character_count": 727,
+      "duration_seconds": 53.328,
+      "bytes": 426860,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_Y6yyIZUN",
+      "text": "This bar chart is a teaching schematic of the four regimes, scored from 1 to 5. It is not a table of published returns, and the heights are not benchmark scores. Coupling used is how much of the body–controller dependence the optimizer is allowed to exploit: almost none when the body is frozen, partial when only the body is searched against a frozen policy class, block-wise under alternation, and both directions at once under joint co-design. Fabrication exposure rises when the body is a free design variable that is not yet tied to a grammar, a module kit, or a machine that already exists. The measured gaps in this literature are task-specific. We will meet the ones this timeline actually records: David Ha’s 2018 morphology search, which solved BipedalWalkerHardcore far faster than a fixed body and grew longer, thinner, asymmetric Ant legs with larger rear limbs; Schaff, Sedal, and Walter’s 2022 pneumatic crawlers, which more than doubled an expert design after zero-shot transfer; and Huy Ha, C. Karen Liu, and Shuran Song’s 2026 fabricated ALOHA, whose tracking error fell by more than 70 percent relative to the original hardware.",
+      "output_filename": "design-control-codesign/action_Y6yyIZUN.mp3",
+      "character_count": 1147,
+      "duration_seconds": 82.824,
+      "bytes": 662828,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_8VOZ-epv",
+      "text": "Finally, the roadmap for the whole course. Chronologically we cross four eras. Technically we will follow seven research streams — evolutionary design, soft robotics and computational fabrication, differentiable physics, learning-based and grammar-constrained approaches, transform-and-control, benchmarking, and the current generative and foundation-model line. And cutting across all of them, three recurring tensions: fabricability, evaluation, and sim-to-real. Those tensions will reappear on nearly every page, so hold onto them. Let us begin.",
+      "output_filename": "design-control-codesign/action_8VOZ-epv.mp3",
+      "character_count": 548,
+      "duration_seconds": 40.848,
+      "bytes": 327020,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_B-wHunHH",
+      "text": "Before we can talk about optimizing bodies and brains together, we need to justify why the body deserves to be in the optimization loop at all. That justification is morphological computation.",
+      "output_filename": "design-control-codesign/action_B-wHunHH.mp3",
+      "character_count": 192,
+      "duration_seconds": 14.136,
+      "bytes": 113324,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_J65EO2yn",
+      "text": "The subtitle states the thesis bluntly: the body is part of the controller. Not a passive plant that the controller merely reacts to, but a computational substrate in its own right.",
+      "output_filename": "design-control-codesign/action_J65EO2yn.mp3",
+      "character_count": 181,
+      "duration_seconds": 12.84,
+      "bytes": 102956,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_CXaEMM_y",
+      "text": "The claim, following Pfeifer and Bongard's 2006 book How the Body Shapes the Way We Think, is that shape, materials, sensing, and passive dynamics all do computational work. A compliant leg absorbs a landing without any control signal being computed. That absorbed disturbance is work the controller never had to do, which means the control problem you face is strictly simpler than the one an abstract model would predict.",
+      "output_filename": "design-control-codesign/action_CXaEMM_y.mp3",
+      "character_count": 423,
+      "duration_seconds": 30.912,
+      "bytes": 247532,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_9IWBj0kX",
+      "text": "Now the design implication, and this is the pivot of the whole lecture. If you optimize a controller against a fixed body, you are solving the wrong problem — you are compensating for a morphology that a joint search would have changed. The controller you get back is not merely suboptimal, it is optimized for a body that should not exist.",
+      "output_filename": "design-control-codesign/action_9IWBj0kX.mp3",
+      "character_count": 340,
+      "duration_seconds": 22.728,
+      "bytes": 182060,
+      "skipped_existing": false
+    },
+    {
+      "id": "action__DB_bgmn",
+      "text": "One caveat on status, so we do not overclaim. This argument is conceptual, not algorithmic. It introduces no new solver and no new benchmark. But it is the standard justification cited by every later co-design stream we will cover, so it earns its place as our foundation.",
+      "output_filename": "design-control-codesign/action__DB_bgmn.mp3",
+      "character_count": 272,
+      "duration_seconds": 22.08,
+      "bytes": 176876,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_UrboyRYD",
+      "text": "That leaves an uncomfortable question, which I want you to hold for the rest of the session: if the body computes, what exactly counts as the controller? This framing returns in the soft-material layouts, the differentiable swimmers, and the learned embodiment generators we reach later. Keep it in view.",
+      "output_filename": "design-control-codesign/action_UrboyRYD.mp3",
+      "character_count": 304,
+      "duration_seconds": 21.12,
+      "bytes": 169196,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_y-ULbJVK",
+      "text": "With the framing established, we can now enter the historical record. Era 1 runs from 1994 to 2012: virtual creatures in simulation first, then evolved designs crossing into physical fabrication. Three works anchor this period, and I want you to read each one as a claim about what an encoding can reach.",
+      "output_filename": "design-control-codesign/action_y-ULbJVK.mp3",
+      "character_count": 304,
+      "duration_seconds": 23.736,
+      "bytes": 190124,
+      "skipped_existing": false
+    },
+    {
+      "id": "action__qYiCUZG",
+      "text": "It begins with Karl Sims in 1994, Evolving Virtual Creatures. The genotype is a directed graph. The same graph is read twice: once as a hierarchy of rigid parts and joints that defines a three-dimensional articulated body, and once as the neural circuitry that drives those joints. A genetic algorithm then searches that shared graph against a task fitness — swim, walk, jump, follow a light. Body and controller are not designed in sequence; they are invented together, by the same mutation operator acting on the same string.",
+      "output_filename": "design-control-codesign/action__qYiCUZG.mp3",
+      "character_count": 527,
+      "duration_seconds": 40.536,
+      "bytes": 324524,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_dYoTAbAs",
+      "text": "Six years later, GOLEM 2000, from Lipson and Pollack in Nature, takes the step that matters for everything downstream: the design leaves the simulator. The population is made of bars, linear actuators, and neurons. Evolution produces a morphology, and that morphology is then printed in thermoplastic, fitted with motors, and run by the evolved network on a microcontroller. Notice what co-design means here — the fitness landscape included manufacturability implicitly, because the artifact had to be buildable at all.",
+      "output_filename": "design-control-codesign/action_dYoTAbAs.mp3",
+      "character_count": 519,
+      "duration_seconds": 38.592,
+      "bytes": 308972,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_VLGp2cBx",
+      "text": "The third anchor, generative representations in 2003, from Hornby, Lipson, and Pollack, shifts the argument from the fitness function to the genotype. Instead of mutating raw command strings, they evolve an L-system program that compiles into assembly commands. That buys reuse, regularity, and hierarchy — a single mutation can rescale a repeated module across the whole body. The lesson is that mutating a compressed program explores a very different space than mutating the unfolded description.",
+      "output_filename": "design-control-codesign/action_VLGp2cBx.mp3",
+      "character_count": 498,
+      "duration_seconds": 37.368,
+      "bytes": 299180,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_FTWNQViM",
+      "text": "The table sets these three side by side across four axes: representation, search operator, fabrication, and the key limitation of each. Read down the representation column and you can see the field's central variable changing — from the direct graph of Sims, to the physical-parts-and-neurons encoding of GOLEM, to the generative L-system program. Note also where fabrication appears. Only GOLEM closes the loop to hardware, and that is precisely where its limitations concentrate.",
+      "output_filename": "design-control-codesign/action_FTWNQViM.mp3",
+      "character_count": 481,
+      "duration_seconds": 35.184,
+      "bytes": 281708,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_OnlZn9e_",
+      "text": "Which brings us to the era takeaway, and I want this to stay with you. Encoding and search operators — not only the fitness function — determine which designs are reachable at all. A fitness function ranks what you can already express; the encoding decides what can be expressed in the first place. Every method we meet from here on, the CPPNs, the developmental encodings, the grammars, the tokenized generative models, is a variation on that same question. Hold onto it as we move forward.",
+      "output_filename": "design-control-codesign/action_OnlZn9e_.mp3",
+      "character_count": 491,
+      "duration_seconds": 35.352,
+      "bytes": 283052,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_-bKZNz-t",
+      "text": "Let's pick up the thread we left off with. On the previous page I said that every era of co-design is a variation on one question: how do you represent a body so that search can actually find good ones? This page is where that question becomes a first-class research contribution. The answer, historically, was the CPPN — the compositional pattern-producing network.",
+      "output_filename": "design-control-codesign/action_-bKZNz-t.mp3",
+      "character_count": 366,
+      "duration_seconds": 26.688,
+      "bytes": 213740,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_HWaq0iRO",
+      "text": "Start with the failure mode. A direct encoding assigns a genotype slot to every voxel or every joint angle. It is transparent, it is easy to implement, and it is a trap. Search cost scales with resolution — double the grid, and you have cubed the search space. Worse, nothing in that representation biases you toward regularity. Direct encodings produce irregular bodies, and irregular bodies are hard to fabricate and hard to control.",
+      "output_filename": "design-control-codesign/action_HWaq0iRO.mp3",
+      "character_count": 435,
+      "duration_seconds": 33.408,
+      "bytes": 267500,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_-WztWURi",
+      "text": "The table lays out the three canonical families side by side. Direct voxel or command-string encodings: the largest search space, and no regularity bias and no fabricability bias whatsoever. CPPNs: a compact network, queried over space, which paints symmetric, multi-scale patterns — developmental rather than per-voxel. And L-system grammars: a rewriting rule set whose outputs are regular by construction. Look at the last column especially — that is where each family actually landed in the literature.",
+      "output_filename": "design-control-codesign/action_-WztWURi.mp3",
+      "character_count": 505,
+      "duration_seconds": 38.16,
+      "bytes": 305516,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_efbsFpgL",
+      "text": "Here is the conceptual payoff, and it is the sentence I want you to remember from this lecture. A generative encoding is an implicit prior over the design space. You are not just compressing the genotype — you are choosing which morphologies are reachable at all. Stanley's CPPN, from 2007, is a network queried over continuous space, so nearby points in space get nearby outputs, and that geometric smoothness is what produces symmetry and repeated modules for free.",
+      "output_filename": "design-control-codesign/action_efbsFpgL.mp3",
+      "character_count": 467,
+      "duration_seconds": 34.416,
+      "bytes": 275564,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_FaarEYtI",
+      "text": "Trace the through-line at the bottom of the slide. 2003: L-systems, where a grammar rewrites symbols into limb segments, and regularity is a property of the production rules.",
+      "output_filename": "design-control-codesign/action_FaarEYtI.mp3",
+      "character_count": 174,
+      "duration_seconds": 12.792,
+      "bytes": 102572,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_vG1FTMFr",
+      "text": "2013: CPPN-NEAT applied to soft bodies, where the network is queried over material space rather than occupancy — and NEAT evolves the network topology alongside the weights.",
+      "output_filename": "design-control-codesign/action_vG1FTMFr.mp3",
+      "character_count": 173,
+      "duration_seconds": 13.968,
+      "bytes": 111980,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_aXR8T_xN",
+      "text": "2020: RoboGrammar, which puts a graph grammar in front of the search so that only legal, buildable bodies are ever generated.",
+      "output_filename": "design-control-codesign/action_aXR8T_xN.mp3",
+      "character_count": 125,
+      "duration_seconds": 9.624,
+      "bytes": 77228,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ufmxO1Ks",
+      "text": "And 2024: LLM mutation operators, where the prior is no longer hand-specified in the encoding at all — it is learned and carried in the model's weights. Same move, four times over: constrain the search space with a good representation, and the optimiser's job gets easier.",
+      "output_filename": "design-control-codesign/action_ufmxO1Ks.mp3",
+      "character_count": 272,
+      "duration_seconds": 20.736,
+      "bytes": 166124,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_Hqx5VT7Q",
+      "text": "So when you read a co-design paper from here on, ask two questions before you look at any fitness curve. First, what distribution over designs does this encoding actually induce? Second, does that distribution respect the constraints that matter downstream — modularity, symmetry, fabricability? The representation is not bookkeeping. It is the contribution.",
+      "output_filename": "design-control-codesign/action_Hqx5VT7Q.mp3",
+      "character_count": 358,
+      "duration_seconds": 27.576,
+      "bytes": 220844,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_Ne4VptLG",
+      "text": "Before we move into Era 2, let's put the framing and encoding arguments we just built under some pressure. Three questions, each asking you to reason rather than recall — take them one at a time and commit to an answer on your own. I'll join you once you've submitted, and we'll work through whatever needs unpacking.",
+      "output_filename": "design-control-codesign/action_Ne4VptLG.mp3",
+      "character_count": 317,
+      "duration_seconds": 21.72,
+      "bytes": 173996,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_EwOBy6Lx",
+      "text": "Let's leave the concept check behind and step into the second era, which this slide frames as Soft Bodies, Encodings, and Computational Design, roughly 2013 to 2018. Watch what moves here. After two decades of drawing kinematic trees, the object of design itself changes — the body is no longer a set of rigid links but a spatial distribution of material, and fabrication stops being a post-hoc detail and enters the loop as an explicit constraint.",
+      "output_filename": "design-control-codesign/action_EwOBy6Lx.mp3",
+      "character_count": 448,
+      "duration_seconds": 34.248,
+      "bytes": 274220,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_cfJgDyec",
+      "text": "The precursor is technically just outside the window: the 2011 soft robot manufacture work by Hiller and Lipson. It sets the agenda for everything on this slide, so treat it as the opening move rather than a historical footnote.",
+      "output_filename": "design-control-codesign/action_cfJgDyec.mp3",
+      "character_count": 228,
+      "duration_seconds": 16.896,
+      "bytes": 135404,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_GHBgqJM9",
+      "text": "They evolve over a three-dimensional field of three material classes — hard, soft, and expanding — and read the resulting layout back out as a physical object. Two demonstrations carry the paper: designed cantilevers whose deflections match a prescribed curve, and a pressure-actuated crawler that genuinely locomotes. Please notice the structural change: the genotype is a material layout, and the phenotype is something you can actually print.",
+      "output_filename": "design-control-codesign/action_GHBgqJM9.mp3",
+      "character_count": 445,
+      "duration_seconds": 31.44,
+      "bytes": 251756,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_dmmpJ_UG",
+      "text": "In 2013 comes Unshackling Evolution by Cheney, MacCurdy, Clune and Lipson. They evolve voxel soft robots in VoxCAD using CPPN-NEAT — so the developmental encoding we spent the previous pages on moves from controlled demonstration to a soft-robotics workhorse.",
+      "output_filename": "design-control-codesign/action_dmmpJ_UG.mp3",
+      "character_count": 259,
+      "duration_seconds": 21.336,
+      "bytes": 170924,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_-SlnkPYh",
+      "text": "And their headline result is itself an encoding claim: CPPNs beat direct voxel encoding, and the advantage grows with body size. Adding extra material types increases morphological diversity, while complexity penalties keep the search from drifting into unstructured blobs. That is exactly the regularity argument we covered earlier, now backed by a soft-body benchmark rather than a toy task.",
+      "output_filename": "design-control-codesign/action_-SlnkPYh.mp3",
+      "character_count": 393,
+      "duration_seconds": 30.168,
+      "bytes": 241580,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_kOiNXMn-",
+      "text": "2015 brings Printable Robotic Creatures from Megaro and colleagues at ETH Zurich and Disney Research, and it inverts the pipeline. Instead of generate-then-fabricate, we get an interactive design loop in which a fast trajectory optimizer keeps the morphology compatible with off-the-shelf servos and three-dimensionally printable parts.",
+      "output_filename": "design-control-codesign/action_kOiNXMn-.mp3",
+      "character_count": 336,
+      "duration_seconds": 24.36,
+      "bytes": 195116,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_2zJAdzkp",
+      "text": "Look at what that trajectory optimizer is really doing. It functions as a feasibility oracle sitting inside the design loop: if the body cannot execute the motion with available actuators, the design is corrected before anyone prints it. This is fabrication-aware, human-in-the-loop co-design, and it is a different research bet from pure evolutionary search.",
+      "output_filename": "design-control-codesign/action_2zJAdzkp.mp3",
+      "character_count": 359,
+      "duration_seconds": 25.8,
+      "bytes": 206636,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_csULegva",
+      "text": "Also 2015, the Doncieux survey of evolutionary robotics. Its value for us is framing rather than results: it situates morphology–control co-evolution inside the broader evolutionary robotics programme — a research agenda, not a curiosity — which is precisely why this era's papers can be read as a coordinated push.",
+      "output_filename": "design-control-codesign/action_csULegva.mp3",
+      "character_count": 315,
+      "duration_seconds": 25.224,
+      "bytes": 202028,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_e-yvoD0B",
+      "text": "So let me compress the era shift into one sentence you can carry forward. In era one, we optimized kinematic trees in simulation and worried about fabrication afterwards. In era two, we optimize material layouts, and fabrication constraints shape the search from the first generation. Hold on to that distinction — the fragility problems it creates are exactly what we take up next.",
+      "output_filename": "design-control-codesign/action_e-yvoD0B.mp3",
+      "character_count": 382,
+      "duration_seconds": 28.68,
+      "bytes": 229676,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_S3Tbcm-e",
+      "text": "We closed the last page on the fragility that encodings introduce. Now let's make that failure mode concrete, and then follow the field's response to it.",
+      "output_filename": "design-control-codesign/action_S3Tbcm-e.mp3",
+      "character_count": 153,
+      "duration_seconds": 11.064,
+      "bytes": 88748,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_m8YLr-HV",
+      "text": "The claim on this page is deliberately uncomfortable: co-evolution of body and controller is not merely slow, it is structurally prone to throwing away good ideas before they have had a chance to prove themselves.",
+      "output_filename": "design-control-codesign/action_m8YLr-HV.mp3",
+      "character_count": 213,
+      "duration_seconds": 14.304,
+      "bytes": 114668,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_UIx1B5ST",
+      "text": "Here is the mechanism, the credit lag. The body can mutate in a single generation — a leg lengthens, a joint is added, a mass is redistributed. The controller, however, needs many generations of optimization to exploit that new morphology. So for the first several generations the pair looks terrible, and selection, which only sees fitness, discards it.",
+      "output_filename": "design-control-codesign/action_UIx1B5ST.mp3",
+      "character_count": 354,
+      "duration_seconds": 26.568,
+      "bytes": 212780,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_XMNQUynG",
+      "text": "Notice what this really is. Fitness is a joint signal, but the two partners innovate on different timescales. Any hill-climbing pressure applied to the sum will systematically punish whoever is slower to adapt — which, almost always, is the controller.",
+      "output_filename": "design-control-codesign/action_XMNQUynG.mp3",
+      "character_count": 252,
+      "duration_seconds": 18.768,
+      "bytes": 150380,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_y0mPFGJ7",
+      "text": "The 2017 innovation-protection remedy from Cheney, Bongard, SunSpiral and Lipson attacks exactly that. Each morphology carries a morphological age. Selection is then Pareto over two objectives: fitness and age. A young body plan is shielded as long as it is young, so it survives the lag window and gets its controller time to catch up — and the reported effect is a substantial improvement in travel distance.",
+      "output_filename": "design-control-codesign/action_y0mPFGJ7.mp3",
+      "character_count": 410,
+      "duration_seconds": 31.632,
+      "bytes": 253292,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_d_pT_amJ",
+      "text": "The important generalization is that this is not a quirk of one algorithm. It is a structural problem of any bi-level co-optimization: whenever one level's evaluation depends on the other level's convergence, and the two converge at different rates, you get this bias. Age-based shielding is one patch on a general wound.",
+      "output_filename": "design-control-codesign/action_d_pT_amJ.mp3",
+      "character_count": 321,
+      "duration_seconds": 23.088,
+      "bytes": 184940,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_U2XkIzN0",
+      "text": "The 2018 pivot takes a different route. Instead of protecting individual body plans, the nlimb work treats morphology itself as a distribution — a learned, continuous parameterization updated by deep reinforcement learning, so the body is no longer a discrete candidate to be kept or killed. Ha's reinforcement learning for agent design runs population-based policy gradients that improve body and gait together in the same loop.",
+      "output_filename": "design-control-codesign/action_U2XkIzN0.mp3",
+      "character_count": 429,
+      "duration_seconds": 31.584,
+      "bytes": 252908,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_x1-_gr65",
+      "text": "And the empirical surprise is worth pausing on, with the two 2018 papers kept distinct. David Ha’s population-based policy-gradient search, later published in Artificial Life, grew longer, thinner, asymmetric Ant legs with larger rear limbs and a much higher score. On BipedalWalkerHardcore the same style of morphology search solved the task far faster than control-only training, and a size penalty produced lighter robots that still walked. Schaff, Yunis, Chakrabarti, and Walter’s nlimb result is the companion claim on Roboschool Hopper, Walker, and Ant: a shared policy and a distribution over body parameters beat fixed-body baselines. Both results are simulation results. The hardware question comes later, with the 2022 soft crawlers.",
+      "output_filename": "design-control-codesign/action_x1-_gr65.mp3",
+      "character_count": 743,
+      "duration_seconds": 55.992,
+      "bytes": 448172,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ROCRBniJ",
+      "text": "So the throughline is this: the fragility is real, and the two fixes — protecting young innovations, or replacing discrete selection with a learned distribution — set up the next era. If the problem is that we cannot get a gradient from fitness to morphology, the obvious next question is whether we can get a gradient through the physics itself. That is where we go next.",
+      "output_filename": "design-control-codesign/action_ROCRBniJ.mp3",
+      "character_count": 372,
+      "duration_seconds": 25.536,
+      "bytes": 204524,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_GWznKPxn",
+      "text": "So we arrive at the second of the two great streams: gradients through physics. The claim here is deceptively simple. If the simulator itself is differentiable, then morphology and control no longer need to be searched over — they can be optimized together.",
+      "output_filename": "design-control-codesign/action_GWznKPxn.mp3",
+      "character_count": 257,
+      "duration_seconds": 18.312,
+      "bytes": 146732,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_BRMg5t7G",
+      "text": "That is the whole promise, condensed into one line: a single backward pass yields gradients with respect to both the body and the controller. Contrast that with what we just covered on the evolutionary side, where the gradient had to be estimated from fitness samples. Here the chain rule does the credit assignment for us.",
+      "output_filename": "design-control-codesign/action_BRMg5t7G.mp3",
+      "character_count": 323,
+      "duration_seconds": 22.464,
+      "bytes": 179948,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_nr3Z8vYX",
+      "text": "The 2017 work by Ha, Coros, Alspach, Kim and Yamane is the cleanest statement of the idea. They jointly optimize link lengths, actuator placement, the motion trajectory, the actuator inputs, and the contact forces — all at once — while respecting the dynamics constraints. The mechanism is the implicit function theorem: because the simulator's state is defined implicitly by its constraint equations, you can differentiate through the solution without unrolling the solver.",
+      "output_filename": "design-control-codesign/action_nr3Z8vYX.mp3",
+      "character_count": 474,
+      "duration_seconds": 34.176,
+      "bytes": 273644,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_tL3eQqgT",
+      "text": "Two years later, Spielberg and colleagues at MIT CSAIL closed the loop with learning. They place a learned latent observer inside a differentiable material point method simulator, so gradients flow end-to-end all the way back to the material parameters and the control policy. Notice what changed: the simulator is now a learned, differentiable model, which buys us gradients through contact-rich granular and soft media that an analytic solver would struggle to expose.",
+      "output_filename": "design-control-codesign/action_tL3eQqgT.mp3",
+      "character_count": 470,
+      "duration_seconds": 33.36,
+      "bytes": 267116,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_BAONumcC",
+      "text": "DiffAqua in 2021 takes a different route into the same territory. Rather than parameterizing shape directly, it represents a swimmer's geometry as a Wasserstein barycenter of bio-inspired basis shapes, and then backpropagates through a differentiable fluid–body simulation. The objective is explicit and physical: swim speed, energy expenditure, and stability. The barycenter parameterization is what makes the shape space smooth enough for gradients to be meaningful.",
+      "output_filename": "design-control-codesign/action_BAONumcC.mp3",
+      "character_count": 468,
+      "duration_seconds": 34.776,
+      "bytes": 278444,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_rabCN-j1",
+      "text": "DiffHand, also 2021, is the one that should interest the experimentalists most. It uses a deformation-based morphology parameterization, so the design variable is a smooth deformation field rather than a discrete set of links, and it derives analytical gradients through contact-rich dynamics. Crucially, they evaluate real hands and arms, not just simulated ones — which is exactly the kind of evidence we should be demanding.",
+      "output_filename": "design-control-codesign/action_rabCN-j1.mp3",
+      "character_count": 427,
+      "duration_seconds": 31.608,
+      "bytes": 253100,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_sKrr_FT1",
+      "text": "Now the trade-off, and I want you to hold onto it, because it structures everything from here on. Gradient-based co-design is sample-efficient and handles continuous geometry gracefully. But it requires a differentiable simulator, and it handles discrete topology poorly — you cannot differentiate with respect to the number of links or the presence of a joint. That is not a minor caveat; it is the boundary of the entire research program, and it is precisely where the grammar-based and generative approaches we will see later come in.",
+      "output_filename": "design-control-codesign/action_sKrr_FT1.mp3",
+      "character_count": 537,
+      "duration_seconds": 36.24,
+      "bytes": 290156,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_6Y_pfnZ5",
+      "text": "Let's put that to the test. Three questions on matching problem structure to optimization family — try each one on your own first, without going back to the slides.",
+      "output_filename": "design-control-codesign/action_6Y_pfnZ5.mp3",
+      "character_count": 164,
+      "duration_seconds": 11.784,
+      "bytes": 94508,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_Zc8PENik",
+      "text": "Work through them carefully, commit to an answer for each, and I'll join you once you've submitted to go through anything that gave you trouble.",
+      "output_filename": "design-control-codesign/action_Zc8PENik.mp3",
+      "character_count": 144,
+      "duration_seconds": 8.688,
+      "bytes": 69740,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_-WgHJHCd",
+      "text": "We have just closed out the evolutionary era and the concept check, so let's step into Era 3, spanning 2019 to 2023, which I label learning-based co-design at scale. The shift here is structural rather than cosmetic. From 1994 onward, the design loop was driven by an outer evolutionary search, and the controller was either a hand-designed reflex or a small neural network retrained for each candidate body. In this era, deep reinforcement learning becomes the inner engine, and the morphology search is either wrapped around it or folded directly into the policy itself. Three papers anchor the period, and I want you to hold each of them to a specific claim.",
+      "output_filename": "design-control-codesign/action_-WgHJHCd.mp3",
+      "character_count": 661,
+      "duration_seconds": 48.12,
+      "bytes": 385196,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_cnsNMk5W",
+      "text": "The first is Neural Graph Evolution from 2019, by Wang, Zhou, Fidler and Ba. Their contribution is a universal graph neural network controller trained once with proximal policy optimization. Because the controller operates over a graph representation of the skeleton, it transfers across different body topologies instead of requiring a fresh controller for every candidate. That directly attacks the bottleneck we identified earlier: the per-candidate retraining cost that made evolutionary co-design so expensive. Ask yourself as we go whether the transfer is genuinely topological generalization or a strong prior over a narrow family of skeletons.",
+      "output_filename": "design-control-codesign/action_cnsNMk5W.mp3",
+      "character_count": 651,
+      "duration_seconds": 47.856,
+      "bytes": 383084,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_yTI6Wu0z",
+      "text": "The second is Hardware as Policy from 2020, by Chen, He and Ciocarlie. Here the morphological parameters themselves, the pulley radii, the spring stiffnesses, the preload angles, are declared to be policy parameters and optimized jointly with the control policy by the same gradient signal. This is the cleanest statement in the era of the argument that alternating design then control is suboptimal: if you fix the body before optimizing the brain, you can lock yourself into a body whose best controller is still mediocre. They later validated the result on a physical hand, which matters, because it moves the claim out of simulation.",
+      "output_filename": "design-control-codesign/action_yTI6Wu0z.mp3",
+      "character_count": 637,
+      "duration_seconds": 45.408,
+      "bytes": 363500,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_3g6GJAKt",
+      "text": "The third is DERL from 2021, by Gupta, Savarese, Ganguli and Fei-Fei. Instead of a single body, they maintain a population of UNIMAL morphologies, each paired with its own deep reinforcement learning policy, and they evolve that population through a curriculum of progressively harder environments. The payoff they report is what they call morphological intelligence: bodies that are not merely optimized for one task but that retain robustness and adaptability when the environment shifts. Notice the bi-level structure here. The outer loop is evolutionary, and the inner loop is a full reinforcement learning run per individual, which is precisely where the compute bill accumulates.",
+      "output_filename": "design-control-codesign/action_3g6GJAKt.mp3",
+      "character_count": 685,
+      "duration_seconds": 50.016,
+      "bytes": 400364,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_OM2HcfN2",
+      "text": "The curves are a schematic of the pattern DERL reports, not a digitization of the figure in Gupta, Savarese, Ganguli, and Fei-Fei, and the vertical axis is not a published return. What the result actually claims — first posted in February 2021 and later published in Nature Communications — is morphological intelligence: a population of UNIMAL bodies, each with its own deep RL controller trained from scratch for millions of steps, becomes more robust, adaptable, and diverse than control-only training on a fixed body as environments get harder. Read the divergence as that claim, not as evidence by itself. The cost is the bi-level bill: the outer evolutionary loop multiplies a full inner RL run per body. Neural Graph Evolution tried to cut that bill by sharing one graph-network policy, trained with PPO, across skeletons with different numbers of joints. DERL pays the bill instead. The transform-and-control line we turn to next tries to collapse the two loops so experience is not thrown away when the body changes.",
+      "output_filename": "design-control-codesign/action_OM2HcfN2.mp3",
+      "character_count": 1025,
+      "duration_seconds": 75.768,
+      "bytes": 606380,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_rWXAZJmF",
+      "text": "This is the page where that tension we just carried forward gets resolved, at least architecturally. Transform-and-control is the formulation that became the standard reinforcement learning template for co-design, and I want to walk you through the original idea and then the two refinements that matter most.",
+      "output_filename": "design-control-codesign/action_rWXAZJmF.mp3",
+      "character_count": 309,
+      "duration_seconds": 21.144,
+      "bytes": 169388,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ta7a5c--",
+      "text": "The one-line summary is this: a single policy that redesigns its own body. Not a population of bodies evolved outside the learner, not an outer loop that pauses to hand down a new morphology. One policy, acting inside one episode, that decides both what its body should be and how that body should move.",
+      "output_filename": "design-control-codesign/action_ta7a5c--.mp3",
+      "character_count": 303,
+      "duration_seconds": 22.536,
+      "bytes": 180524,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_mGDANDtn",
+      "text": "The key conceptual move is the collapse of the bi-level loop. In the classic formulation you have an outer loop searching over morphology and an inner loop training a controller for each candidate. Transform2Act makes the policy itself emit transform actions and motor actions in alternation, so the design decision and the control decision come from the same network. Two consequences follow immediately. First, experience is shared across morphologies, because every rollout informs one shared set of parameters rather than being thrown away when a body is discarded. Second, the adaptation lag is internalized. Instead of paying a wall-clock cost to retrain a controller after each morphological change, the policy learns to expect the change and to be robust to it.",
+      "output_filename": "design-control-codesign/action_mGDANDtn.mp3",
+      "character_count": 769,
+      "duration_seconds": 55.656,
+      "bytes": 445484,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_hvVntomZ",
+      "text": "That 2021 paper by Yuan, Song, Luo, Sun, and Kitani is the canonical reference. Within a single episode a graph policy applies transform actions that edit the skeleton and joint attributes, then motor actions that actuate the result. Proximal policy optimization then assigns credit for those design actions using the task reward that arrives later. Notice how blunt that credit assignment is: the design action is scored by whatever return eventually materializes, with no structural signal telling the policy which design choice caused which part of the outcome. Hold onto that weakness, because it is precisely what the later work attacks.",
+      "output_filename": "design-control-codesign/action_hvVntomZ.mp3",
+      "character_count": 642,
+      "duration_seconds": 48.312,
+      "bytes": 386732,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_REbF_5Oh",
+      "text": "BodyGen, from Lu and colleagues at Tsinghua and Ant Group in 2025, keeps the transform-and-control skeleton but rebuilds the machinery around it. Three changes matter. A transformer backbone replaces the graph network, so the policy can scale with morphology complexity. A topology-aware positional encoding, TopoPE, keeps the representation of a joint stable as limbs are added, which means the policy does not have to relearn what a given joint means every time the body grows. And the temporal credit between design reward and control reward is explicitly rebalanced, rather than left to a single undifferentiated return.",
+      "output_filename": "design-control-codesign/action_REbF_5Oh.mp3",
+      "character_count": 624,
+      "duration_seconds": 46.56,
+      "bytes": 372716,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ZOSOXvu-",
+      "text": "The 2026 Stackelberg PPO line, from Dai, Wang, Ashley, and Schmidhuber, attacks the remaining assumption, which is subtler than it looks. Standard co-design PPO implicitly assumes the controller is frozen while the body is chosen. Framing the body as a leader and the controller as a follower that will adapt to whatever body it is given changes the objective: the body is selected in anticipation of the follower's best response. In practice this yields noticeably more stable training than standard PPO co-design, because the policy stops being surprised by its own controller.",
+      "output_filename": "design-control-codesign/action_ZOSOXvu-.mp3",
+      "character_count": 579,
+      "duration_seconds": 43.8,
+      "bytes": 350636,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_pi4U3dl2",
+      "text": "Read the table along its three axes and the whole lineage becomes legible. Representation moves from graph networks to topology-aware transformers. Credit assignment moves from a single late task return to explicitly rebalanced design and control rewards, and finally to a leader-follower anticipation structure. And the assumption about the controller moves from frozen, to shared-parameter and robust, to strategically adaptive. So the template survived, but every one of its weak joints was individually repaired. What is still missing, and we will pick this up shortly, is a guarantee that any of these morphologies is actually buildable.",
+      "output_filename": "design-control-codesign/action_pi4U3dl2.mp3",
+      "character_count": 642,
+      "duration_seconds": 45.48,
+      "bytes": 364076,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_-1DKymME",
+      "text": "Having seen that a single policy can be trained to redesign its own body, let's turn to a stream that takes the opposite stance: instead of making the design space editable and continuous, make it discrete, enumerable, and — crucially — legal by construction.",
+      "output_filename": "design-control-codesign/action_-1DKymME.mp3",
+      "character_count": 259,
+      "duration_seconds": 18.36,
+      "bytes": 147116,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ikr-b-Xl",
+      "text": "The framing here is grammars for legal robot bodies. The claim embedded in that title is that the design space should be defined by a formal language, so that every string the language can generate corresponds to a robot we could actually build.",
+      "output_filename": "design-control-codesign/action_ikr-b-Xl.mp3",
+      "character_count": 245,
+      "duration_seconds": 16.992,
+      "bytes": 136172,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_PH99EOfA",
+      "text": "That gives us the one-line version up top: search is restricted to fabricable topologies. The constraint is not a term in the objective that the optimizer can trade away — it defines the search space itself.",
+      "output_filename": "design-control-codesign/action_PH99EOfA.mp3",
+      "character_count": 207,
+      "duration_seconds": 15.0,
+      "bytes": 120236,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_gdqU-7eI",
+      "text": "Start with RoboGrammar, Zhao and colleagues at MIT CSAIL in 2020. They wrote a bio-inspired recursive graph grammar whose alphabet is links, joints, and wheels, and whose production rules encode how those parts may legally connect. Sampling from that grammar yields hundreds of thousands of valid rigid robots — and, by construction, not a single invalid one. Graph Heuristic Search then does the heavy lifting: it uses a graph neural network to predict the performance of incomplete, partially assembled designs, so a single controller can be trained and reused across hundreds of children, while model-predictive control supplies each candidate topology with its own controller at evaluation time.",
+      "output_filename": "design-control-codesign/action_gdqU-7eI.mp3",
+      "character_count": 699,
+      "duration_seconds": 50.544,
+      "bytes": 404588,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_JWvQC1RX",
+      "text": "MOGHS in 2021 keeps that machinery and changes the question. Rather than returning one best robot, it runs multi-objective Graph Heuristic Search with a graph-network heuristic trained across different objective weightings, so the output is a family of Pareto-optimal designs. If you care about speed and you care about cost, you get the whole trade-off frontier instead of a single point someone else chose for you.",
+      "output_filename": "design-control-codesign/action_JWvQC1RX.mp3",
+      "character_count": 416,
+      "duration_seconds": 30.672,
+      "bytes": 245612,
+      "skipped_existing": false
+    },
+    {
+      "id": "action__yVhnToK",
+      "text": "The design principle worth carrying out of this page is the distinction the slide states plainly: fabricability is a hard constraint, not a penalty. A soft penalty merely makes illegal robots expensive; a grammar makes them unrepresentable. The optimizer never wastes a single evaluation on a body that cannot be assembled, and you never have to tune a weight to keep it honest.",
+      "output_filename": "design-control-codesign/action__yVhnToK.mp3",
+      "character_count": 378,
+      "duration_seconds": 27.144,
+      "bytes": 217388,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_qLN-yLes",
+      "text": "Contrast that with the transform-and-control stream we just covered. There, the design is an editable graph that a policy rewrites step by step — expressive, differentiable, and with no guarantee of assembly legality. Grammar search assumes a discrete, enumerable design language; transform-and-control assumes an editable one. Different assumptions, and as we will keep seeing, different failure modes.",
+      "output_filename": "design-control-codesign/action_qLN-yLes.mp3",
+      "character_count": 403,
+      "duration_seconds": 29.184,
+      "bytes": 233708,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_zMcrfI4D",
+      "text": "One forward link before we move on. RoboMorph in 2024 takes a RoboGrammar-like language and replaces the mutation operator with a large language model — keeping the legality guarantee of the grammar while handing the proposal distribution to a pretrained prior. Hold that thought; we will return to it in Era Four.",
+      "output_filename": "design-control-codesign/action_zMcrfI4D.mp3",
+      "character_count": 314,
+      "duration_seconds": 24.096,
+      "bytes": 193004,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_LEhJvt9q",
+      "text": "The grammar we just discussed constrains which bodies are legal. This explorer asks the complementary question: given a legal body, how much controller adaptation are we willing to pay for, and does that change which body looks best? Everything hinges on one budget.",
+      "output_filename": "design-control-codesign/action_LEhJvt9q.mp3",
+      "character_count": 266,
+      "duration_seconds": 19.368,
+      "bytes": 155180,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_x6ecZemO",
+      "text": "Start with the budget at zero. This is the classic design-then-control regime: we optimise the body, then hand the frozen controller to every candidate. Look at the frozen score and the adapted score in the readout — they coincide here, because there is nothing to catch up to. Regret is small only because we never asked what the body could have achieved with a controller fitted to it. Treat the frozen score and the adapted score as a toy model of the adaptation lag in Cheney, Bongard, SunSpiral, and Lipson 2017 — morphological age, with Pareto selection on fitness and age — not as a reproduction of their travel-distance plot.",
+      "output_filename": "design-control-codesign/action_x6ecZemO.mp3",
+      "character_count": 633,
+      "duration_seconds": 45.312,
+      "bytes": 362732,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_Bq_d-jtU",
+      "text": "Now raise the budget to twenty-five steps on a longer, more highly jointed body. This is the innovation trap. The morphology is genuinely promising, but because the controller has only partially closed the gap, the frozen evaluation scores it badly — and a design-then-control search would discard it before it ever had a chance. The adaptation fraction display tells you how much of the achievable fitness the controller has actually captured. This is exactly the argument for innovation protection: you must give candidate bodies enough optimisation steps before you judge them, or you prune the very designs that joint optimisation would have found.",
+      "output_filename": "design-control-codesign/action_Bq_d-jtU.mp3",
+      "character_count": 652,
+      "duration_seconds": 44.784,
+      "bytes": 358508,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_hsvbeUBI",
+      "text": "Notice the regret readout at the bottom of the panel. It contrasts the body the frozen search selects with the body the co-design search selects. Push the adaptation budget up to a hundred steps and watch the two picks converge — the landscape over morphologies flattens and the frozen assumption stops being catastrophic. That convergence is the formal link to Transform2Act, where the policy effectively redesigns its own body during optimisation, and to Stackelberg formulations, where the body is the leader and the controller the follower. Take a position before we move on: at what adaptation budget would you declare frozen evaluation acceptable, and what evidence would you demand first?",
+      "output_filename": "design-control-codesign/action_hsvbeUBI.mp3",
+      "character_count": 695,
+      "duration_seconds": 47.688,
+      "bytes": 381740,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_Hn1A8IFn",
+      "text": "Let's continue. Everything we have built so far — encodings, differentiable physics, transform-and-control — only becomes a science once the community shares evaluation infrastructure. Benchmarks are not administrative overhead; they are the apparatus. And for soft robots, that apparatus has been unusually fragile.",
+      "output_filename": "design-control-codesign/action_Hn1A8IFn.mp3",
+      "character_count": 316,
+      "duration_seconds": 24.288,
+      "bytes": 194540,
+      "skipped_existing": false
+    },
+    {
+      "id": "action__m8c7PH9",
+      "text": "Start with Evolution Gym, 2021, from Bhatia and colleagues. Morphologies are voxel grids composed of soft cells, rigid cells, and actuator cells, so the design space is literally a voxel lattice. Thirty-two tasks sit behind a Gym-style API, and the headline result was that a genetic algorithm paired with PPO outperformed both Bayesian optimization and CPPN-NEAT baselines. Read that carefully: the encoding debate we covered earlier in the course gets tested here, rather than assumed.",
+      "output_filename": "design-control-codesign/action__m8c7PH9.mp3",
+      "character_count": 487,
+      "duration_seconds": 37.776,
+      "bytes": 302444,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_iglM79YJ",
+      "text": "SoftZoo, 2023, pushes on a different axis: environmental diversity. Ice, wetland, sand, snow, water. The point is that a morphology that wins on flat ground can lose immediately on sand. It exposes both a differentiable-physics interface and an RL interface, which lets you compare morphology representations under a shared task suite instead of across incommensurable setups.",
+      "output_filename": "design-control-codesign/action_iglM79YJ.mp3",
+      "character_count": 376,
+      "duration_seconds": 30.36,
+      "bytes": 243116,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_1iWXekm8",
+      "text": "Here is the comparison table. What matters is not which benchmark is better, but which axes each one fixes for you: the task set, the environment set, the optimization interfaces, and the baselines you will be reviewed against. Any claim of the form our method outperforms is a claim relative to one particular row of this table.",
+      "output_filename": "design-control-codesign/action_1iWXekm8.mp3",
+      "character_count": 329,
+      "duration_seconds": 24.0,
+      "bytes": 192236,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_x6MsNBV5",
+      "text": "Now the transfer evidence. Schaff, Sedal, and Walter, 2022, on crawling soft robots: reduced-order finite-element models plus reinforcement learning, where design-control pairs transferred zero-shot to hardware and more than doubled the speed of an expert design. Zero-shot, more than double. That is the strongest positive transfer result in this literature, and it deserves scrutiny rather than applause.",
+      "output_filename": "design-control-codesign/action_x6MsNBV5.mp3",
+      "character_count": 406,
+      "duration_seconds": 31.032,
+      "bytes": 248492,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_eyIiup6T",
+      "text": "So where does sim-to-real actually break? Four recurring sources. Reduced-order model error, where the model you optimized is not the model that exists. Material and actuator nonlinearity, the hysteresis and saturation the simulator smooths away. Contact, which is the hardest thing to get right and the thing locomotion depends on. And fabrication tolerances, because your printed body is not your designed body. Notice that only the first is a simulation problem in the narrow sense; the other three are measurement problems.",
+      "output_filename": "design-control-codesign/action_eyIiup6T.mp3",
+      "character_count": 527,
+      "duration_seconds": 39.408,
+      "bytes": 315500,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_m8LWpb_v",
+      "text": "The lesson to carry forward: a benchmark is an argument about what counts as evidence, and a transfer result is only as strong as its distance from the training distribution. On the next page we will take these three claims — Evolution Gym, SoftZoo, and the crawling transfer — and stress-test them as evaluation protocol.",
+      "output_filename": "design-control-codesign/action_m8LWpb_v.mp3",
+      "character_count": 322,
+      "duration_seconds": 22.68,
+      "bytes": 181676,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_UDIYOsFe",
+      "text": "As I said at the end of the previous page, we now stress-test those claims as evaluation protocol. Three questions follow, each asking you to read a co-design result critically — separating what a benchmark actually measured from what a paper would like it to have shown. Work through them on your own, and make a commitment on each before you move on.",
+      "output_filename": "design-control-codesign/action_UDIYOsFe.mp3",
+      "character_count": 352,
+      "duration_seconds": 23.688,
+      "bytes": 189740,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_kYHnyYK6",
+      "text": "Take your time, and where a question asks you to select all that apply, read every option before committing. Once you submit, we will go through the reasoning together — including the options that look plausible at first glance but do not survive scrutiny.",
+      "output_filename": "design-control-codesign/action_kYHnyYK6.mp3",
+      "character_count": 256,
+      "duration_seconds": 17.088,
+      "bytes": 136940,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_w1hkICvD",
+      "text": "Let's close out the concept check and turn to where the field stands now. This is Era 4, running roughly from 2024 to 2026, and its label is generative and foundation models. The claim I want you to test on this page is that the object of optimization has changed, not just the optimizer.",
+      "output_filename": "design-control-codesign/action_w1hkICvD.mp3",
+      "character_count": 288,
+      "duration_seconds": 22.44,
+      "bytes": 179756,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_9Pv-F-Kb",
+      "text": "Recall what we built up over the last three eras. In Era 1 we searched a grammar with evolutionary operators. In Era 2 we changed the encoding. In Era 3 we replaced the outer loop with gradients or with a learned policy. In Era 4 the design space itself becomes a learned distribution, and conditioning — on language, on motion, on physics — replaces the hand-specified search operators we used to write by hand.",
+      "output_filename": "design-control-codesign/action_9Pv-F-Kb.mp3",
+      "character_count": 412,
+      "duration_seconds": 32.496,
+      "bytes": 260204,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_H1uMUrrm",
+      "text": "DiffuseBot, from 2023, is the cleanest bridge from the previous era. A physics-augmented diffusion model is trained to generate soft morphologies, so the generative model proposes bodies that are already biased toward being simulable and fabricable. Then differentiable simulation supplies gradients that jointly polish the shape and the controller. Notice that generation and gradient refinement are not competitors here; the diffusion model handles the global, multimodal part of the distribution, and the gradients handle local precision.",
+      "output_filename": "design-control-codesign/action_H1uMUrrm.mp3",
+      "character_count": 541,
+      "duration_seconds": 39.336,
+      "bytes": 314924,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_1HK5u7KT",
+      "text": "Text2Robot, from Duke in 2024, is a dual-loop system. The inner loop is a reinforcement learning walking policy; the outer loop is a genetic search over limb lengths, body shape, and joint axes. The whole thing is conditioned on a natural language description of the robot the user wants. And the paper goes all the way to hardware: 3D-printed quadrupeds, walked by policies transferred from simulation. Keep that fabrication step in mind, because it is exactly where Priya will press hardest later in the course.",
+      "output_filename": "design-control-codesign/action_1HK5u7KT.mp3",
+      "character_count": 513,
+      "duration_seconds": 38.184,
+      "bytes": 305708,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_FghXFErE",
+      "text": "RoboMorph, also 2024, takes the language model itself as the search operator. An LLM acts as the mutation operator inside a structured robot grammar, which is important — the grammar constrains the LLM, so it proposes legal bodies rather than free-form text. Candidates are compiled to MuJoCo and scored by reinforcement learning controllers across a range of terrains. Compare that to Era 1: the variation operator used to be random perturbation of a genome. Here it is a model that has read the literature.",
+      "output_filename": "design-control-codesign/action_FghXFErE.mp3",
+      "character_count": 508,
+      "duration_seconds": 40.416,
+      "bytes": 323564,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_Pf1ccSQ8",
+      "text": "Then Transformer Transformer, 2026, by Huy Ha, C. Karen Liu, and Shuran Song, pushes toward a unified tokenized model. A diffusion transformer operates over RoboTokens, a unified continuous tokenization of embodiments, states, and actions — not a discrete code — and the same model generates embodiments and predicts dynamics, so morphology generation and forward prediction are no longer separate modules. The timeline records two concrete results, and only these: the method improves on an evolutionary baseline, and a fabricated, optimized ALOHA design cut tracking error by more than 70 percent relative to the original hardware. We will unpack the tokenization and Dynamics Self-Guidance on the next page. An evolutionary baseline and a hardware delta against the original ALOHA answer different questions; neither is yet a matched-compute win over a strong task-specific co-design method.",
+      "output_filename": "design-control-codesign/action_Pf1ccSQ8.mp3",
+      "character_count": 894,
+      "duration_seconds": 68.04,
+      "bytes": 544556,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_kpi552RI",
+      "text": "So step back and look at the qualitative shift across these four results. The design space is no longer a program we write and then search; it is a distribution we learn. And the conditioning signal — language, motion, physics — has replaced the hand-designed mutation and crossover operators. Your standing question for this era should be Ines's question: what distribution over designs does this model actually induce, and does it respect the grammar and the fabrication constraints? Hold that, and we will go inside the unified tokenized models next.",
+      "output_filename": "design-control-codesign/action_kpi552RI.mp3",
+      "character_count": 553,
+      "duration_seconds": 39.12,
+      "bytes": 313196,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_LTw0GLw3",
+      "text": "So let us go inside the unified tokenized models. The promise on this slide is a strong one: a single model that both proposes bodies and predicts their dynamics, so that design and simulation stop being two separate tools bolted together. Keep last page's question in mind — what distribution over designs does this actually induce?",
+      "output_filename": "design-control-codesign/action_LTw0GLw3.mp3",
+      "character_count": 333,
+      "duration_seconds": 24.432,
+      "bytes": 195692,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_9qAS78ad",
+      "text": "First, RoboTokens. This is the representational core, and its ambition is worth stating plainly.",
+      "output_filename": "design-control-codesign/action_9qAS78ad.mp3",
+      "character_count": 96,
+      "duration_seconds": 8.448,
+      "bytes": 67820,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ENIQQirL",
+      "text": "Embodiment, state, and action are mapped into one continuous token sequence. Wheeled bimanual platforms, quadrupeds, humanoids — they all live in the same sequence space rather than in separate model families. That is what buys cross-morphology pretraining: a single autoregressive or diffusion backbone can be conditioned on a body and roll forward the dynamics, instead of re-deriving a simulator per morphology. Note the design move here: tokenization is the inductive bias. Whatever regularity you want in the body space has to be paid for in how you tokenize.",
+      "output_filename": "design-control-codesign/action_ENIQQirL.mp3",
+      "character_count": 564,
+      "duration_seconds": 42.072,
+      "bytes": 336812,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_a4ny9ks9",
+      "text": "Second, Dynamics Self-Guidance. Here the model is not just a sampler; it is steered.",
+      "output_filename": "design-control-codesign/action_a4ny9ks9.mp3",
+      "character_count": 84,
+      "duration_seconds": 6.984,
+      "bytes": 56108,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_QSrXbYqX",
+      "text": "Reward gradients steer the diffusion process at sampling time, with human motion demonstrations supplying the conditioning signal. Read that against what we covered on differentiable co-design: this is the same instinct — push a gradient through the generative process — but the gradient now enters at inference, as guidance, rather than being trained into the weights. The practical consequence is that you get a test-time knob, and the theoretical consequence is that your optimizer is only as faithful as the guidance approximation.",
+      "output_filename": "design-control-codesign/action_QSrXbYqX.mp3",
+      "character_count": 535,
+      "duration_seconds": 36.72,
+      "bytes": 293996,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_uqN2Zslq",
+      "text": "Now the claim we have to scrutinize, using only what this timeline records. Huy Ha, C. Karen Liu, and Shuran Song report that the diffusion transformer improves on an evolutionary baseline, and that a fabricated, optimized ALOHA design cut tracking error by more than 70 percent relative to the original hardware. Dynamics Self-Guidance is the mechanism: reward gradients steer diffusion at sampling time, with human motion demonstrations as the conditioning signal, so designs track target end-effector motions while optimizing a user-defined reward. That is not a comparison against a strong task-specific co-design method at matched compute. An evolutionary baseline and a hardware delta against the original ALOHA answer different questions. Ask which one a reviewer is entitled to treat as evidence that cross-morphology pretraining has replaced task-specific co-design.",
+      "output_filename": "design-control-codesign/action_uqN2Zslq.mp3",
+      "character_count": 875,
+      "duration_seconds": 65.136,
+      "bytes": 521324,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_JcimP2Uo",
+      "text": "And the risks are exactly where our framework predicts they should be. Dataset bias toward existing robot families — the induced design distribution collapses onto what was scraped, which is the modern form of the refinement problem. Fabricability of generated bodies — the grammar of legal robots is not automatically the grammar of buildable ones. And evaluation protocols borrowed from generative modeling rather than from robotics: sample quality metrics standing in for transfer. So here is the tension to carry forward into the builder challenge — does unification earn its keep, or does it merely hide the co-design problem inside a bigger model? Let's see whether the grammar-constrained builder can answer that empirically.",
+      "output_filename": "design-control-codesign/action_JcimP2Uo.mp3",
+      "character_count": 732,
+      "duration_seconds": 51.768,
+      "bytes": 414380,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_njtH-CPV",
+      "text": "To test that empirically, we need a builder where the body grammar is not a soft preference but a hard fabrication constraint. This widget derives legal morphologies from a graph grammar, then hands your design to an MPC controller on the terrain of your choice. Press start and we will derive a robot together.",
+      "output_filename": "design-control-codesign/action_njtH-CPV.mp3",
+      "character_count": 311,
+      "duration_seconds": 21.576,
+      "bytes": 172844,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_M9vnmdYz",
+      "text": "Notice what is being made impossible here. The grammar admits only attachments between compatible port types, so a joint count that the derivation cannot license is not merely penalised — it is unconstructible. Fabricability becomes a constraint on the search space rather than a term in the objective. For a modular instrument, including a modular medical tool, that distinction is the design problem itself: a grammar over legal module ports is what keeps a searched assembly buildable from a sterile kit, whereas a penalty on illegal attachments will still propose bodies you cannot manufacture.",
+      "output_filename": "design-control-codesign/action_M9vnmdYz.mp3",
+      "character_count": 598,
+      "duration_seconds": 42.528,
+      "bytes": 340460,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_x7iXbOOB",
+      "text": "Now the budgets. Ten kilograms of mass and four joints, with a maximum derivation depth of five. Every servo you add buys control authority and spends both mass and a joint, so the trade-off between structure and controllability is explicit in the meters rather than hidden in a penalty coefficient.",
+      "output_filename": "design-control-codesign/action_x7iXbOOB.mp3",
+      "character_count": 299,
+      "duration_seconds": 22.752,
+      "bytes": 182252,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_PMCUT4Cz",
+      "text": "Before you commit, ask the co-design question directly: which topology wins should depend on the environment. Try the flat ground, then gravel, slope, and stairs, and watch the MPC rollout succeed or fail on the same body. Then compare your score against the grammar-search sampling baseline and the LLM-mutation proposals — the interesting result is not who wins, but whether the mutations respect the grammar or quietly smuggle in illegal bodies.",
+      "output_filename": "design-control-codesign/action_PMCUT4Cz.mp3",
+      "character_count": 448,
+      "duration_seconds": 32.088,
+      "bytes": 256940,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_u6e16_Un",
+      "text": "So far we have been moving historically — from virtual creatures through differentiable physics into generative models. Let us now step back and do something different: organize the field structurally rather than chronologically. The most recent evidence-based survey to do this is the ECD survey from 2025 by Wang and colleagues at Tsinghua and CAS, which sorts more than a hundred studies into a coherent taxonomy.",
+      "output_filename": "design-control-codesign/action_u6e16_Un.mp3",
+      "character_count": 416,
+      "duration_seconds": 30.768,
+      "bytes": 246380,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ltTMRYuE",
+      "text": "The claim on this slide is that what we have been calling eras are better understood as research streams — distinct programs, each with its own assumptions, methods, and characteristic failure modes. That reframing matters, because it tells you what to look for when you read a new paper, instead of just where it sits on a timeline.",
+      "output_filename": "design-control-codesign/action_ltTMRYuE.mp3",
+      "character_count": 333,
+      "duration_seconds": 22.176,
+      "bytes": 177644,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_m4mLhLEM",
+      "text": "The survey's first cut is a lower layer of three ingredients: the controller, the morphology, and the environment. Almost every co-design paper we have discussed makes an implicit choice about which of these three is being optimized and which is held fixed. The upper layer is a set of four frameworks, and that is the part we should examine closely.",
+      "output_filename": "design-control-codesign/action_m4mLhLEM.mp3",
+      "character_count": 350,
+      "duration_seconds": 24.024,
+      "bytes": 192428,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_9z-i14zw",
+      "text": "Here are the four frameworks from the 2025 ECD survey by Wang and colleagues, which covers more than a hundred embodied co-design studies. Bi-level optimization, exemplified by DERL, puts morphology in an outer loop and control in an inner loop — expressive, expensive, and exposed to the co-evolution lag we already saw. Single-level approaches such as Transform2Act collapse the two loops into one policy that emits design actions and motor actions. That policy edits a skeletal graph. It is not a continuous-geometry method. Generative methods — DiffuseBot and Text2Robot — learn a distribution over designs conditioned on physics or on language. Open-ended, the survey’s fourth framework, optimizes a continuing process of discovery rather than one champion body. This timeline does not record a quality-diversity co-design benchmark, so the concrete representative we will use is RoboMorph: an LLM used as the mutation operator inside a grammar adapted from RoboGrammar, with candidates compiled to MuJoCo and scored by RL locomotion policies. For each row the table gives a representative, the compute profile, and the typical failure mode.",
+      "output_filename": "design-control-codesign/action_9z-i14zw.mp3",
+      "character_count": 1146,
+      "duration_seconds": 87.72,
+      "bytes": 701996,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_eEYm6Ss_",
+      "text": "Notice the compute column in particular. It is the clearest practical discriminator between these streams, because it determines what a lab with finite resources can actually reproduce. And the failure-mode column is the one reviewers will attack you on, so read it as a checklist rather than a footnote.",
+      "output_filename": "design-control-codesign/action_eEYm6Ss_.mp3",
+      "character_count": 304,
+      "duration_seconds": 20.856,
+      "bytes": 167084,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_TTWAFxbj",
+      "text": "Two further points from the survey. First, streams are not eras: the grammar-based, differentiable, and learning-based programs run concurrently and are increasingly hybridized. The grammar-constrained builder we just exercised is a hybrid of a grammar search and a generative proposal. Second, do not collapse the four frameworks into a geometry type. Continuous geometry is a different axis, and it belongs to the gradient papers: Ha, Coros, Alspach, Kim, and Yamane in 2017, who jointly optimize link lengths, actuator placement, trajectories, actuator inputs, and contact forces with gradients from the implicit function theorem; DiffAqua’s Wasserstein barycenters of bio-inspired shapes; and DiffHand’s deformation-based, contact-aware design. A discrete graph is the grammar and transform-and-control axis. A learned distribution is the generative axis, through DiffuseBot, Text2Robot, RoboMorph, and RoboTokens. Which of those assumptions a paper actually makes predicts the encoder, the optimizer, and much of the failure profile.",
+      "output_filename": "design-control-codesign/action_TTWAFxbj.mp3",
+      "character_count": 1038,
+      "duration_seconds": 75.048,
+      "bytes": 600620,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_pMFrOG0S",
+      "text": "Which brings us to the unifying question for the whole course: which framework is appropriate at which data and compute budget? Not which method is best in the abstract — that question has no answer — but which framework matches the resources, the fabrication constraints, and the evaluation protocol you actually have. Hold that question as we turn next to failure modes.",
+      "output_filename": "design-control-codesign/action_pMFrOG0S.mp3",
+      "character_count": 372,
+      "duration_seconds": 25.32,
+      "bytes": 202796,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_EZi0721t",
+      "text": "We have spent the last several pages mapping the streams of this field, and I want to close that mapping with the part most talks skip. Co-design has produced genuinely impressive results, but there are four failure modes that recur across every stream, and they are not implementation details to be tidied up later. Treat them as open research problems, because that is what they are.",
+      "output_filename": "design-control-codesign/action_EZi0721t.mp3",
+      "character_count": 385,
+      "duration_seconds": 26.28,
+      "bytes": 210476,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ltnAHK-t",
+      "text": "The first is fabricability. Grammars constrain what bodies are legal, but legality is not the same as printability. Print resolution, minimum feature thickness, material shrinkage, and the geometry of the assembly joints all bind on the design space, and off-the-shelf actuator compatibility binds hardest of all. Remember page twelve, where the grammar pruned the search space. That same grammar is a physical contract, and in practice it constrains the optimizer far more tightly than the objective function does. The optimizer will happily discover a morphology no one can build. The same contract applies when the robot is a modular kit or a continuum device for a medical task: port compatibility, minimum feature size, and off-the-shelf actuator limits bind before the task reward does. A morphology that wins in simulation and cannot be assembled is not a co-design result.",
+      "output_filename": "design-control-codesign/action_ltnAHK-t.mp3",
+      "character_count": 880,
+      "duration_seconds": 65.496,
+      "bytes": 524204,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_hhx716Ag",
+      "text": "The second is evaluation, and this one should worry you most as researchers. Baselines are frequently incomparable: different encodings, different budget accounting, different task distributions, so a win in one paper is often not a win in another. Compute cost is multiplicative, since you pay for the population and for the policy training at every candidate. Benchmarks have begun to overfit to EvoGym and to SoftZoo, so a design tuned to those environments may be tuned to their contact models rather than to the task. And the hardware result, when it appears at all, is usually one specimen, reported without variance.",
+      "output_filename": "design-control-codesign/action_hhx716Ag.mp3",
+      "character_count": 623,
+      "duration_seconds": 44.28,
+      "bytes": 354476,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_3o47QPG8",
+      "text": "The third is sim-to-real. Model mismatch is the obvious part, but the harder part is nonlinearity: soft materials that stiffen nonlinearly under strain, actuators whose torque curves are not the polynomial you fitted, and contact, which is where simulation and reality diverge fastest. Zero-shot transfer is rare. When a paper claims it, that claim has to be measured on multiple specimens with a stated protocol, not asserted from a single successful video.",
+      "output_filename": "design-control-codesign/action_3o47QPG8.mp3",
+      "character_count": 458,
+      "duration_seconds": 34.32,
+      "bytes": 274796,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_6LaDb7n1",
+      "text": "The fourth is scalability, and it is structural rather than incidental. The cost of co-design is multiplicative across the design loop and the policy loop, so doubling the search resolution more than doubles the wall-clock budget. And the credit-assignment lag persists in every framework we have discussed: a body change only reveals its value after the controller has been retrained, which means the gradient or the selection signal arrives late and noisy. Differentiable co-design shortens that lag but does not eliminate it.",
+      "output_filename": "design-control-codesign/action_6LaDb7n1.mp3",
+      "character_count": 528,
+      "duration_seconds": 36.96,
+      "bytes": 295916,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_5g_lsZch",
+      "text": "Now the constructive reading. Each of those failure modes maps onto a research opening. Sample-efficient co-design, so that the policy loop does not dominate the budget. Principled priors over the design space, instead of grammars written by hand and defended by anecdote. And transfer guarantees, actual bounds on the sim-to-real gap, rather than a paragraph of qualitative caveats. This is where the next good thesis probably lives.",
+      "output_filename": "design-control-codesign/action_5g_lsZch.mp3",
+      "character_count": 434,
+      "duration_seconds": 32.16,
+      "bytes": 257516,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_Wkkgp0KN",
+      "text": "That remark about where the next good thesis lives is not a rhetorical flourish — it is the assignment. For the remainder of this session, you will stop auditing other people's protocols and write your own. Working in small teams, you will produce a defensible co-design study protocol, version 1.1, for a single locomotion or manipulation task of your choosing. The deliverable is not a vague ambition to jointly optimize morphology and control. It is a precise, falsifiable joint-optimization claim, together with every piece of machinery a skeptical reviewer would need in order to check it: a design-space encoding with explicit fabricability constraints, a justified choice of optimization framework argued against real alternatives, matched-compute baselines, metrics, and an ablation that actually isolates the contribution of joint optimization, a compute budget you can defend line by line, and a fabricability plus sim-to-real validation plan with success criteria stated in advance. You will also reproduce and extend a published benchmark comparison if your team prefers that route. Either way, the protocol is due for seminar critique, and you will defend it against peers who have been trained all session to look for confounds in the baseline, bias in the encoding, and hardware claims that the measurements do not support. Use the taxonomy from page 19 seriously here — a proposal that cannot say which research program it belongs to usually cannot say what would refute it.",
+      "output_filename": "design-control-codesign/action_Wkkgp0KN.mp3",
+      "character_count": 1490,
+      "duration_seconds": 104.136,
+      "bytes": 833324,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_pK_PgI4X",
+      "text": "The project runs in four milestones, and they mirror the order in which the argument has to be built. First, bound the problem: fix the task, state the coupling claim between body and controller, and commit to a design-space encoding — direct, grammar-based, continuous parameterization, or a learned distribution — and justify that commitment against expressiveness, tractability, and fabricability. Second, choose the optimizer, the baselines, and the metrics, and attach a compute budget so that any comparison you propose is matched-compute by construction. Third, design the ablations, run the fabricability audit, and lay out the sim-to-real plan with its failure modes named in advance. Fourth, assemble the whole protocol, red-team it yourselves, and defend it. Note that the first milestone is deliberately constraining: teams that skip ahead to choosing a framework almost always end up with an encoding they cannot justify and baselines that cannot isolate anything. Please move into the project workspace now and begin the first task — settle on your task and your coupling claim, and write the one-sentence version of the claim that your study could conceivably falsify. I will circulate between teams, and I will ask each of you what result would make you abandon your own hypothesis. If you cannot answer that, the claim is not yet a research claim.",
+      "output_filename": "design-control-codesign/action_pK_PgI4X.mp3",
+      "character_count": 1364,
+      "duration_seconds": 94.248,
+      "bytes": 754220,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_2upgakyr",
+      "text": "We have reached the final page of this session, and I want to end where research actually happens: on questions we cannot yet answer. Everything we covered today — the 1994 virtual creatures, the CPPN and developmental encodings, the pivot from co-evolution to learning, differentiable physics, transform-and-control, graph grammars, and the generative and foundation-model era we just discussed — is best read as a set of competing research programs. So rather than summarize them for you, I want to lay out four open problems and then hand the room over to you.",
+      "output_filename": "design-control-codesign/action_2upgakyr.mp3",
+      "character_count": 563,
+      "duration_seconds": 39.696,
+      "bytes": 317804,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_exoTY_ct",
+      "text": "The first is the sharpest and the most uncomfortable. Is unified generative co-design genuinely a paradigm shift, or is it a better prior placed over the same underlying search space? That distinction matters enormously. If the generator merely concentrates probability mass on good morphologies while the evaluation loop stays expensive and non-differentiable, then the intellectual structure of the problem is unchanged. If instead it changes what we can condition on, what we can amortize, and which representations we can share across body and controller, then the field has moved. I want you to be able to argue either side with evidence.",
+      "output_filename": "design-control-codesign/action_exoTY_ct.mp3",
+      "character_count": 643,
+      "duration_seconds": 45.816,
+      "bytes": 366764,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_LX96tmVU",
+      "text": "Second: which assumptions from grammar search and from transform-and-control survive when a generator can propose arbitrary topology? Grammar-based methods earned their legitimacy precisely because they constrain the space to legal, buildable bodies. Transform-and-control earned its legitimacy by requiring one policy to adapt to a redesigned body. A generative model that proposes arbitrary graphs threatens both. Tell me which invariants are load-bearing and which were merely artifacts of the search machinery we happened to have.",
+      "output_filename": "design-control-codesign/action_LX96tmVU.mp3",
+      "character_count": 534,
+      "duration_seconds": 38.472,
+      "bytes": 308012,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ww7Bpyd1",
+      "text": "Third, and this is the one I would put my own money on: what would a co-design benchmark actually need to do to settle fabricability and sim-to-real fairly across frameworks? Not fairly in the sense of a leaderboard, but fairly in the sense that a grammar-based method and a gradient-based method and a tokenized generative model are all measured on the same transfer claim, with the same fabrication constraints, the same actuation budget, and the same reporting protocol. Until we have that, cross-paper comparisons remain rhetorical rather than empirical.",
+      "output_filename": "design-control-codesign/action_ww7Bpyd1.mp3",
+      "character_count": 558,
+      "duration_seconds": 37.344,
+      "bytes": 298988,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_y3Xrhsqu",
+      "text": "Fourth: how should body–controller coupling be modelled? Two of the options are milestones on this timeline. Stackelberg PPO, from Dai, Wang, Ashley, and Schmidhuber, treats the body as a leader that anticipates the controller’s adaptation, with PPO-style clipping, and reports more stable training than standard PPO co-design, including comparisons with BodyGen. Bilevel structure is what DERL and the implicit-function papers actually run: an inner controller or an inner equilibrium, and an outer design step. Meta-learning, amortized adaptation across a morphology distribution, is a modelling question you may pose. It is not a separate milestone this timeline records, so do not cite it as if the survey had settled it. The useful distinction is which commitment the method makes: a frozen inner controller, a leader who anticipates adaptation, or a shared policy that emits both.",
+      "output_filename": "design-control-codesign/action_y3Xrhsqu.mp3",
+      "character_count": 886,
+      "duration_seconds": 65.328,
+      "bytes": 522860,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_ouadzh78",
+      "text": "And then the closing thread, which is the one sentence I would want you to carry out of this room. Sims in 1994 evolved creatures that existed only inside a simulator. GOLEM in 2000 printed and physically tested evolved morphologies. And at the 2026 frontier, Transformer-based co-design produced a fabricated ALOHA platform. Three decades, and the loop from simulator to matter is still the field's real test. Every elegant loss function, every tokenized prior, every grammar rule ultimately has to survive contact with a buildable body.",
+      "output_filename": "design-control-codesign/action_ouadzh78.mp3",
+      "character_count": 538,
+      "duration_seconds": 42.192,
+      "bytes": 337772,
+      "skipped_existing": false
+    },
+    {
+      "id": "action_AJ66Zp3G",
+      "text": "So let me close with a summary of the course's arc. We started by framing co-design as joint optimization of body and controller, then asked why the body itself can be part of the controller through morphological computation. We walked through four eras, and at each transition we saw the same pattern: a representational or algorithmic advance opened a new region of design space, and then evaluation and fabricability pulled us back to earth. The recurring failure modes — fabricability, evaluation protocol, and sim-to-real transfer — are not peripheral annoyances. They are the field's actual research agenda. Thank you for the rigor you brought to every claim today; the questions on this page are yours to answer now.",
+      "output_filename": "design-control-codesign/action_AJ66Zp3G.mp3",
+      "character_count": 723,
+      "duration_seconds": 51.288,
+      "bytes": 410540,
+      "skipped_existing": false
+    }
+  ],
+  "failures": [],
+  "elapsed_seconds": 1445.0,
+  "clip_count": 129,
+  "failed_count": 0,
+  "total_duration_seconds": 4459.56,
+  "total_bytes": 35706924
+}
