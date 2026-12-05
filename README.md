@@ -14,5 +14,6 @@ Interactive classrooms that open in a regular browser. These are separate from t
 
 - [Robot Body–Brain Co-Design](https://chiu-tat.github.io/Timeline-for-Robotics-AI-topics/classrooms/design-control-codesign.html) — OpenMAIC classroom
 - [World Models in Robotics](https://chiu-tat.github.io/Timeline-for-Robotics-AI-topics/classrooms/world-models-robotics.html) — OpenMAIC classroom
+- [Foundation Models in Robotics](https://chiu-tat.github.io/Timeline-for-Robotics-AI-topics/classrooms/foundation-models-robotics.html) — OpenMAIC classroom
 
 Homepage: [https://chiu-tat.github.io/Timeline-for-Robotics-AI-topics/](https://chiu-tat.github.io/Timeline-for-Robotics-AI-topics/)
