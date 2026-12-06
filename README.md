@@ -17,6 +17,8 @@ Interactive classrooms that open in a regular browser. These are separate from t
 
 New classrooms should ship with both English and Chinese audio and matching captions, with Chinese selected by default. Chinese clips belong at `classrooms/audio/<classroom>/zh/<action_id>.mp3`. English clips stay at `classrooms/audio/<classroom>/<action_id>.mp3`. When an English file is absent, the player keeps the speechSynthesis fallback. Caption text for a language is the string that language speaks.
 
+New classrooms should also ship the header playback speed control: 1×, 1.25×, 1.5×, 1.75×, and 2×, defaulting to 1×. The choice is shared across classrooms in localStorage as `openmaic-lecture-rate`. MP3 clips use that multiplier as `HTMLAudioElement.playbackRate`. The speechSynthesis fallback uses the same multiplier as `SpeechSynthesisUtterance.rate` (1 is normal speed, 2 is twice as fast).
+
 - [Robot Body–Brain Co-Design](https://chiu-tat.github.io/grok-bots/classrooms/design-control-codesign.html) — OpenMAIC classroom
 - [World Models in Robotics](https://chiu-tat.github.io/grok-bots/classrooms/world-models-robotics.html) — OpenMAIC classroom
 - [Foundation Models in Robotics](https://chiu-tat.github.io/grok-bots/classrooms/foundation-models-robotics.html) — OpenMAIC classroom
