@@ -13,7 +13,9 @@ Interactive literature timelines on robotics and AI topics.
 
 ## OpenMAIC classrooms
 
-Interactive classrooms that open in a regular browser. These are separate from the literature timelines above.
+Interactive classrooms that open in a regular browser. These are separate from the literature timelines above. Each classroom starts in 中文. The header control switches the lecture voice and the matching captions to English.
+
+New classrooms should ship with both English and Chinese audio and matching captions, with Chinese selected by default. Chinese clips belong at `classrooms/audio/<classroom>/zh/<action_id>.mp3`. English clips stay at `classrooms/audio/<classroom>/<action_id>.mp3`. When an English file is absent, the player keeps the speechSynthesis fallback. Caption text for a language is the string that language speaks.
 
 - [Robot Body–Brain Co-Design](https://chiu-tat.github.io/grok-bots/classrooms/design-control-codesign.html) — OpenMAIC classroom
 - [World Models in Robotics](https://chiu-tat.github.io/grok-bots/classrooms/world-models-robotics.html) — OpenMAIC classroom
