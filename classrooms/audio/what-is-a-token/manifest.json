@@ -1,0 +1,277 @@
+{
+  "classroom": "what-is-a-token",
+  "default_language": "zh",
+  "note": "English and Chinese MP3s are included. Chinese clips are at classrooms/audio/what-is-a-token/zh/<action_id>.mp3 (voice zf_xiaoxiao). English clips are at classrooms/audio/what-is-a-token/<action_id>.mp3 (voice af_heart). Rendered with Kokoro 0.9.4 / hexgrad/Kokoro-82M at speed 0.9, 24 kHz mono 64 kbps. The player uses speechSynthesis only when a file is missing.",
+  "paths": {
+    "zh": "classrooms/audio/what-is-a-token/zh/<action_id>.mp3",
+    "en": "classrooms/audio/what-is-a-token/<action_id>.mp3"
+  },
+  "actions": [
+    {
+      "id": "action_s01a",
+      "en": "Welcome. This session is about one idea, and we are going to stay with it until it is solid. A large language model does not read the letters you type, and it does not read words the way a person does either. It reads a sequence of integers. Each integer is the ID of one entry in a fixed list. That list is the vocabulary. One entry in the list is a token. By the end of this session you should be able to look at a short line and say, precisely, what is being handed to the model.",
+      "zh": "欢迎。这一课只讲一件事，我们会把它讲到站得住为止。大语言模型读到的，不是你敲进去的那些字母，也不是一个人读单词时读到的那种东西。它读到的是一串整数。每个整数，是一张固定清单上某一条的编号。这张清单叫词表。清单上的一条，叫词元，英文是 token。这一课结束的时候，你应该能看着短短一行字，说清楚模型到底收到了什么。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s01a.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s01a.mp3"
+    },
+    {
+      "id": "action_s01b",
+      "en": "The three boxes are the whole path, and the arrows run in only one direction. On the left is the string a person typed: characters, including the spaces. In the middle is the vocabulary, a list of strings that was fixed before this sentence arrived. On the right is the only thing the model receives: the integer IDs of the entries that were chosen, in order. Keep your eye on that right-hand box. Everything else today is a reason to take it seriously.",
+      "zh": "这三格就是整条路径，箭头只往一个方向走。左边是人敲进去的字符串，包括空格在内的一个个字符。中间是词表，一张字符串清单，在这句话出现之前就已经定好了。右边才是模型唯一收到的东西：被选中的那些条目的整数编号，按顺序排好。眼睛盯住右边那一格。今天后面的内容，都是在说明为什么必须认真对待它。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s01b.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s01b.mp3"
+    },
+    {
+      "id": "action_s01c",
+      "en": "We will put a precise definition under that picture, then test it with splits I measured on three real vocabularies, plus one picture that is only an illustration and will be labeled as such. We will not learn the procedure that builds the vocabulary. That is the next classroom. And we will not yet talk about how the model predicts a next token. Today stops at the input.",
+      "zh": "我们会先给这张图配上一个精确的定义，再用我在三套真实词表上量过的切分来检验它。另外有一张图只是示意，幻灯片上会标明它不是实测。词表是怎么建出来的，这一课不讲，那是下一课。模型怎么预测下一个词元，今天也不讲。今天停在输入这一侧。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s01c.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s01c.mp3"
+    },
+    {
+      "id": "action_s02a",
+      "en": "Before the definition, take the picture in ordinary language. Imagine a menu that was printed once and then locked. Every item on it is a short string, and every item has a number. The kitchen does not accept the name of a dish. It accepts the number. If you ask for something that is not printed on the menu, the kitchen does not invent a new number for you. Your order has to be written with numbers that are already on the card.",
+      "zh": "下定义之前，先用平常的话说一遍。想象一张菜单，印好之后就锁上了。每一项都是一小段字符串，每一项都有一个号码。厨房不接受菜名，只接受号码。你点的东西如果没有印在菜单上，厨房不会给你临时新编一个号码。你的点单必须用卡片上已经有的号码写出来。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s02a.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s02a.mp3"
+    },
+    {
+      "id": "action_s02b",
+      "en": "Map the picture onto the words we are going to keep. The vocabulary is that menu. A token is one item on it. The ID is the item's number, and it stays put. The tokenizer is the person at the counter: the program that reads your sentence and turns it into a list of those numbers. Its English name is tokenizer. The model is the kitchen. It never sees your sentence. It sees the numbers.",
+      "zh": "把这张图对应到我们后面要一直用的那几个词上。词表就是这张菜单。词元就是菜单上的一项。编号就是这一项的号码，而且号码固定不动。柜台前负责把句子写成号码的，是切分程序：它读你的句子，写成一串这样的号码。这个程序的英文名字叫 tokenizer。模型是厨房。它看不见你的句子。它看见的是号码。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s02b.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s02b.mp3"
+    },
+    {
+      "id": "action_s02c",
+      "en": "Hold onto the locked menu. Almost every later confusion treats the menu as if it were a dictionary of English words, or as if it grew a new row whenever you coined a new string. It is neither of those things. The menu decides the legal pieces. English spelling does not.",
+      "zh": "记住这张锁上的菜单。后面几乎所有的误会，都是把这张菜单当成了英语词典，或者以为你新造一个字符串，菜单就会长出一行。它两样都不是。合法的片段由菜单决定，不由英语的拼写决定。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s02c.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s02c.mp3"
+    },
+    {
+      "id": "action_s03a",
+      "en": "Here is the definition, and the arrows say which part rests on which. First, a vocabulary is a fixed list of strings. It is chosen before the model is trained, and typing a new sentence does not add a row. Second, each entry has a stable integer ID. The same string keeps the same ID. Third, a token is one entry in that list. When we say the model reads tokens, we mean it receives those IDs, in order. We do not mean that it receives the strings.",
+      "zh": "定义在这里，箭头表示哪一部分靠着哪一部分。第一，词表是一张固定的字符串清单。它在模型训练之前就选定了，你新打一句话，并不会给它加一行。第二，每一条都有一个稳定的整数编号。同一段字符串，编号始终是同一个。第三，词元就是这张清单上的一条。我们说模型读词元，意思是它按顺序收到这些编号。不是说它收到了那些字符串。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s03a.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s03a.mp3"
+    },
+    {
+      "id": "action_s03b",
+      "en": "A token has two faces, and both belong to the definition. For a person, the entry is a short string: a label we can print and argue about. For the model, the entry is its integer. The string is how we talk about the ID. The ID is what sits in the context, what gets counted, and what the network takes as input. If you remember only one sentence from this slide, remember that the string is the label and the ID is the input.",
+      "zh": "一个词元有两副面孔，两副都属于定义本身。对人来说，这一条是一小段字符串，一张可以印出来、可以争论的标签。对模型来说，这一条就是它的整数。字符串是我们谈论这个编号的方式。编号才是放进上下文里的东西，才是被计数的东西，才是网络当作输入收下的东西。这张幻灯片如果你只记一句话，就记这句：字符串是标签，编号才是输入。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s03b.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s03b.mp3"
+    },
+    {
+      "id": "action_s03c",
+      "en": "Notice what the definition refuses to say. It does not say that a token is a word. It does not say that a token is a character. It does not say that every vocabulary cuts one sentence in the same places. The cut is a fact about one fixed list. A different list is a different set of tokens, even when the sentence on the page has not changed at all.",
+      "zh": "注意这个定义拒绝说的话。它没有说词元就是单词。它没有说词元就是字符。它也没有说每一套词表都会在同一句话的同一个地方下刀。切在哪里，是某一张固定清单的事实。换一张清单，词元就换一套，哪怕纸上的那句话一个字都没变。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s03c.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s03c.mp3"
+    },
+    {
+      "id": "action_s03d",
+      "en": "One consequence is worth saying slowly. The model has no second channel on which the original letters arrive later. Whatever the spelling could have told it is already spent in the choice of which IDs were emitted. If two strings are two entries, the model can tell them apart only because the IDs differ. If one string was broken into pieces, the model sees the IDs of the pieces. It does not also receive a fresh copy of the spelling those pieces came from.",
+      "zh": "有一个推论，值得慢慢说。模型没有第二条通道，让原来的字母过后再送进来一次。拼写本来能告诉它的信息，在“发出哪几个编号”这一步就已经用掉了。如果两段字符串是两条不同的条目，模型能把它们分开，只是因为编号不同。如果一段字符串被拆成了几片，模型看到的是这几片的编号。它不会再额外收到一份这些碎片所来自的原始拼写。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s03d.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s03d.mp3"
+    },
+    {
+      "id": "action_s04a",
+      "en": "Three units get collapsed in ordinary talk, and they are not the same object. A character, in this session, means one written symbol in the string: a letter, a digit, a space, or a mark of punctuation. A word means a dictionary word, or a chunk a person would point at and call one word. A token is neither of those by definition. A token is whatever string occupies one row of the vocabulary. The picture uses the capitals PICK, so we can count all three on one string.",
+      "zh": "日常说话会把三个单位揉成一个，它们并不是同一个东西。在这一课里，字符就是字符串里的一个书写符号：一个字母、一个数字、一个空格，或一个标点。单词是词典里的一个词，或者一个人会指着、把它叫成一个词的那一块。词元按定义两者都不是。词元就是词表里占一行的那段字符串。图上用的是大写的 PICK，这样三个数可以在同一段字符串上数清楚。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s04a.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s04a.mp3"
+    },
+    {
+      "id": "action_s04b",
+      "en": "Count the characters and there are four: P, I, C, K. Count the words and there is one: PICK. I encoded this exact string with three real tokenizers. One is the GPT-2 tokenizer, the tiktoken encoding named gpt2. The other two are tiktoken's cl100k_base and o200k_base. cl100k_base is the encoding associated with GPT-3.5 and GPT-4. o200k_base is the encoding associated with GPT-4o. All three split PICK into two tokens. The token strings are P, and then ICK. One word, four characters, two tokens. The blue boxes are that measurement.",
+      "zh": "按字符数，是四个：P、I、C、K。按单词数，是一个：PICK。我用三个真实的 tokenizer 给这同一段字符串做过编码。一个是 GPT-2 的 tokenizer，也就是 tiktoken 里名叫 gpt2 的那套编码。另外两套是 tiktoken 的 cl100k_base 和 o200k_base。cl100k_base 是和 GPT-3.5、GPT-4 配套的那套编码。o200k_base 是和 GPT-4o 配套的那套编码。三套都把 PICK 切成两个词元。词元字符串是 P，然后是 ICK。一个单词，四个字符，两个词元。蓝色的格子就是这次测量。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s04b.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s04b.mp3"
+    },
+    {
+      "id": "action_s04c",
+      "en": "So you cannot recover the token count by counting words, and you cannot recover it by counting characters. You have to know which vocabulary is cutting. We will come back to case, because lowercase pick is a different string and, in these three lists, a different situation. The only point of this slide is the mismatch. The three rows are three different partitions of one and the same spelling.",
+      "zh": "所以你不能靠数单词来得到词元数，也不能靠数字符来得到。你得知道是哪一张词表在切。大小写我们还会回来，因为小写的 pick 是另一段字符串，在这三张清单上情况也不同。这张幻灯片只说明一件事：三种切法对不上。三行是同一种拼写的三种不同分割。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s04c.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s04c.mp3"
+    },
+    {
+      "id": "action_s05a",
+      "en": "Here is a word that all three of those lists cut into pieces. The lowercase word tokenization is two tokens in the GPT-2 tokenizer, in cl100k_base, and in o200k_base. The pieces are the string token, and the string ization. The word unbelievable is also more than one token in all three, and the cuts are not the same cut. GPT-2 emits un, bel, iev, able. cl100k_base emits un, belie, vable. o200k_base emits un, bel, ievable. Same spelling. Different lists. Different tokens.",
+      "zh": "有一个单词，这三张清单都会把它切成几片。小写的 tokenization，在 GPT-2 的 tokenizer、cl100k_base 和 o200k_base 里都是两个词元。两片是字符串 token，和字符串 ization。单词 unbelievable 在三套里也都多于一个词元，而且切法并不相同。GPT-2 给出的是 un、bel、iev、able。cl100k_base 给出的是 un、belie、vable。o200k_base 给出的是 un、bel、ievable。拼写相同。清单不同。词元就不同。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s05a.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s05a.mp3"
+    },
+    {
+      "id": "action_s05b",
+      "en": "The word robot is the comparison that keeps the claim honest. In the GPT-2 tokenizer it is two tokens, the strings ro and bot. In cl100k_base the whole string robot is one token. In o200k_base it is one token as well. Nothing about the English word changed between those rows. The vocabulary changed. So the question how many tokens is this word is not a property of the word. It is a property of the word together with a named vocabulary.",
+      "zh": "单词 robot 这个对照，是为了让结论保持诚实。在 GPT-2 的 tokenizer 里，它是两个词元，字符串 ro 和 bot。在 cl100k_base 里，整段字符串 robot 是一个词元。在 o200k_base 里，它同样是一个词元。这几行之间，英语单词本身没有任何变化。变的是词表。所以“这个词有几个词元”不是这个词自己的属性。它是这个词加上某一套具体的词表，合在一起才有的属性。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s05b.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s05b.mp3"
+    },
+    {
+      "id": "action_s05c",
+      "en": "When a word is several tokens, do not imagine a little flag riding along that says these pieces belong together as the word unbelievable. The model receives the IDs in order, the same way it receives any other IDs. The grouping this was one dictionary word was a fact about our spelling. The tokenizer has already discarded that grouping, except insofar as the pieces themselves still show it.",
+      "zh": "一个单词变成了几个词元的时候，不要想象旁边还跟着一面小旗，写着这些碎片属于单词 unbelievable。模型按顺序收到编号，和收到任何别的编号是同一种方式。它们本来是词典里的一个词，这是我们拼写上的事实。切分程序已经把这个分组丢掉了，除非碎片本身还看得出原来的样子。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s05c.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s05c.mp3"
+    },
+    {
+      "id": "action_s06a",
+      "en": "The other direction is real, and it is where people start inventing examples, so stay with the measurements. In these tokenizers, a token's text often includes the space that stood before a word. The vocabulary entry is not the bare word block. It is the string made of a space followed by the letters block. One token, and that string is longer than the word. The space is not a separator sitting between tokens. On these lists, it is part of the token text. Look up the bare word and you are looking up a different entry.",
+      "zh": "另一个方向也是真的，而人们往往从这里开始编例子，所以我们留在测量上。在这些 tokenizer 里，词元的文本常常包含单词前面的那个空格。词表条目不是不带空格的单词 block。它是一个空格，后面跟着字母 block，合在一起的那段字符串。这仍是一个词元，而这段字符串比单词本身更长。空格并不是坐在词元之间的分隔符。在这些清单上，它是词元文本的一部分。你如果去查那个不带空格的单词，查到的是另一条。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s06a.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s06a.mp3"
+    },
+    {
+      "id": "action_s06b",
+      "en": "Second measurement. Take the contraction I'm, spelled with a straight apostrophe: the letter I, an apostrophe, and m. That is how English writes the two words I am, as one string. In o200k_base that whole string is one token. In the GPT-2 tokenizer and in cl100k_base it is two tokens: the string I, and the string apostrophe-m. So a familiar written phrase is one token in one of these vocabularies and two tokens in the others. The two-word spelling do not, with the space in the middle, is two tokens in all three: do, and then space-not.",
+      "zh": "第二个测量。看缩写 I'm，用的是英文直撇号：字母 I，一个撇号，然后是 m。这是英语把 I am 这两个词写成一段字符串的方式。在 o200k_base 里，整段字符串是一个词元。在 GPT-2 的 tokenizer 和 cl100k_base 里，它是两个词元：字符串 I，和字符串撇号加 m。所以一个很熟的写法，在其中一套词表里是一个词元，在另外两套里是两个。中间带空格的两个词 do not，在三套里都是两个词元：do，然后是空格加 not。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s06b.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s06b.mp3"
+    },
+    {
+      "id": "action_s06c",
+      "en": "Put the two measurements next to the definition. A token is one row. The row can be a bare word, a piece of a word, a space glued to a word, or a whole contraction. Nothing in the definition says the row has to line up with a dictionary word. The only question that decides it is whether that exact string is one entry in that list.",
+      "zh": "把这两个测量放到定义旁边。词元就是一行。这一行可以是一个光秃秃的单词，可以是单词的一片，可以是粘着单词的空格，也可以是一整个缩写。定义里没有任何一句话说，这一行必须和词典里的词对齐。唯一能决定这件事的问题是：这段精确的字符串，是不是那张清单上的单独一条。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s06c.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s06c.mp3"
+    },
+    {
+      "id": "action_s07a",
+      "en": "Now the illustration, and the amber card means what it says. It is not a measurement. A vocabulary is a list of strings, so nothing stops a list from containing a string of two words. Suppose some vocabulary stored the exact characters p, i, c, k, space, u, p as a single entry. Then the phrase pick up would be one token. That is allowed by the definition. I am not claiming that any of the three tokenizers on the blue card does this.",
+      "zh": "现在是示意，琥珀色的那张卡片就是这个意思。它不是测量。词表是一张字符串清单，所以没有什么规定禁止一张清单收进一段两个词的字符串。假设某一套词表把 p、i、c、k、空格、u、p 这几个字符精确地存成单独一条。那么短语 pick up 就会是一个词元。定义允许这件事。我并没有说蓝色卡片上的三个 tokenizer 真的这样做了。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s07a.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s07a.mp3"
+    },
+    {
+      "id": "action_s07b",
+      "en": "The blue card is the measurement, and it goes the other way. In the GPT-2 tokenizer, in cl100k_base, and in o200k_base, the string pick up is two tokens: pick, and then the string that is a space followed by up. New York, on the same three lists, is also two tokens: New, and then a space followed by York. A common phrase becomes one token when, and only when, that exact string is a single row of that vocabulary. Fame in English is not enough.",
+      "zh": "蓝色卡片才是测量，而且方向相反。在 GPT-2 的 tokenizer、cl100k_base 和 o200k_base 里，字符串 pick up 是两个词元：pick，然后是一个空格后面跟着 up 的那段字符串。同样这三张清单上，New York 也是两个词元：New，然后是一个空格后面跟着 York。一个常见短语要变成一个词元，当且仅当那段精确的字符串是那张词表上的单独一行。在英语里很有名，并不够。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s07b.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s07b.mp3"
+    },
+    {
+      "id": "action_s08a",
+      "en": "Take one short robot command, because a command is a string like any other, and because these three tokenizers happen to agree on it. The string is pick up the red block. All lowercase. A single space between words. No period at the end. In the GPT-2 tokenizer, in cl100k_base, and in o200k_base, that exact string is five tokens. The token texts are pick, with no leading space, because it is the start of the string. Then a space plus up. A space plus the. A space plus red. A space plus block.",
+      "zh": "拿一句很短的机器人指令来走一遍，因为指令也只是一段字符串，和其他字符串一样，而且这三个 tokenizer 恰好在这句话上意见一致。字符串是 pick up the red block。全部小写。词和词之间一个空格。末尾没有句号。在 GPT-2 的 tokenizer、cl100k_base 和 o200k_base 里，这段精确的字符串是五个词元。词元文本依次是：pick，前面没有空格，因为它在字符串的开头。然后是空格加 up。空格加 the。空格加 red。空格加 block。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s08a.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s08a.mp3"
+    },
+    {
+      "id": "action_s08b",
+      "en": "Count the dictionary words and you also get five. Do not promote that match into a rule. Look at what the tokens contain. Only the first one is the bare word pick. The other four each contain a space and a word. If you deleted the spaces and looked up the vocabulary entries up, the, red, and block, you would be looking up different strings, which means different rows, which means different IDs. The model is not given the five dictionary words. It is given the IDs of these five strings.",
+      "zh": "按词典里的词来数，你也会得到五。不要把这次对上当成一条规则。看这些词元里面装的是什么。只有第一个是光秃秃的单词 pick。另外四个各自包含一个空格和一个单词。如果你删掉空格，再去查词表条目 up、the、red 和 block，你查的是不同的字符串，也就是不同的行，也就是不同的编号。模型拿到的不是那五个词典词。它拿到的是这五段字符串的编号。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s08b.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s08b.mp3"
+    },
+    {
+      "id": "action_s08c",
+      "en": "Change the string and the count moves, even when a person would say it is the same command. Add a capital P and a final period: Pick up the red block, with the period. The same three tokenizers emit six tokens. Pick, space-up, space-the, space-red, space-block, and then a token that is only the period. Capital Pick is one token in all three, and lowercase pick is also one token, but they are different entries, because the strings differ. The period is its own entry. Punctuation is not free, and it is not ignored.",
+      "zh": "改一下字符串，数目就会动，哪怕一个人会说这还是同一句指令。加上大写的 P 和末尾的句号：Pick up the red block，带句号。同样这三个 tokenizer 给出六个词元。Pick，空格加 up，空格加 the，空格加 red，空格加 block，然后是一个只有句号的词元。大写的 Pick 在三套里都是一个词元，小写的 pick 也是一个词元，但它们是不同的条目，因为字符串不同。句号自己占一条。标点不是免费的，也不会被忽略。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s08c.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s08c.mp3"
+    },
+    {
+      "id": "action_s08d",
+      "en": "So if you were budgeting a prompt made of commands like this one, the honest method is small. Name the tokenizer. Encode the exact string, including every space and the final period if you typed one. Count the IDs. Counting the words is a guess. On this particular line, with no period, the guess lands on five, and it still describes the wrong objects.",
+      "zh": "所以，如果你在给一串这样的指令做预算，诚实的做法并不复杂。先点明是哪一个 tokenizer。把精确的字符串编码进去，包括每一个空格；如果你打了句号，也包括末尾的句号。然后数编号。数单词只是猜测。在没有句号的这一行上，猜测碰巧落到了五，而它描述的仍然是错误的对象。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s08d.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s08d.mp3"
+    },
+    {
+      "id": "action_s09a",
+      "en": "The menu is locked, so an unfamiliar string does not become a new row. Take xqzvk, five letters that are not an English word. cl100k_base and o200k_base encode it as four tokens: x, q, z, and vk. The GPT-2 tokenizer encodes it as five tokens, one per letter: x, q, z, v, and k. Every one of those pieces was already on the list. The list did not grow an entry whose string is xqzvk. The tokenizer spelled a new string with old rows.",
+      "zh": "菜单是锁上的，所以一段陌生的字符串不会变成新的一行。拿 xqzvk 来说，五个字母，不是一个英语单词。cl100k_base 和 o200k_base 把它编成四个词元：x、q、z，还有 vk。GPT-2 的 tokenizer 把它编成五个词元，一个字母一个：x、q、z、v，还有 k。这些碎片每一片原来就在清单上。清单没有长出一条字符串为 xqzvk 的新条目。切分程序是用旧的行，把一段新字符串拼出来的。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s09a.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s09a.mp3"
+    },
+    {
+      "id": "action_s09b",
+      "en": "Case is part of the string, so it is part of which row you hit. The lowercase word pick is one token in all three tokenizers. The capitals PICK are two tokens, P and ICK, in all three. Writing a command in capitals, to be emphatic, does not retarget the lowercase entry and add a tone. It selects different entries. You may have changed the token sequence, not just the volume.",
+      "zh": "大小写是字符串的一部分，所以它决定你击中的是哪一行。小写单词 pick 在三个 tokenizer 里都是一个词元。大写的 PICK 在三个里都是两个词元，P 和 ICK。为了强调而把指令写成全大写，并不是仍然指向那条小写条目、只是把语气加重。它选中的是不同的条目。变掉的可能是词元序列，而不只是语气。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s09b.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s09b.mp3"
+    },
+    {
+      "id": "action_s09c",
+      "en": "This is also why a fixed vocabulary can still represent a string it has never stored as a whole. The tokenizer falls back to smaller entries that do exist, down to very small pieces. How it learned which larger pieces were worth a row of their own is the next classroom. We are not opening that procedure. Today the consequence is enough: the set of legal IDs is closed. A new coinage is spelled with old IDs. It is not assigned a fresh ID on the fly.",
+      "zh": "这也是为什么一张固定的词表，仍然能表示一段它从未整段存过的字符串。切分程序会退回到已经存在的更小条目，一直退到非常小的碎片。它当初怎么学会哪些较大的碎片值得独占一行，是下一课的事。那个过程我们现在不开。今天这个推论就够了：合法编号的集合是封闭的。一个新造的说法，用旧编号拼出来。它不会当场领到一个新编号。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s09c.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s09c.mp3"
+    },
+    {
+      "id": "action_s10a",
+      "en": "This would be bookkeeping, except that the limits you actually hit are limits on IDs. A context window is a maximum number of tokens the model will take in one pass. It is not a maximum number of words, and it is not a maximum number of characters. Fill that budget and further IDs do not fit, even when the page still looks short to a person. When you plan what to send, the budget you are spending is the token budget of one named tokenizer.",
+      "zh": "这件事本来像是记账，可你真正会撞上的限制，限制的是编号。上下文窗口是模型一次能收下的词元数量上限。它不是单词数的上限，也不是字符数的上限。这笔预算用完之后，再多的编号就放不进去了，哪怕那一页在人看来仍然很短。你在计划要送进去什么的时候，你花的是某一套具体 tokenizer 的词元预算。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s10a.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s10a.mp3"
+    },
+    {
+      "id": "action_s10b",
+      "en": "Where a service charges for the call, the charge is computed from those same counts. I am not going to put an exchange rate from words to tokens on this slide, because the measurements we already made forbid it. The word robot is two tokens under the GPT-2 tokenizer and one token under cl100k_base. A string of exactly four spaces, and nothing else, is four tokens under GPT-2 and one token under cl100k_base and under o200k_base. A log full of blank space, or a command full of rare spellings, moves the count even when the word count stands still.",
+      "zh": "如果某项服务按这次调用来收费，费用就是用同样这些计数算出来的。我不会在这张幻灯片上写一个从单词换成词元的汇率，因为我们已经做过的测量不允许。单词 robot 在 GPT-2 的 tokenizer 下是两个词元，在 cl100k_base 下是一个。一段正好四个空格、除此之外什么都没有的字符串，在 GPT-2 下是四个词元，在 cl100k_base 和 o200k_base 下是一个。一段满是空白的日志，或一句满是生僻拼写的指令，会推动这个计数，哪怕单词数原地不动。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s10b.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s10b.mp3"
+    },
+    {
+      "id": "action_s10c",
+      "en": "The practical habit is strict and small. Decide which tokenizer the system in front of you actually uses. Count tokens, not words, when you talk about what fits, what a call costs, or why a line was truncated. When someone says about this many words, hear it as a rough impression of ordinary English prose. Do not carry that impression over to source code, to a robot command, or to a different vocabulary, and call it a measurement.",
+      "zh": "实用的习惯又严又小。先确定你面前这个系统实际用的是哪一个 tokenizer。当你谈论什么放得下、一次调用要花多少、为什么一行被截断了，数的是词元，不是单词。有人说大概这么多个词的时候，把它听成对普通英语散文的一个粗略印象。不要把这个印象搬到源代码上、搬到一句机器人指令上、或者搬到另一套词表上，然后把它叫成测量。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s10c.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s10c.mp3"
+    },
+    {
+      "id": "action_s11a",
+      "en": "Let us retire four sentences that sound almost right. The first: the model reads English words. It reads integer IDs. Some of the strings those IDs label are English words. Some are pieces of words. Some are a space glued to a word. Some are a single punctuation mark. English describes many of the labels. It does not describe the type of the input.",
+      "zh": "下面有四句听着差不多对的话，我们把它们拿掉。第一句：模型读的是英语单词。它读的是整数编号。这些编号所标记的字符串，有些是英语单词，有些是单词的碎片，有些是粘在单词上的空格，有些是单独一个标点。英语描述的是很多标签。它描述的不是输入的类型。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s11a.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s11a.mp3"
+    },
+    {
+      "id": "action_s11b",
+      "en": "The second sentence: one token is one word. You saw tokenization, one word and two tokens, in all three tokenizers. You also saw pick up the red block, five words and five tokens, whose tokens are still not those five words, because four of them contain a space. An equal count is not the same partition. If the numbers match and the strings do not, you are still looking at the wrong objects.",
+      "zh": "第二句：一个词元就是一个单词。你已经见过 tokenization，在三个 tokenizer 里都是一个单词、两个词元。你也见过 pick up the red block，五个单词、五个词元，而那些词元仍然不是那五个单词，因为其中四个含有空格。数目相等，不是同一种分割。如果数字对上了、字符串没对上，你看的仍然是错误的对象。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s11b.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s11b.mp3"
+    },
+    {
+      "id": "action_s11c",
+      "en": "The third sentence: a common phrase is one token. New York is two tokens in the GPT-2 tokenizer, in cl100k_base, and in o200k_base. I'm is one token only in o200k_base, and two tokens in the other two. A phrase becomes one token when that exact string is a single vocabulary entry, and not otherwise. The amber card was the general permission. The blue card was the fact about these lists.",
+      "zh": "第三句：一个常见短语就是一个词元。New York 在 GPT-2 的 tokenizer、cl100k_base 和 o200k_base 里都是两个词元。I'm 只有在 o200k_base 里是一个词元，在另外两套里是两个。一段短语变成一个词元，是在那段精确的字符串恰好是词表里的单独一条的时候，否则就不是。琥珀色卡片说的是定义所允许的一般情况。蓝色卡片说的是这几张清单上的事实。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s11c.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s11c.mp3"
+    },
+    {
+      "id": "action_s11d",
+      "en": "The fourth sentence is the locked menu again. Typing a new word does not add a row. xqzvk was not added. It was spelled with rows that were already there, and the spelling differed across the lists. If you want one test for the whole session, use this. Ask which vocabulary. Ask what the token strings actually are. Ask whether you are counting IDs or counting words. If the answer swaps those, it is the old picture, the one where the model reads the page the way a person does.",
+      "zh": "第四句又是那张锁上的菜单。新打一个词，并不会增加一行。xqzvk 没有被加进去。它是用已经在那里的行拼出来的，而且不同清单的拼法并不一样。如果整课你只想留一个检验，就用这个。问是哪一张词表。问词元字符串实际上是什么。问你数的是编号还是单词。如果答案把这几样换掉了，那就是旧的图景：模型像人一样在读那一页。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s11d.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s11d.mp3"
+    },
+    {
+      "id": "action_s12a",
+      "en": "One question, and then we stop. The string is pick up the red block: lowercase, single spaces, no period. Which statement is true for the GPT-2 tokenizer and for tiktoken's cl100k_base and o200k_base? Work it from the definition and from the split we measured, not from a rule of thumb about words. Choose an answer. The player waits on this card until you continue.",
+      "zh": "一个问题，然后我们就停。字符串是 pick up the red block：小写，单个空格，没有句号。对于 GPT-2 的 tokenizer，以及 tiktoken 的 cl100k_base 和 o200k_base，哪一句是真的？从定义出发，也从我们量过的切分出发，不要从一条关于单词的经验法则出发。选一个答案。播放器会停在这张卡片上，直到你继续。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s12a.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s12a.mp3"
+    },
+    {
+      "id": "action_s13a",
+      "en": "The next classroom asks the question we refused today. How does a vocabulary come to contain these entries and not others? That procedure is called subword tokenization. It is the learning of the list. We did not teach it, and this last minute is not going to start it. You now know what the list is for. You do not yet know how its rows were chosen.",
+      "zh": "下一课问的，是我们今天拒绝展开的那个问题。一张词表为什么收下的是这些条目，而不是别的？那个过程叫子词切分，英文是 subword tokenization。它是这张清单的学习过程。我们没有讲它，最后这一分钟也不打算开始讲。你现在知道这张清单是用来做什么的。你还不知道它的每一行是怎么被选出来的。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s13a.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s13a.mp3"
+    },
+    {
+      "id": "action_s13b",
+      "en": "We also did not talk about prediction. Nothing today told you how the model chooses a next token. Leave with the claim on the blue card, and with the habit that goes with it. The model reads integer IDs from a fixed vocabulary. A token is one entry in that list. It is not, in general, a word, and it is not, in general, a character. When the count matters, name the tokenizer and count the IDs.",
+      "zh": "预测我们也没有讲。今天没有任何一处告诉你，模型如何选择下一个词元。离开的时候，带走蓝色卡片上的那句话，以及跟它配套的那个习惯。模型读的是一张固定词表上的整数编号。词元是这张清单上的一条。一般说来，它不是一个单词，也不是一个字符。当计数要紧的时候，点名 tokenizer，然后数编号。",
+      "en_path": "classrooms/audio/what-is-a-token/action_s13b.mp3",
+      "zh_path": "classrooms/audio/what-is-a-token/zh/action_s13b.mp3"
+    }
+  ]
+}
