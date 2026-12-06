@@ -1,19 +1,22 @@
-# Timeline-for-Robotics-AI-topics
+# grok-bots
 
-A collection of interactive literature timelines on robotics and AI topics.
+A home for Grok Bot work: interactive literature timelines, OpenMAIC classrooms, and related pages.
 
 ## Timelines
 
-- [Design-Control Co-Design](https://chiu-tat.github.io/Timeline-for-Robotics-AI-topics/design-control-codesign.html)
-- [World Models in Robotics](https://chiu-tat.github.io/Timeline-for-Robotics-AI-topics/world-models-robotics.html)
-- [Foundation Models in Robotics](https://chiu-tat.github.io/Timeline-for-Robotics-AI-topics/foundation-models-robotics.html)
+Interactive literature timelines on robotics and AI topics.
+
+- [All timelines](https://chiu-tat.github.io/grok-bots/timelines/)
+- [Design-Control Co-Design](https://chiu-tat.github.io/grok-bots/timelines/design-control-codesign.html)
+- [World Models in Robotics](https://chiu-tat.github.io/grok-bots/timelines/world-models-robotics.html)
+- [Foundation Models in Robotics](https://chiu-tat.github.io/grok-bots/timelines/foundation-models-robotics.html)
 
 ## OpenMAIC classrooms
 
 Interactive classrooms that open in a regular browser. These are separate from the literature timelines above.
 
-- [Robot Body–Brain Co-Design](https://chiu-tat.github.io/Timeline-for-Robotics-AI-topics/classrooms/design-control-codesign.html) — OpenMAIC classroom
-- [World Models in Robotics](https://chiu-tat.github.io/Timeline-for-Robotics-AI-topics/classrooms/world-models-robotics.html) — OpenMAIC classroom
-- [Foundation Models in Robotics](https://chiu-tat.github.io/Timeline-for-Robotics-AI-topics/classrooms/foundation-models-robotics.html) — OpenMAIC classroom
+- [Robot Body–Brain Co-Design](https://chiu-tat.github.io/grok-bots/classrooms/design-control-codesign.html) — OpenMAIC classroom
+- [World Models in Robotics](https://chiu-tat.github.io/grok-bots/classrooms/world-models-robotics.html) — OpenMAIC classroom
+- [Foundation Models in Robotics](https://chiu-tat.github.io/grok-bots/classrooms/foundation-models-robotics.html) — OpenMAIC classroom
 
-Homepage: [https://chiu-tat.github.io/Timeline-for-Robotics-AI-topics/](https://chiu-tat.github.io/Timeline-for-Robotics-AI-topics/)
+Homepage: [https://chiu-tat.github.io/grok-bots/](https://chiu-tat.github.io/grok-bots/)
