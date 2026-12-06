@@ -1,7 +1,7 @@
 {
   "classroom": "what-is-a-token",
   "default_language": "zh",
-  "note": "Speech texts only. MP3 files are not in this commit. The player uses speechSynthesis when a file is missing. Drop Chinese audio at classrooms/audio/what-is-a-token/zh/<action_id>.mp3 and English audio at classrooms/audio/what-is-a-token/<action_id>.mp3.",
+  "note": "English and Chinese MP3s are included. Chinese clips are at classrooms/audio/what-is-a-token/zh/<action_id>.mp3 (voice zf_xiaoxiao). English clips are at classrooms/audio/what-is-a-token/<action_id>.mp3 (voice af_heart). Rendered with Kokoro 0.9.4 / hexgrad/Kokoro-82M at speed 0.9, 24 kHz mono 64 kbps. The player uses speechSynthesis only when a file is missing.",
   "paths": {
     "zh": "classrooms/audio/what-is-a-token/zh/<action_id>.mp3",
     "en": "classrooms/audio/what-is-a-token/<action_id>.mp3"

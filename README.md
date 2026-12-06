@@ -22,6 +22,6 @@ New classrooms should also ship the header playback speed control: 1×, 1.25×, 
 - [Robot Body–Brain Co-Design](https://chiu-tat.github.io/grok-bots/classrooms/design-control-codesign.html) — OpenMAIC classroom
 - [World Models in Robotics](https://chiu-tat.github.io/grok-bots/classrooms/world-models-robotics.html) — OpenMAIC classroom
 - [Foundation Models in Robotics](https://chiu-tat.github.io/grok-bots/classrooms/foundation-models-robotics.html) — OpenMAIC classroom
-- [What Is a Token?](https://chiu-tat.github.io/grok-bots/classrooms/what-is-a-token.html) — OpenMAIC classroom. Header controls: 中文 / English, and playback speed at 1×, 1.25×, 1.5×, 1.75×, and 2× (default 1×, stored in `openmaic-lecture-speed` the same way language is stored in `openmaic-lecture-lang`).
+- [What Is a Token?](https://chiu-tat.github.io/grok-bots/classrooms/what-is-a-token.html) — OpenMAIC classroom
 
 Homepage: [https://chiu-tat.github.io/grok-bots/](https://chiu-tat.github.io/grok-bots/)
