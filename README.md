@@ -23,5 +23,6 @@ New classrooms should also ship the header playback speed control: 1×, 1.25×, 
 - [World Models in Robotics](https://chiu-tat.github.io/grok-bots/classrooms/world-models-robotics.html) — OpenMAIC classroom
 - [Foundation Models in Robotics](https://chiu-tat.github.io/grok-bots/classrooms/foundation-models-robotics.html) — OpenMAIC classroom
 - [What Is a Token?](https://chiu-tat.github.io/grok-bots/classrooms/what-is-a-token.html) — OpenMAIC classroom
+- [How Subword Tokenization Works](https://chiu-tat.github.io/grok-bots/classrooms/how-subword-tokenization-works.html) — OpenMAIC classroom
 
 Homepage: [https://chiu-tat.github.io/grok-bots/](https://chiu-tat.github.io/grok-bots/)

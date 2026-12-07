@@ -1,0 +1,253 @@
+{
+  "classroom": "how-subword-tokenization-works",
+  "title": {
+    "en": "How Subword Tokenization Works",
+    "zh": "子词切分是怎么工作的"
+  },
+  "default_language": "zh",
+  "note": "English and Chinese MP3s are included. Chinese clips are at classrooms/audio/how-subword-tokenization-works/zh/<action_id>.mp3 (voice zf_xiaoxiao). English clips are at classrooms/audio/how-subword-tokenization-works/<action_id>.mp3 (voice af_heart). Rendered with Kokoro 0.9.4 / hexgrad/Kokoro-82M at speed 0.9, 24 kHz mono 64 kbps. The player uses speechSynthesis only when a file is missing.",
+  "paths": {
+    "zh": "classrooms/audio/how-subword-tokenization-works/zh/<action_id>.mp3",
+    "en": "classrooms/audio/how-subword-tokenization-works/<action_id>.mp3"
+  },
+  "actions": [
+    {
+      "id": "action_s01a",
+      "en": "Welcome back. Yesterday we fixed one claim: a language model does not read letters or words the way a person does. It reads integer IDs from a fixed vocabulary, and a token is one entry in that list. Today we stay with a single new idea. How does that list get learned, and how does a string get split into those entries? The short name for the answer is subword tokenization. The method we will teach in depth is Byte Pair Encoding, or BPE.",
+      "zh": "欢迎回来。昨天我们钉死了一句话：大语言模型读到的，不是人读字母或读单词时读到的那种东西。它读的是一张固定词表上的整数编号；词元，就是这张清单上的一条。今天只跟一个新问题。这张清单是怎么学出来的，一段字符串又是怎么被切成那些条目的？答案的短名字，叫子词切分，英文是 subword tokenization。我们会深入讲的方法，是字节对编码，英文简称 BPE。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s01a.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s01a.mp3"
+    },
+    {
+      "id": "action_s01b",
+      "en": "Keep yesterday's worked example in view. The command pick up the red block, all lowercase, single spaces, no period, was five tokens in the GPT-2 tokenizer, in cl100k_base, and in o200k_base: pick, space-up, space-the, space-red, space-block. Today does not re-argue what a token is. Today asks why those five strings sit in the vocabulary at all, and what rule would split a string the tokenizer has never seen before.",
+      "zh": "先把昨天的例子放在眼前。指令 pick up the red block，全小写，单个空格，没有句号，在 GPT-2 的 tokenizer、cl100k_base 和 o200k_base 里都是五个词元：pick，空格加 up，空格加 the，空格加 red，空格加 block。今天不再争论词元是什么。今天问的是：为什么词表里会收进这五段字符串，以及遇到 tokenizer 从没见过的字符串时，按什么规则去切。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s01b.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s01b.mp3"
+    },
+    {
+      "id": "action_s01c",
+      "en": "We will not teach next-token prediction, sampling, or embeddings. Those are later classrooms. We will briefly name WordPiece and Unigram as related methods, then leave them aside. BPE is the method that gets the worked example. One walk-through will be a tiny made-up corpus, labeled as a demonstration. Every claim about gpt2, cl100k_base, or o200k_base will be a split I re-measured with tiktoken in this run.",
+      "zh": "我们不讲下一个词元预测，不讲采样，也不讲嵌入。那些是后面几天的课。我们会点名 WordPiece 和 Unigram 是近亲方法，然后放下它们。BPE 才是今天要带着例子走完的方法。有一段推演会用一个很小的假语料，幻灯片上会标明那只是演示。凡是关于 gpt2、cl100k_base 或 o200k_base 的切分，都是我这一轮用 tiktoken 重新量过的。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s01c.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s01c.mp3"
+    },
+    {
+      "id": "action_s02a",
+      "en": "Why invent subwords at all? Two extremes both fail. If every character is its own token, a short English sentence becomes a long ID sequence, and common words like the never get a single slot of their own. If every whole word is its own token, the vocabulary explodes with spellings, and any new or rare spelling becomes an unknown that the locked list cannot name.",
+      "zh": "为什么要发明子词？两个极端都会出问题。如果每个字符各自是一个词元，一句很短的英文也会变成很长的编号序列，而且像 the 这样的常见词永远没有自己单独的一格。如果每个完整单词各自是一个词元，词表会跟着各种拼写一起膨胀，而任何新的、少见的拼写都会变成锁定清单无法命名的未知词。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s02a.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s02a.mp3"
+    },
+    {
+      "id": "action_s02b",
+      "en": "Subword tokenization sits between those extremes. Frequent pieces of text earn their own vocabulary rows. Rare spellings are written as sequences of those pieces. The vocabulary stays finite. The model can still read a string it has never seen as a whole word, because the string can be spelled with rows that already exist.",
+      "zh": "子词切分就卡在这两个极端中间。出现得频繁的文本片段，会挣到自己的词表行。少见的拼写，则用这些片段拼出来。词表仍然是有限的。模型仍然能读一段它从未作为整词见过的字符串，因为那段字符串可以用已经在清单上的行来拼写。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s02b.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s02b.mp3"
+    },
+    {
+      "id": "action_s02c",
+      "en": "A measured reminder of the rare-spelling problem. The nonsense string xqzvk is five tokens in the GPT-2 tokenizer: x, q, z, v, k. In cl100k_base and in o200k_base it is four tokens: x, q, z, vk. No new row was created. The tokenizer spelled an unseen string with rows that were already on the list.",
+      "zh": "用一个测过的例子提醒你少见拼写的问题。无意义字符串 xqzvk，在 GPT-2 的 tokenizer 里是五个词元：x、q、z、v、k。在 cl100k_base 和 o200k_base 里是四个词元：x、q、z、vk。没有人给它新建一行。tokenizer 是用清单上已经有的行，把这段没见过的字符串拼出来的。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s02c.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s02c.mp3"
+    },
+    {
+      "id": "action_s03a",
+      "en": "Here is the precise claim for today. Byte Pair Encoding is a procedure that builds a vocabulary by starting from small units, usually bytes or characters, and repeatedly merging the adjacent pair that currently appears most often in a training corpus. Each merge adds one new symbol to the vocabulary. After training, encoding a new string means applying those learned merges in order, so the string becomes a sequence of vocabulary entries, then a sequence of integer IDs.",
+      "zh": "今天的精确说法是这样的。字节对编码，是一套建词表的手续：从小单元出发，通常是字节或字符，反复把训练语料里当前出现次数最多的相邻一对合并起来。每一次合并，都给词表加进一个新符号。训练结束之后，编码一段新字符串，意思就是按顺序应用那些学到的合并规则，于是字符串变成一串词表条目，再变成一串整数编号。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s03a.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s03a.mp3"
+    },
+    {
+      "id": "action_s03b",
+      "en": "Three parts matter. First, a training corpus of raw text, not a dictionary of English words. Second, a merge table: an ordered list of pair merges learned from counts. Third, an encoding rule that walks a new string with that same merge table. The vocabulary is the set of symbols that survive after those merges. Subword means a vocabulary entry may be shorter than a word, longer than a character, or occasionally equal to either.",
+      "zh": "有三块必须分清。第一，训练语料是生文本，不是一本英语词典。第二，一张合并表：按计数学出来的、有顺序的一对对合并。第三，一条编码规则，用同一张合并表去走一段新字符串。词表，就是这些合并之后留下来的符号集合。子词的意思是：词表里的一条可以比单词短，可以比字符长，偶尔也可以刚好等于其中某一个。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s03b.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s03b.mp3"
+    },
+    {
+      "id": "action_s03c",
+      "en": "WordPiece and Unigram are related ways to learn a subword vocabulary. They score candidates differently. We name them so the map is honest, then put them down. The worked procedure today is BPE.",
+      "zh": "WordPiece 和 Unigram 是学习子词词表的近亲做法。它们给候选打分的方式不同。点出它们，是为了地图诚实，然后我们放下它们。今天带着例子走完的手续，是 BPE。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s03c.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s03c.mp3"
+    },
+    {
+      "id": "action_s04a",
+      "en": "Now the demonstration. The amber label means what it says: this is not a claim about the GPT-2 tokenizer, cl100k_base, or o200k_base. It is a tiny made-up corpus so you can watch merges happen by hand. The multiset is: the character sequence r o b o t four times; r o b o t s two times; g r i p three times; g r i p p e r two times. Eleven toy strings. Nothing else.",
+      "zh": "现在是演示。琥珀色标签的意思就是它写的那样：这不是在声称 GPT-2 的 tokenizer、cl100k_base 或 o200k_base 如何。这是一个很小的假语料，好让你亲手看见合并怎么发生。多重集合是：字符序列 r o b o t 四次；r o b o t s 两次；g r i p 三次；g r i p p e r 两次。一共十一条玩具字符串。没有别的。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s04a.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s04a.mp3"
+    },
+    {
+      "id": "action_s04b",
+      "en": "Start with characters as the only symbols. Count every adjacent pair across the eleven strings. Several pairs are tied at count six: r o, o b, b o, and o t. When counts tie, this demonstration uses a transparent rule: pick the lexicographically largest pair. That rule chooses r followed by o. Merge them into a new symbol ro, and rewrite every string where that pair appears.",
+      "zh": "一开始，只有字符这些符号。在十一条字符串上，数每一个相邻对。有好几对都是六次，并列第一：r o、o b、b o，还有 o t。次数并列时，这次演示用一条透明规则：选字典序更大的那一对。这条规则选中的是 r 后面跟着 o。把它们合并成新符号 ro，并改写所有出现这一对的字符串。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s04b.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s04b.mp3"
+    },
+    {
+      "id": "action_s04c",
+      "en": "After that first merge, the four copies of robot and the two copies of robots now begin with the symbol ro. The grip strings are unchanged. The vocabulary has grown by one symbol. That is the whole rhythm of BPE training: count pairs, merge the winner, rewrite, repeat.",
+      "zh": "第一次合并之后，四份 robot 和两份 robots 都以符号 ro 开头。grip 那几条没有变。词表多了一个符号。这就是 BPE 训练的整个节奏：数相邻对，合并赢家，改写，再重复。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s04c.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s04c.mp3"
+    },
+    {
+      "id": "action_s05a",
+      "en": "Keep going on the same toy corpus. The next winners, under the same tie rule, build a longer and longer stem: ro merges with b into rob; rob merges with o into robo; robo merges with t into robot. After four merges, every former r o b o t sequence is the single symbol robot. The two robots strings are now robot followed by s.",
+      "zh": "在同一份玩具语料上继续。按同一条并列规则，后面的赢家会把词干越并越长：ro 和 b 合成 rob；rob 和 o 合成 robo；robo 和 t 合成 robot。四次合并之后，原先每一段 r o b o t 都变成了单个符号 robot。那两条 robots，现在是 robot 后面跟着 s。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s05a.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s05a.mp3"
+    },
+    {
+      "id": "action_s05b",
+      "en": "Attention then shifts to the grip side. The pairs g r, r i, and i p are tied at five. The rule picks r i, then ri p, then g rip. After those three merges, the three grip strings are the symbol grip, and the two gripper strings are grip followed by p e r. One more merge joins robot with s into robots.",
+      "zh": "然后注意力转到 grip 这一侧。g r、r i、i p 都以五次并列。规则先选 r i，再选 ri p，再选 g rip。这三次合并之后，三条 grip 变成了符号 grip，两条 gripper 变成了 grip 后面跟着 p e r。再多一次合并，会把 robot 和 s 合成 robots。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s05b.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s05b.mp3"
+    },
+    {
+      "id": "action_s05c",
+      "en": "Stop the demonstration there and read what it taught. Frequent adjacent pieces became single symbols. The word robot earned a row because the characters kept co-occurring. The plural robots could share that row and add s. The stem grip was shared by grip and gripper. No English dictionary was consulted. Only pair counts on a tiny corpus were.",
+      "zh": "演示先停在这里，读一读它教了什么。频繁相邻的片段，变成了单个符号。robot 这个词挣到了一行，因为那些字符反复一起出现。复数 robots 可以共用那一行，再补上 s。词干 grip 被 grip 和 gripper 共用。没有人去查英语词典。用到的只有一份很小语料上的相邻对计数。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s05c.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s05c.mp3"
+    },
+    {
+      "id": "action_s05d",
+      "en": "A production BPE run is the same idea at a much larger scale. The corpus is huge. The starting units are often bytes. The merge list can contain tens of thousands of merges. The vocabulary size is chosen as a hyperparameter before training ends. I am not claiming that gpt2, cl100k_base, or o200k_base used this toy corpus, these ties, or these eight merges.",
+      "zh": "生产级的 BPE 跑法，是同一个想法放到大得多的尺度上。语料很大。起始单元常常是字节。合并表可以有成千上万条合并。词表大小是训练结束前就选好的超参数。我并没有声称 gpt2、cl100k_base 或 o200k_base 用过这份玩具语料、这些并列规则，或这八次合并。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s05d.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s05d.mp3"
+    },
+    {
+      "id": "action_s06a",
+      "en": "Training wrote the merge table. Encoding uses it. To encode a new string, split it into the same starting units, then apply the learned merges in the order they were learned, wherever the pair appears. When no more merges apply, each remaining symbol is a vocabulary entry. Look up its integer ID. That ID sequence is what the model receives.",
+      "zh": "训练写出了合并表。编码就用这张表。要编码一段新字符串，先把它拆成同样的起始单元，再按学习时的顺序，在出现的位置应用那些合并。当再也没有可应用的合并时，剩下的每个符号都是一个词表条目。查出它的整数编号。这串编号，就是模型收到的东西。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s06a.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s06a.mp3"
+    },
+    {
+      "id": "action_s06b",
+      "en": "On the toy table, a fresh string gripper would start as g r i p p e r. Applying the grip-side merges in order yields grip p e r. If the demonstration never merged p e or e r, those characters stay separate. The encoder does not invent a new row for gripper just because English knows the word. It spells with rows it already has.",
+      "zh": "在这张玩具表上，一段新的字符串 gripper 会先变成 g r i p p e r。按顺序应用 grip 一侧的合并，得到 grip p e r。如果演示从未合并过 p e 或 e r，那些字符就还是分开的。编码器不会因为英语认识这个词，就给 gripper 新建一行。它用已经有的行来拼。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s06b.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s06b.mp3"
+    },
+    {
+      "id": "action_s06c",
+      "en": "That is why subwords handle rare words and new spellings. The locked vocabulary does not need a row for every word you might type. It needs enough reusable pieces that an unseen string can still be written as a sequence of known pieces. Yesterday's xqzvk example was exactly this behavior on a real tokenizer.",
+      "zh": "这就是为什么子词能处理少见词和新拼写。锁定的词表不需要为你可能敲出的每一个词都准备一行。它需要足够多可复用的片段，好让一段没见过的字符串仍然能写成一串已知片段。昨天的 xqzvk 例子，正是真实 tokenizer 上的这种行为。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s06c.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s06c.mp3"
+    },
+    {
+      "id": "action_s07a",
+      "en": "Leave the toy table. Back to measured splits. The string robotics, all lowercase. In the GPT-2 tokenizer it is three tokens: ro, bot, ics. In cl100k_base it is two: robot, ics. In o200k_base it is also two: robot, ics. One English word, different inventories of reusable pieces, different ID sequences.",
+      "zh": "离开玩具表。回到实测切分。字符串 robotics，全小写。在 GPT-2 的 tokenizer 里是三个词元：ro、bot、ics。在 cl100k_base 里是两个：robot、ics。在 o200k_base 里也是两个：robot、ics。同一个英语单词，可复用片段的库存不同，编号序列也就不同。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s07a.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s07a.mp3"
+    },
+    {
+      "id": "action_s07b",
+      "en": "The string gripper. In the GPT-2 tokenizer: g, ri, pper. In cl100k_base: g, ripper. In o200k_base: gr, ipper. Again, not three dictionary syllables chosen by a linguist. Three different spellings with three different learned piece lists. A robotics lab that counts tokens for context length has to name the tokenizer, not guess from English morphology.",
+      "zh": "字符串 gripper。在 GPT-2 的 tokenizer 里：g、ri、pper。在 cl100k_base 里：g、ripper。在 o200k_base 里：gr、ipper。同样，这不是语言学家选的三个词典音节。这是三套学出来的片段清单上的三种不同拼法。机器人实验室如果要为上下文长度数词元，必须点名 tokenizer，不能靠英语形态学去猜。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s07b.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s07b.mp3"
+    },
+    {
+      "id": "action_s07c",
+      "en": "Two more re-checks from yesterday, still true in this run. PICK in all caps is P then ICK in gpt2, cl100k_base, and o200k_base. The string tokenization is token then ization in all three. Case and suffixes are not cosmetic. They change which rows match.",
+      "zh": "再复核昨天的两个测量，这一轮仍然成立。全大写的 PICK，在 gpt2、cl100k_base 和 o200k_base 里都是 P，然后是 ICK。字符串 tokenization，在三个里面都是 token，然后是 ization。大小写和后缀不是装饰。它们会改变哪些行能够匹配上。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s07c.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s07c.mp3"
+    },
+    {
+      "id": "action_s07d",
+      "en": "And unbelievable still disagrees across tokenizers. GPT-2: un, bel, iev, able. cl100k_base: un, belie, vable. o200k_base: un, bel, ievable. Same letters. Different merge histories. Different pieces.",
+      "zh": "而 unbelievable 在不同 tokenizer 之间仍然对不上。GPT-2：un、bel、iev、able。cl100k_base：un、belie、vable。o200k_base：un、bel、ievable。同样的字母。不同的合并历史。不同的片段。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s07d.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s07d.mp3"
+    },
+    {
+      "id": "action_s08a",
+      "en": "Hold three nearby terms apart. A character is a unit of writing, like r or o. A word is a unit of language people point to in a dictionary or in speech, like robot. A subword is a vocabulary string that may cut inside a word, glue a space to a word, or occasionally match a whole word. BPE learns subwords from counts. It does not receive a list of English words as its target.",
+      "zh": "把三个容易挨在一起的词分开。字符是书写单位，像 r 或 o。单词是人在词典里或口语里会指认的语言单位，像 robot。子词是词表里的一段字符串，它可能切进单词内部，可能把空格粘在单词上，偶尔也可能整词对上。BPE 是从计数里学子词。它并不把一张英语单词表当作学习目标。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s08a.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s08a.mp3"
+    },
+    {
+      "id": "action_s08b",
+      "en": "A second contrast. People say the model understands words. What the tokenizer did is narrower. It learned which string pieces were worth storing, then mapped text to IDs. Understanding, if that word belongs anywhere, belongs to later training of the network on those IDs. BPE itself is a compression-and-indexing procedure over text.",
+      "zh": "第二个对照。人会说模型懂单词。tokenizer 做的事情更窄。它学的是哪些字符串片段值得存下来，然后把文本映射成编号。如果“懂”这个词有落脚处，那也是网络后来在这些编号上训练时的事。BPE 本身，是一套对文本做压缩和建索引的手续。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s08b.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s08b.mp3"
+    },
+    {
+      "id": "action_s08c",
+      "en": "A third contrast, from measured splits. robot is one token in cl100k_base and o200k_base, and two tokens ro and bot in the GPT-2 tokenizer. robots is one token in cl100k_base and o200k_base, and two tokens rob and ots in GPT-2. Pluralization is not a reliable guide to token boundaries. The merge table is.",
+      "zh": "第三个对照，来自实测切分。robot 在 cl100k_base 和 o200k_base 里是一个词元，在 GPT-2 的 tokenizer 里是两个词元 ro 和 bot。robots 在 cl100k_base 和 o200k_base 里是一个词元，在 GPT-2 里是两个词元 rob 和 ots。复数变化不是可靠的词元边界指南。合并表才是。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s08c.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s08c.mp3"
+    },
+    {
+      "id": "action_s09a",
+      "en": "Retire four sentences that sound almost right. First: BPE splits on spaces. No. Spaces are characters in the stream. A space may end up glued inside a token, as in space-up from yesterday's command, or may be its own token, as four spaces are four tokens in GPT-2 and one token in cl100k_base and o200k_base.",
+      "zh": "清掉四句听起来几乎对的话。第一：BPE 按空格切。不对。空格是字符流里的字符。空格可能被粘进一个词元里，就像昨天那条指令里的空格加 up；也可能自己成为一个词元，就像四个空格在 GPT-2 里是四个词元，在 cl100k_base 和 o200k_base 里是一个词元。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s09a.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s09a.mp3"
+    },
+    {
+      "id": "action_s09b",
+      "en": "Second: subwords are linguistic morphemes. Sometimes a piece looks like one, as ization in tokenization. Often it does not, as g then ripper for gripper in cl100k_base. The objective was count-driven merging, not morphological analysis.",
+      "zh": "第二：子词就是语言学里的语素。有时一段看起来像，比如 tokenization 里的 ization。常常不像，比如 cl100k_base 里 gripper 的 g 然后 ripper。目标是由计数驱动的合并，不是形态分析。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s09b.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s09b.mp3"
+    },
+    {
+      "id": "action_s09c",
+      "en": "Third: if a word is common, it must be one token. robot is common in robotics text, yet GPT-2 still stores it as ro plus bot. Frequency in the world is not the same as frequency patterns inside the training corpus that built that vocabulary.",
+      "zh": "第三：常见词一定是一个词元。robot 在机器人文本里很常见，可 GPT-2 仍然把它存成 ro 加 bot。世界上的词频，不等于建那张词表时训练语料内部的频率花样。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s09c.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s09c.mp3"
+    },
+    {
+      "id": "action_s09d",
+      "en": "Fourth: meeting a new word adds a vocabulary row. The list is locked at inference. New text is spelled with existing rows. That is the point of subwords. xqzvk did not grow the list. It reused it.",
+      "zh": "第四：遇到新词就会给词表加一行。推理时清单是锁定的。新文本用已有的行来拼。这正是子词的意义。xqzvk 没有把清单变长。它是在复用清单。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s09d.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s09d.mp3"
+    },
+    {
+      "id": "action_s10a",
+      "en": "One check question, then we stop. The string is robotics, all lowercase, no spaces, no punctuation. In tiktoken's cl100k_base encoding, how many tokens is it, and what are the token texts in order? Answer from the measurement, not from a guess about the English word robot.",
+      "zh": "一个检查问题，然后我们就停。字符串是 robotics，全小写，没有空格，没有标点。在 tiktoken 的 cl100k_base 编码里，它是几个词元，词元文本按顺序是什么？从测量回答，不要从对英语单词 robot 的猜测回答。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s10a.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s10a.mp3"
+    },
+    {
+      "id": "action_s10b",
+      "en": "The measured answer is two tokens: robot, then ics. Not one token, and not the GPT-2 split ro, bot, ics. If you said one because robot looks whole, you used the dictionary instead of the vocabulary. If you said three, you may have recalled the GPT-2 split and applied it to the wrong encoding.",
+      "zh": "测到的答案是两个词元：robot，然后是 ics。不是一个词元，也不是 GPT-2 的切分 ro、bot、ics。如果你因为 robot 看起来完整就说一个，你用的是词典，不是词表。如果你说三个，你可能想起了 GPT-2 的切分，却套到了错误的编码上。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s10b.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s10b.mp3"
+    },
+    {
+      "id": "action_s11a",
+      "en": "Carry out one sentence. A BPE tokenizer learns a fixed vocabulary by repeatedly merging frequent adjacent pairs in a corpus, then splits new text by applying those merges so rare and new spellings become sequences of known subword pieces. The toy corpus showed the learning loop. The tiktoken measurements showed the real splits.",
+      "zh": "带走一句话。BPE tokenizer 通过在语料里反复合并频繁的相邻对，学出一张固定词表；然后用这些合并去切新文本，于是少见的、新的拼写变成一串已知的子词片段。玩具语料展示的是学习回路。tiktoken 的测量展示的是真实切分。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s11a.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s11a.mp3"
+    },
+    {
+      "id": "action_s11b",
+      "en": "We did not teach how the model chooses a next token. We did not teach sampling. We did not teach embeddings. Monday told you what a token is. Today told you how the list is learned and how a string is split. The next classroom starts from the IDs and asks what prediction means.",
+      "zh": "我们没有讲模型如何选择下一个词元。没有讲采样。没有讲嵌入。周一告诉你词元是什么。今天告诉你清单怎么学出来，字符串怎么被切开。下一课会从这些编号出发，问预测到底是什么意思。",
+      "en_path": "classrooms/audio/how-subword-tokenization-works/action_s11b.mp3",
+      "zh_path": "classrooms/audio/how-subword-tokenization-works/zh/action_s11b.mp3"
+    }
+  ]
+}
