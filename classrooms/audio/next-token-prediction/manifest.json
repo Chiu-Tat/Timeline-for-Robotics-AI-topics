@@ -1,0 +1,253 @@
+{
+  "classroom": "next-token-prediction",
+  "title": {
+    "en": "Next-Token Prediction",
+    "zh": "下一个词元预测"
+  },
+  "default_language": "zh",
+  "note": "English and Chinese MP3s are included. Chinese clips are at classrooms/audio/next-token-prediction/zh/<action_id>.mp3 (voice zf_xiaoxiao). English clips are at classrooms/audio/next-token-prediction/<action_id>.mp3 (voice af_heart). Rendered with Kokoro 0.9.4 / hexgrad/Kokoro-82M at speed 0.9, 24 kHz mono 64 kbps. The player uses speechSynthesis only when a file is missing.",
+  "paths": {
+    "zh": "classrooms/audio/next-token-prediction/zh/<action_id>.mp3",
+    "en": "classrooms/audio/next-token-prediction/<action_id>.mp3"
+  },
+  "actions": [
+    {
+      "id": "action_s01a",
+      "en": "Welcome back. Tuesday ended with a preview of today. Monday told you what a token is. Tuesday told you how the list is learned and how a string is split. The next classroom, Tuesday said, starts from the IDs and asks what prediction means. That classroom is today. We stay with one idea. After a sequence of token IDs, a language model outputs a probability for every entry in its fixed vocabulary. Each probability says how likely that entry is to be the next token. That single step is next-token prediction.",
+      "zh": "欢迎回来。周二结束时，预告了今天这一课。周一告诉你词元是什么。周二告诉你清单怎么学出来，字符串怎么被切开。下一课会从这些编号出发，问预测到底是什么意思。那一课，就是今天。我们只讲一个想法。在一串词元编号之后，语言模型会给它那张固定词表里的每一个条目，都输出一个概率。每个概率说的是：这个条目有多大可能，是下一个词元。这单独的一步，就叫下一个词元预测，英文是 next-token prediction。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s01a.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s01a.mp3"
+    },
+    {
+      "id": "action_s01b",
+      "en": "Keep the running example in view. The command pick up the red block, all lowercase, single spaces, no period, is five tokens in the GPT-2 tokenizer, in cl100k_base, and in o200k_base: pick, space-up, space-the, space-red, space-block. So the model does not receive the command as letters. It receives five integer IDs. Today we ask what happens after some of those IDs have been read. We will not re-teach how the list was learned.",
+      "zh": "先把一直在用的例子放在眼前。指令 pick up the red block，全小写，单个空格，没有句号，在 GPT-2 的 tokenizer、cl100k_base 和 o200k_base 里都是五个词元：pick，空格加 up，空格加 the，空格加 red，空格加 block。所以，模型拿到的不是一个个字母，而是五个整数编号。今天我们问的是：读完其中一部分编号之后，会发生什么。清单是怎么学出来的，今天不再重讲。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s01b.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s01b.mp3"
+    },
+    {
+      "id": "action_s01c",
+      "en": "A scope fence. We will not teach how a token is chosen from the probabilities. That is Thursday, From Probabilities to Text. We will not teach embeddings, the vectors that stand for vocabulary entries inside the network. That is Friday. Today there are two kinds of numbers. The worked table is a toy demonstration, with probabilities set by hand, and it is labeled that way. There is also one real measurement, from a small open model, Qwen2.5 1.5B Instruct, and it is labeled as measured.",
+      "zh": "先划一条范围线。概率出来之后，怎么从里面选出一个词元，我们不讲，那是周四的课，从概率到文本。嵌入，也就是在网络内部代表词表条目的那些向量，我们也不讲，那是周五的课。今天会出现两种数字。带着例子走的那张表，是玩具演示，概率是手工设定的，会标明是演示。另外还有一次真实测量，来自一个小型开源模型，Qwen2.5 1.5B Instruct，会标明是实测。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s01c.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s01c.mp3"
+    },
+    {
+      "id": "action_s02a",
+      "en": "Start with plain language. Suppose you read the beginning of a sentence: the robot picked up the. Before you see the next word, you already have expectations. Maybe box. Maybe cup. Maybe ball. You would be surprised by a word like tomorrow. A language model does something you can compare with that feeling. After reading a prefix, it assigns a probability to every possible next token.",
+      "zh": "先用大白话说。假设你读到一句话的开头：the robot picked up the。还没看到下一个词，你心里其实已经有了预期。也许是 box，也许是 cup，也许是 ball。如果冒出来的是 tomorrow 这种词，你会觉得意外。语言模型做的事，可以跟这种感觉类比。读完一段前缀之后，它会给每一个可能的下一个词元，都分配一个概率。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s02a.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s02a.mp3"
+    },
+    {
+      "id": "action_s02b",
+      "en": "Two differences matter. First, your expectations are vague. The model's output is a list of numbers, one for every entry in its vocabulary, and those numbers add up to one. Second, the unit is the token, not the word. The next token might be a whole word, a piece of a word, a space glued to a word, or punctuation. So the output is not a guess at the next word. It is a probability for every vocabulary entry.",
+      "zh": "有两点不一样，要记住。第一，你的预期是模糊的。模型的输出是一列数字，词表里每一个条目一个，而且这些数字加起来等于一。第二，单位是词元，不是单词。下一个词元可能是一个完整的单词，可能是单词的一片，可能是粘着空格的一个词，也可能是一个标点。所以，这个输出不是在猜下一个单词，而是给每一个词表条目一个概率。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s02b.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s02b.mp3"
+    },
+    {
+      "id": "action_s02c",
+      "en": "Here is a robotics example. A robot assistant receives the text pick up the red block. The tokenizer turns it into IDs. Inside a language model, each position can be used to ask: given everything before this point, what comes next? Today is about that question at one position. How the numbers are later turned into written text is Thursday's question.",
+      "zh": "来看一个机器人的例子。一个机器人助手收到文本 pick up the red block。tokenizer 把它变成编号。在语言模型内部，每个位置都可以用来问一个问题：给定这一点之前的全部内容，接下来是什么？今天讲的，就是某一个位置上的这个问题。这些数字之后怎么变成写出来的文本，是周四的问题。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s02c.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s02c.mp3"
+    },
+    {
+      "id": "action_s03a",
+      "en": "Now the precise definition. Next-token prediction is one step. The input is a prefix: a sequence of token IDs that have already been read. The output is a probability distribution over the fixed vocabulary. That means one probability for every vocabulary entry. Each probability is between zero and one, and all of them together sum to one.",
+      "zh": "现在给出精确的定义。下一个词元预测，是一步。输入是一个前缀：一串已经读过的词元编号。输出是固定词表上的一个概率分布。意思是，词表里每一个条目，都对应一个概率。每个概率都在零和一之间，而且全部加起来等于一。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s03a.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s03a.mp3"
+    },
+    {
+      "id": "action_s03b",
+      "en": "Four key parts. First, the prefix of token IDs. It is what the model conditions on. Change the prefix, and the distribution can change. Second, the fixed vocabulary, the same locked list from Monday and Tuesday. The output has exactly one slot per vocabulary entry, and no slot for anything outside the list.",
+      "zh": "四个关键部分。第一，词元编号组成的前缀。它是模型所依据的条件。前缀变了，分布也可能跟着变。第二，固定词表，就是周一、周二讲的那张锁定的清单。输出里，每个词表条目正好对应一个位置；清单以外的东西，没有位置。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s03b.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s03b.mp3"
+    },
+    {
+      "id": "action_s03c",
+      "en": "Third, one probability per vocabulary entry. A model does not skip entries it considers unlikely. It gives them probabilities too, often very small ones. Fourth, the probabilities sum to one. That is what makes the output a probability distribution, rather than a pile of unrelated scores.",
+      "zh": "第三，每个词表条目一个概率。模型不会跳过它认为不太可能的条目，也会给它们概率，只是常常非常小。第四，这些概率加起来等于一。正是这一点，让输出成为一个概率分布，而不是一堆互不相干的分数。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s03c.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s03c.mp3"
+    },
+    {
+      "id": "action_s03d",
+      "en": "One detail, so the picture is accurate. Inside the network, the last layer produces one raw score per vocabulary entry. These raw scores are called logits. They can be negative, and they do not sum to one. A function called softmax turns the logits into probabilities that are positive and do sum to one. When this lesson says the model outputs probabilities, it means the result after softmax.",
+      "zh": "补一个细节，让图景更准确。在网络内部，最后一层会给每个词表条目算出一个原始分数。这些原始分数叫 logits。它们可以是负数，加起来也不等于一。有一个叫 softmax 的函数，把 logits 变成都是正数、而且加起来等于一的概率。这节课说模型输出概率，指的是经过 softmax 之后的结果。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s03d.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s03d.mp3"
+    },
+    {
+      "id": "action_s04a",
+      "en": "Why set up the problem this way? Because one simple question, what comes next, can be asked at every position of every text. A book, a robot instruction manual, a chat log: each one is a sequence of tokens, and each position offers a prefix and an actual next token. No human has to label anything. The text itself supplies the answer.",
+      "zh": "为什么要把问题设成这样？因为“接下来是什么”这一个简单的问题，可以在每一段文本的每一个位置上提出来。一本书、一本机器人操作手册、一段聊天记录，每一个都是一串词元，每一个位置都提供一个前缀，和一个实际的下一个词元。不需要人去标注任何东西。文本本身就提供了答案。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s04a.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s04a.mp3"
+    },
+    {
+      "id": "action_s04b",
+      "en": "And because a probability for every entry is richer than a single answer. Many continuations can be reasonable. After the robot picked up the, both box and ball might fit. A distribution can give both of them high probability, and give nonsense a tiny one. It records how confident the model is, and how that confidence is spread.",
+      "zh": "还因为，给每个条目一个概率，比只给一个答案更丰富。很多续写都可能合理。在 the robot picked up the 之后，box 和 ball 可能都说得通。一个分布可以让这两个都拿到较高的概率，而让胡说八道的续写只拿到极小的概率。它记录了模型有多确定，以及这份确定性是怎么分散开的。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s04b.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s04b.mp3"
+    },
+    {
+      "id": "action_s04c",
+      "en": "When is this step used? It is used in training, at every position of the training text. It is used whenever a language model continues text, scores how likely a text is, or ranks candidate continuations. In a robot setting, a language model that reads or writes instructions is doing this same step under the hood. The later step that picks one token is Thursday.",
+      "zh": "这一步在什么时候用？训练的时候会用，训练文本的每一个位置上都用。每当语言模型续写文本、评估一段文本有多大可能、或者给候选续写排序的时候，也会用到。在机器人场景里，一个阅读或书写指令的语言模型，底层做的也是同一步。之后挑出某一个词元的那一步，留给周四。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s04c.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s04c.mp3"
+    },
+    {
+      "id": "action_s05a",
+      "en": "Now the demonstration. The amber label means what it says: these probabilities are set by hand. They are not measured from any model. The toy vocabulary has six entries, so the output has six probabilities. The entries are: pick, space-up, space-the, space-red, space-block, and space-cube. The first five are the pieces of our command. The sixth, space-cube, is an alternative object.",
+      "zh": "现在进入演示。琥珀色标签的意思，就是它写的那样：这些概率是手工设定的，不是从任何模型测出来的。玩具词表有六个条目，所以输出有六个概率。这六个条目是：pick，空格加 up，空格加 the，空格加 red，空格加 block，还有空格加 cube。前五个，是我们那条指令的片段。第六个，空格加 cube，是另一个可选的物体。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s05a.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s05a.mp3"
+    },
+    {
+      "id": "action_s05b",
+      "en": "The prefix is the first four tokens of the command: pick, space-up, space-the, space-red. The hand-set probabilities for the next token are these. Space-block, 0.55. Space-cube, 0.25. Space-the, 0.10. Pick, 0.04. Space-up, 0.03. Space-red, 0.03.",
+      "zh": "前缀是这条指令的前四个词元：pick，空格加 up，空格加 the，空格加 red。手工设定的下一个词元概率是这样的。空格加 block，零点五五。空格加 cube，零点二五。空格加 the，零点一零。pick，零点零四。空格加 up，零点零三。空格加 red，零点零三。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s05b.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s05b.mp3"
+    },
+    {
+      "id": "action_s05c",
+      "en": "Check the sum. 0.55 plus 0.25 is 0.80. Plus 0.10 is 0.90. Plus 0.04 is 0.94. Plus 0.03 is 0.97. Plus 0.03 is 1.00. Six entries, six probabilities, and they sum to one. Notice that entries already seen in the prefix, like pick and space-red, still get probabilities. The model scores every entry, every time.",
+      "zh": "检查一下总和。零点五五加零点二五，是零点八零。再加零点一零，是零点九零。再加零点零四，是零点九四。再加零点零三，是零点九七。再加零点零三，是一。六个条目，六个概率，加起来等于一。注意，前缀里已经出现过的条目，比如 pick 和空格加 red，也照样拿到概率。模型每一次都给每一个条目打分。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s05c.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s05c.mp3"
+    },
+    {
+      "id": "action_s05d",
+      "en": "Read the table. In this toy, the entry space-block has the highest probability, 0.55, and space-cube is second, 0.25. But the table does not say which token gets written. Nothing in the table chooses. Producing the distribution is the prediction step. Choosing from it is a separate step, and that is Thursday.",
+      "zh": "读一读这张表。在这个玩具里，空格加 block 这个条目概率最高，是零点五五；空格加 cube 排第二，是零点二五。但是，这张表并没有说哪个词元会被写出来。表里没有任何东西在做选择。产出这个分布，是预测这一步。从里面做选择，是另外一步，那是周四。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s05d.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s05d.mp3"
+    },
+    {
+      "id": "action_s06a",
+      "en": "Leave the toy. Here is a real measurement. We ran the small open model Qwen2.5 1.5B Instruct on the raw prefix pick up the red. Its own tokenizer splits that prefix into four tokens: pick, space-up, space-the, space-red. The model produced one probability for each of 151,936 output slots, and they summed to one.",
+      "zh": "离开玩具。这里是一次真实测量。我们把小型开源模型 Qwen2.5 1.5B Instruct 跑在原始前缀 pick up the red 上。它自己的 tokenizer 把这个前缀切成四个词元：pick，空格加 up，空格加 the，空格加 red。模型给 151,936 个输出位置各产出了一个概率，这些概率加起来等于一。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s06a.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s06a.mp3"
+    },
+    {
+      "id": "action_s06b",
+      "en": "The highest measured probabilities were these. Space-ball, about 0.089. Space-book, about 0.053. Space-pen, about 0.046. And the entry from our command, space-block? About 0.0003, ranked 360th. The output is a full distribution, and most of its probability sits on entries outside any short top list.",
+      "zh": "实测概率最高的几个是这样的。空格加 ball，大约零点零八九。空格加 book，大约零点零五三。空格加 pen，大约零点零四六。那我们指令里的那个条目，空格加 block 呢？大约零点零零零三，排在第 360 位。输出是一个完整的分布，它的大部分概率，落在任何一张短短的前列名单之外。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s06b.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s06b.mp3"
+    },
+    {
+      "id": "action_s06c",
+      "en": "Now change the prefix to The robot picked up the red. Same model. The top entries became space-box, about 0.28, and space-ball, about 0.27. Space-block rose to about 0.018, ranked fifth. Same model, different prefix, different distribution. That is the first key part at work: the prefix is what the prediction is conditioned on.",
+      "zh": "现在把前缀换成 The robot picked up the red。同一个模型。排在前面的条目变成了空格加 box，大约零点二八，和空格加 ball，大约零点二七。空格加 block 升到大约零点零一八，排第五。同一个模型，不同的前缀，不同的分布。这就是第一个关键部分在起作用：预测是以这个前缀为条件的。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s06c.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s06c.mp3"
+    },
+    {
+      "id": "action_s07a",
+      "en": "Now training. Training repeats the same step. Take a text, split it into token IDs, and at each position give the model the prefix before that position. The model outputs its distribution over the vocabulary. Then look at the token that actually came next in the text. Training pushes the model's parameters so that this actual next token gets a higher probability.",
+      "zh": "现在讲训练。训练就是把同一步重复下去。拿一段文本，切成词元编号，在每个位置上，把这个位置之前的前缀交给模型。模型输出它在词表上的分布。然后看文本里实际接在后面的那个词元。训练会推动模型的参数，让这个实际的下一个词元拿到更高的概率。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s07a.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s07a.mp3"
+    },
+    {
+      "id": "action_s07b",
+      "en": "Back to the toy, where the numbers are ours. Suppose that in the training text, the token after pick up the red is space-block, and the toy table gives space-block 0.55. The usual training loss for this position is the negative logarithm of that probability. For 0.55, the negative natural log is about 0.60. If the toy probability were only 0.05, the loss would be about 3.00. Higher probability on the actual next token means lower loss.",
+      "zh": "回到玩具，那里的数字是我们自己定的。假设在训练文本里，pick up the red 后面的词元是空格加 block，而玩具表给空格加 block 的概率是零点五五。这个位置常用的训练损失，是这个概率的负对数。对零点五五来说，负自然对数大约是零点六零。如果玩具概率只有零点零五，损失大约是三点零零。实际下一个词元的概率越高，损失就越低。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s07b.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s07b.mp3"
+    },
+    {
+      "id": "action_s07c",
+      "en": "The real measurement shows the same bookkeeping. In Qwen2.5 1.5B Instruct, on the raw text pick up the red block, the probability it gave to the actual next token was about 0.005 after pick, about 0.13 after pick up, about 0.001 after pick up the, and about 0.0003 after pick up the red. One text gives several training positions, and each position is one next-token prediction with its own answer.",
+      "zh": "真实测量展示的是同样的记账方式。在 Qwen2.5 1.5B Instruct 里，对原始文本 pick up the red block，它给实际下一个词元的概率是：在 pick 之后大约零点零零五，在 pick up 之后大约零点一三，在 pick up the 之后大约零点零零一，在 pick up the red 之后大约零点零零零三。一段文本给出好几个训练位置，每个位置都是一次下一个词元预测，各有各的答案。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s07c.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s07c.mp3"
+    },
+    {
+      "id": "action_s08a",
+      "en": "Hold three nearby terms apart. First, tokenization versus prediction. Tokenization turns text into token IDs, using a fixed list. It does not say what comes next. Prediction starts from those IDs and outputs probabilities over the same list. Tuesday was about building and using the list. Today is about the distribution the model puts on that list.",
+      "zh": "把三个挨得很近的词分开。第一，切分和预测。切分用一张固定清单，把文本变成词元编号。它不说接下来是什么。预测从这些编号出发，在同一张清单上输出概率。周二讲的是怎么建这张清单、怎么用它。今天讲的是模型放在这张清单上的分布。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s08a.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s08a.mp3"
+    },
+    {
+      "id": "action_s08b",
+      "en": "Second, prediction versus sampling. Prediction produces the distribution. Sampling is one way to pick a single token from that distribution, for example picking at random in proportion to the probabilities. Always taking the highest-probability entry is another rule. These choices belong to decoding, Thursday's classroom. Today stops when the distribution exists.",
+      "zh": "第二，预测和采样。预测产出分布。采样是从这个分布里挑出单个词元的一种办法，比如按照概率大小随机去挑。总是取概率最高的那一条，是另一种规则。这些选择属于解码，是周四的课。今天在分布产生的时候就停住。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s08b.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s08b.mp3"
+    },
+    {
+      "id": "action_s08c",
+      "en": "Third, prediction versus embeddings. An embedding is a vector that stands for a vocabulary entry inside the network. It is a representation. The next-token distribution is an output over the whole vocabulary. A vector for one entry is not a probability, and it is not a distribution. Friday teaches embeddings.",
+      "zh": "第三，预测和嵌入。嵌入是在网络内部代表某个词表条目的一个向量。它是一种表示。下一个词元分布，是覆盖整个词表的一个输出。某一个条目的向量不是概率，也不是分布。周五讲嵌入。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s08c.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s08c.mp3"
+    },
+    {
+      "id": "action_s09a",
+      "en": "Retire four sentences that sound almost right. First: the model predicts the next word. Not in general. It gives a probability to every vocabulary entry, and an entry may be a word piece, a space plus a word, or punctuation. Next token is the accurate phrase.",
+      "zh": "清掉四句听起来几乎对的话。第一：模型预测的是下一个单词。一般说来，不是。它给每一个词表条目一个概率，而一个条目可能是单词的一片，可能是空格加一个词，也可能是标点。下一个词元，才是准确的说法。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s09a.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s09a.mp3"
+    },
+    {
+      "id": "action_s09b",
+      "en": "Second: the model outputs one next token. No. One prediction step outputs the whole distribution. Producing a single token from it takes an extra choice. That choice is decoding, and it is not part of today's step.",
+      "zh": "第二：模型输出一个下一个词元。不对。一次预测步骤输出的是整个分布。要从里面产生单个词元，还需要多做一个选择。这个选择就是解码，不属于今天这一步。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s09b.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s09b.mp3"
+    },
+    {
+      "id": "action_s09c",
+      "en": "Third: the highest-probability token is always correct, or always what the model writes. No on both counts. In the measured run, the top entry after pick up the red was space-ball, and our command continues with space-block. And whether the top entry gets written depends on the decoding rule, which we set aside.",
+      "zh": "第三：概率最高的词元总是对的，或者说，总是模型写出来的那个。这两点都不对。在实测中，pick up the red 之后排第一的条目是空格加 ball，而我们的指令接下来是空格加 block。至于排第一的条目会不会被写出来，取决于解码规则，我们先放下。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s09c.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s09c.mp3"
+    },
+    {
+      "id": "action_s09d",
+      "en": "Fourth: the model only scores likely continuations. No. Every vocabulary entry gets a probability, including strange ones. Most are tiny, but they are there, and they are part of the sum to one. That is why a distribution is more than a short list of favorites.",
+      "zh": "第四：模型只给可能的续写打分。不对。每个词表条目都会拿到一个概率，包括那些奇怪的条目。大多数非常小，但它们确实在那里，而且是总和为一的一部分。这就是为什么一个分布，不只是一张短短的热门名单。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s09d.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s09d.mp3"
+    },
+    {
+      "id": "action_s10a",
+      "en": "One check question, then we stop. A language model has a fixed vocabulary with V entries. It reads a prefix of token IDs, for example the four IDs of pick up the red. In one next-token prediction step, how many probabilities does it output, and what do they sum to? Answer from the definition.",
+      "zh": "一个检查问题，然后我们就停。一个语言模型有一张固定词表，里面有 V 个条目。它读入一段词元编号作为前缀，比如 pick up the red 的四个编号。在一次下一个词元预测步骤里，它输出多少个概率？这些概率加起来等于多少？请从定义出发回答。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s10a.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s10a.mp3"
+    },
+    {
+      "id": "action_s10b",
+      "en": "The answer: V probabilities, one for every vocabulary entry, and they sum to one. For a check, in our measured run the output had 151,936 slots, and in float64 they summed to one, within rounding. If you said one probability, you confused prediction with choosing a token. If you said one per prefix token, you counted the input instead of the vocabulary.",
+      "zh": "答案是：V 个概率，每个词表条目一个，它们加起来等于一。核对一下：在我们的实测中，输出有 151,936 个位置，用 float64 计算，在舍入误差之内，它们加起来等于一。如果你说一个概率，你是把预测和挑出一个词元混在了一起。如果你说前缀里每个词元一个，你数的是输入，而不是词表。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s10b.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s10b.mp3"
+    },
+    {
+      "id": "action_s11a",
+      "en": "Carry out one sentence. After a sequence of token IDs, a language model outputs a probability for every entry in its fixed vocabulary, saying how likely each entry is to be the next token. Next-token prediction is that single step, and training repeats it, pushing up the probability of the token that actually came next.",
+      "zh": "带走一句话。在一串词元编号之后，语言模型会给固定词表里的每一个条目都输出一个概率，说明这个条目有多大可能是下一个词元。下一个词元预测，就是这单独的一步；训练把这一步重复下去，把实际接在后面的那个词元的概率往上推。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s11a.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s11a.mp3"
+    },
+    {
+      "id": "action_s11b",
+      "en": "Monday told you what a token is. Tuesday told you how the list is learned and how a string is split. Today started from the IDs and said what prediction means: a distribution over the fixed vocabulary. We did not teach how one token is chosen from that distribution. That is Thursday, From Probabilities to Text. We did not teach embeddings. That is Friday.",
+      "zh": "周一告诉你词元是什么。周二告诉你清单怎么学出来，字符串怎么被切开。今天从这些编号出发，说明了预测是什么意思：固定词表上的一个分布。我们没有讲怎样从这个分布里选出一个词元。那是周四，从概率到文本。我们也没有讲嵌入。那是周五。",
+      "en_path": "classrooms/audio/next-token-prediction/action_s11b.mp3",
+      "zh_path": "classrooms/audio/next-token-prediction/zh/action_s11b.mp3"
+    }
+  ]
+}
